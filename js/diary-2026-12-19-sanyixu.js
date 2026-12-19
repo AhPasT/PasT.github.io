@@ -1,78 +1,86 @@
-/* 日记《三年一序》背景音乐：无控件、无入口、不进正文，静默起播。
-   先以静音状态自动播放占位（与阅读同时开始），用户第一次操作（点击/滚动/按键/触摸）
-   时淡入到 42% 音量；不出现任何播放器元素。 */
+/* 日记《三年一序》背景音乐：无控件、无入口、不进正文。
+   预载 + 尝试静音自动播；用户第一次真实操作时直接以非静音播放并淡入 42%。
+   任何一次手势都会重试，直到真的响起来为止。 */
 (function () {
   if (window.__syBgm) return;
   window.__syBgm = true;
 
-  var a = new Audio();
+  var a = document.createElement('audio');
   a.src = 'audio.mp3';
   a.loop = true;
   a.preload = 'auto';
   a.volume = 0;
-  a.muted = true;
   a.setAttribute('playsinline', '');
+  a.setAttribute('webkit-playsinline', '');
   a.setAttribute('aria-hidden', 'true');
+  a.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:0;';
+  (document.body || document.documentElement).appendChild(a);
+  window.__syBgmEl = a; /* 便于排查 */
 
   var MAX = 0.42;
   var loud = false;
-  var timer = null;
+  var lastTry = 0;
 
   function ramp(to, ms) {
-    if (timer) clearInterval(timer);
     var from = a.volume;
     var steps = Math.max(1, Math.round(ms / 40));
-    var step = (to - from) / steps;
     var n = 0;
-    timer = setInterval(function () {
+    var t = setInterval(function () {
       n++;
-      if (n >= steps) {
-        a.volume = Math.max(0, Math.min(1, to));
-        clearInterval(timer);
-        timer = null;
-      } else {
-        a.volume = Math.max(0, Math.min(1, from + step * n));
-      }
+      a.volume = Math.max(0, Math.min(1, n >= steps ? to : from + ((to - from) / steps) * n));
+      if (n >= steps) clearInterval(t);
     }, 40);
   }
 
+  /* 载入后先静音偷跑，静音自动播一般不会被拦 */
+  a.muted = true;
+  var warm = a.play();
+  if (warm && warm.catch) warm.catch(function () {});
+
+  /* 真实手势：解除静音 + 播放（同一动作里做，才拿得到播放许可） */
   function audible() {
     if (loud) return;
-    loud = true;
-    a.volume = 0;
+    var now = Date.now();
+    if (now - lastTry < 400) return;
+    lastTry = now;
+
     a.muted = false;
-    var go = function () { ramp(MAX, 1400); };
-    if (a.paused) {
-      var p = a.play();
-      if (p && p.then) p.then(go).catch(function () { loud = false; });
-      else go();
+    a.volume = 0;
+    var p = a.play();
+    if (p && p.then) {
+      p.then(function () {
+        loud = true;
+        ramp(MAX, 1300);
+        detach();
+      }).catch(function () {
+        a.muted = true; /* 失败退回静音继续偷跑，等下一次手势 */
+        a.play().catch(function () {});
+      });
     } else {
-      go();
+      loud = true;
+      ramp(MAX, 1300);
+      detach();
     }
   }
 
-  /* 静音占位：尽量让曲子和页面同时开始 */
-  var first = a.play();
-  if (first && first.catch) first.catch(function () {});
+  var evs = ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+  function onGesture() { audible(); }
+  function attach() { evs.forEach(function (e) { window.addEventListener(e, onGesture, { passive: true, capture: true }); }); }
+  function detach() { evs.forEach(function (e) { window.removeEventListener(e, onGesture, true); }); }
 
-  var events = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
-  var once = function () {
-    if (a.paused) {
-      var q = a.play();
-      if (q && q.catch) q.catch(function () {});
-    }
-    audible();
-    events.forEach(function (e) { window.removeEventListener(e, once, true); });
-  };
-  events.forEach(function (e) {
-    window.addEventListener(e, once, { passive: true, capture: true });
-  });
+  attach();
+  window.addEventListener('load', function () { if (a.paused) { var q = a.play(); if (q && q.catch) q.catch(function () {}); } });
 
-  /* 有些浏览器连静音自动播都拦，切回标签时再试 */
+  /* 静音偷跑没跑起来的，隔 1.5s 再试，直到真的在走 */
+  setInterval(function () {
+    if (!a.paused) return;
+    if (a.muted) { var q = a.play(); if (q && q.catch) q.catch(function () {}); }
+  }, 1500);
+
+  /* 切回标签页、或首次手势恰好没生效时补一次 */
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && a.paused && !loud) {
-      var q = a.play();
-      if (q && q.catch) q.catch(function () {});
-    }
+    if (!document.hidden && a.paused) { var q = a.play(); if (q && q.catch) q.catch(function () {}); }
+    if (!document.hidden && !loud) attach();
   });
+  a.addEventListener('pause', function () { if (!loud) return; });
 })();
