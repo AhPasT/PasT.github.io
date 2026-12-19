@@ -1190,12 +1190,12 @@ body.pt-skin.pt-post-custom .content.index{
 /* ---------- 首页介绍（序式排版）：标语 / 三段白描 / 朱红竖线格言 / 序入口 ---------- */
 body.pt-skin #about > .pt-intro{display:block!important;max-width:40rem;}
 body.pt-skin .pt-intro p{
-  margin:0 0 14px;font:400 17px/1.95 var(--pt-serif);color:var(--pt-ink);
+  margin:0;font:400 17px/1.95 var(--pt-serif);color:var(--pt-ink);
   text-align:left;
 }
 body.pt-skin .pt-intro p:last-child{margin-bottom:0;}
 body.pt-skin .pt-intro .pt-motto{
-  margin:0 0 18px;font:11px/1.9 var(--pt-mono);letter-spacing:.04em;color:var(--pt-ink-3);
+  margin:0;font:11px/1.9 var(--pt-mono);letter-spacing:.04em;color:var(--pt-ink-3);
   text-align:left;text-transform:none;
 }
 body.pt-skin .pt-intro .pt-motto i{font-style:normal;margin:0 3px;color:var(--pt-accent);opacity:.75;}
