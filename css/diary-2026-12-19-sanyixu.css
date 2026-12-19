@@ -1,0 +1,404 @@
+/* ============================================================
+   日记《三年一序》专属排版 v3
+   纸本 / 档案感：一张纸、一条细线、白框照片。
+   底色沿用站点纸白，不铺色块、不做动效。
+   注：past.css 里的日记外壳规则带 !important，本篇一律显式加权重压过。
+   ============================================================ */
+
+body.pt-diary-single .post.diary-post > .content {
+  --sy-paper: #f7f5f0;
+  --sy-paper-2: #efeade;
+  --sy-ink: #1f1d19;
+  --sy-ink-2: #55503f;
+  --sy-ink-3: #8d8574;
+  --sy-rule: #ddd6c6;
+  --sy-accent: #a8452c;
+  --sy-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --sy-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  position: relative !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 126px 40px 118px !important;
+  background-color: var(--sy-paper) !important;
+  background-image: radial-gradient(rgba(120, 108, 88, 0.06) 1px, transparent 1px) !important;
+  background-size: 3px 3px !important;
+  color: var(--sy-ink) !important;
+  font-family: var(--sy-serif) !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+body.pt-diary-single .post.diary-post > .content > * {
+  position: relative !important;
+}
+
+/* ---------------- 标题 ---------------- */
+body.pt-diary-single .post.diary-post > .content > h1 {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--sy-serif) !important;
+  font-size: 42px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.24em !important;
+  text-indent: 0.24em !important;
+  color: var(--sy-ink) !important;
+  text-align: center !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+body.pt-diary-single .post.diary-post > .content > h1::after {
+  content: "" !important;
+  display: block !important;
+  width: 38px !important;
+  height: 1px !important;
+  margin: 30px auto 20px !important;
+  background: var(--sy-accent) !important;
+  opacity: 0.7 !important;
+}
+
+body.pt-diary-single .post.diary-post > .content > .diary-date {
+  display: block !important;
+  margin: 0 0 44px !important;
+  padding: 0 !important;
+  font-family: var(--sy-mono) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.34em !important;
+  text-indent: 0.34em !important;
+  color: var(--sy-ink-3) !important;
+  text-align: center !important;
+  border: 0 !important;
+}
+
+body.pt-diary-single .post.diary-post > .content > hr {
+  display: none !important;
+}
+
+/* ---------------- 正文 ---------------- */
+body.pt-diary-single .post.diary-post > .content p {
+  margin: 0 0 1.9em !important;
+  font-family: var(--sy-serif) !important;
+  font-size: 17.5px !important;
+  font-weight: 400 !important;
+  line-height: 2.1 !important;
+  letter-spacing: 0.015em !important;
+  color: var(--sy-ink) !important;
+  text-align: justify !important;
+  text-justify: inter-ideograph !important;
+}
+
+body.pt-diary-single .post.diary-post > .content p.sy-lead {
+  margin: 58px 0 2.2em !important;
+  font-size: 21px !important;
+  letter-spacing: 0.08em !important;
+  color: var(--sy-ink-2) !important;
+  text-align: center !important;
+}
+
+body.pt-diary-single .post.diary-post > .content p.sy-note {
+  margin: -0.2em 0 2.4em !important;
+  color: var(--sy-ink-2) !important;
+}
+
+/* ---------------- 开篇大图 ---------------- */
+.sy-hero {
+  margin: 0 auto 3.2em !important;
+  max-width: 520px !important;
+}
+
+.sy-hero img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 7px !important;
+  object-fit: cover !important;
+  background: #fff !important;
+  border: 1px solid var(--sy-rule) !important;
+  box-shadow: 0 16px 38px rgba(60, 52, 38, 0.13) !important;
+}
+
+/* ---------------- 档案三联 ---------------- */
+.sy-archive {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 30px 24px !important;
+  margin: 3.2em 0 !important;
+}
+
+.sy-card {
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.sy-card--wide {
+  grid-column: 1 / -1 !important;
+  max-width: 520px !important;
+  margin: 0 auto !important;
+}
+
+.sy-card img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 7px !important;
+  background: #fff !important;
+  border: 1px solid var(--sy-rule) !important;
+  box-shadow: 0 10px 26px rgba(60, 52, 38, 0.09) !important;
+}
+
+.sy-card:not(.sy-card--wide) img {
+  aspect-ratio: 10 / 17 !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+}
+
+/* ---------------- 整幅截图 ---------------- */
+.sy-shot {
+  margin: 3em 0 3.2em !important;
+}
+
+.sy-shot img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 6px !important;
+  background: #fff !important;
+  border: 1px solid var(--sy-rule) !important;
+  box-shadow: 0 12px 30px rgba(60, 52, 38, 0.12) !important;
+}
+
+/* ---------------- 竖幅海面 ---------------- */
+.sy-sea {
+  margin: 3.4em auto 2.4em !important;
+  max-width: 468px !important;
+}
+
+.sy-sea img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  background: #fff !important;
+  border: 1px solid var(--sy-rule) !important;
+  box-shadow: 0 18px 44px rgba(60, 52, 38, 0.15) !important;
+}
+
+/* ---------------- 引句 ---------------- */
+body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull {
+  quotes: none !important;
+  margin: 3.4em 0 !important;
+  padding: 26px 0 26px 26px !important;
+  background: none !important;
+  border: 0 !important;
+  border-left: 2px solid var(--sy-accent) !important;
+  font-family: var(--sy-serif) !important;
+  font-size: 23px !important;
+  font-weight: 500 !important;
+  line-height: 1.95 !important;
+  letter-spacing: 0.05em !important;
+  color: var(--sy-ink) !important;
+  text-align: left !important;
+}
+
+body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull p {
+  margin: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+  text-align: inherit !important;
+}
+
+/* 旧主题会给 blockquote 插绿色引号，一律去掉 */
+body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull::before,
+body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull::after,
+body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull p::before,
+body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull p::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ---------------- 年份尺 ---------------- */
+.sy-years {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin: 0 0 3em !important;
+  font-family: var(--sy-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.24em !important;
+  color: var(--sy-ink-3) !important;
+}
+
+.sy-years i {
+  flex: 1 !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, var(--sy-rule) 0%, var(--sy-rule) 62%, var(--sy-accent) 100%) !important;
+}
+
+/* ---------------- 分行短句 ---------------- */
+.sy-verse {
+  margin: 0 0 3.2em !important;
+  padding: 0 0 0 0.3em !important;
+}
+
+.sy-verse p {
+  margin: 0 0 1.7em !important;
+  font-size: 18px !important;
+  line-height: 2.35 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--sy-ink-2) !important;
+  text-align: left !important;
+}
+
+.sy-verse p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ---------------- 结尾 ---------------- */
+body.pt-diary-single .post.diary-post > .content p.sy-question {
+  margin: 3.4em 0 1.9em !important;
+  font-size: 22px !important;
+  line-height: 2.05 !important;
+  letter-spacing: 0.04em !important;
+  color: var(--sy-ink) !important;
+  text-align: center !important;
+}
+
+body.pt-diary-single .post.diary-post > .content p.sy-end-line {
+  margin: 0 !important;
+  font-size: 17.5px !important;
+  line-height: 2.3 !important;
+  color: var(--sy-ink-2) !important;
+  text-align: right !important;
+}
+
+body.pt-diary-single .post.diary-post > .content > p:last-of-type a {
+  color: var(--sy-ink-2) !important;
+  border-bottom: 1px solid var(--sy-rule) !important;
+  text-decoration: none !important;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 900px) {
+  body.pt-diary-single .post.diary-post > .content {
+    padding: 104px 28px 102px !important;
+  }
+  .sy-hero {
+    max-width: 100% !important;
+  }
+  body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull {
+    font-size: 20px !important;
+  }
+  body.pt-diary-single .post.diary-post > .content > h1 {
+    font-size: 34px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body.pt-diary-single .post.diary-post > .content {
+    padding: 92px 20px 92px !important;
+  }
+
+  body.pt-diary-single .post.diary-post > .content > h1 {
+    font-size: 28px !important;
+    letter-spacing: 0.18em !important;
+    text-indent: 0.18em !important;
+    line-height: 1.45 !important;
+  }
+
+  body.pt-diary-single .post.diary-post > .content > .diary-date {
+    font-size: 10px !important;
+    letter-spacing: 0.24em !important;
+  }
+
+  body.pt-diary-single .post.diary-post > .content p {
+    font-size: 16px !important;
+    line-height: 1.95 !important;
+    letter-spacing: 0.01em !important;
+    text-align: left !important;
+  }
+
+  body.pt-diary-single .post.diary-post > .content p.sy-lead {
+    margin: 42px 0 1.7em !important;
+    font-size: 18.5px !important;
+  }
+
+  .sy-archive {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    margin: 2.6em 0 !important;
+  }
+
+  .sy-card--wide {
+    grid-column: auto !important;
+  }
+
+  .sy-card:not(.sy-card--wide) img {
+    aspect-ratio: auto !important;
+    max-height: 420px !important;
+    object-fit: contain !important;
+    object-position: top center !important;
+  }
+
+  .sy-shot {
+    margin: 2.4em 0 2.6em !important;
+  }
+
+  .sy-sea {
+    max-width: 100% !important;
+    margin: 2.8em auto 2em !important;
+  }
+
+  body.pt-diary-single .post.diary-post > .content > blockquote.sy-pull {
+    margin: 2.6em 0 !important;
+    padding: 18px 0 18px 16px !important;
+    font-size: 18.5px !important;
+    line-height: 1.95 !important;
+  }
+
+  .sy-years {
+    margin: 0 0 2.4em !important;
+  }
+
+  .sy-verse p {
+    font-size: 16px !important;
+    line-height: 2.2 !important;
+  }
+
+  body.pt-diary-single .post.diary-post > .content p.sy-question {
+    font-size: 18px !important;
+    margin: 2.6em 0 1.7em !important;
+  }
+
+  body.pt-diary-single .post.diary-post > .content p.sy-end-line {
+    font-size: 16px !important;
+    line-height: 2.15 !important;
+  }
+}
+
+/* 返回日记列表那一行：别贴着结尾句 */
+body.pt-diary-single .post.diary-post > .content > p:last-of-type {
+  margin: 64px 0 0 !important;
+}
+@media (max-width: 640px) {
+  body.pt-diary-single .post.diary-post > .content > p:last-of-type {
+    margin: 46px 0 0 !important;
+  }
+}
