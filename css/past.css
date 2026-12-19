@@ -309,7 +309,7 @@ body.pt-skin .content.index{max-width:var(--pt-max)!important;width:auto!importa
 body.pt-skin #about{padding:0 0 56px;}
 body.pt-skin #about > p:first-of-type{
   max-width:40rem;margin:0;font:400 17px/1.95 var(--pt-serif);color:var(--pt-ink);
-  text-align:justify;text-justify:inter-ideograph;
+  text-align:left;
 }
 body.pt-skin #about > *:not(:first-child):not(.pt-acts){display:none!important;}
 body.pt-skin #about > p:not(:first-child){display:none!important;}   /* 旧的 “Find me on” 行，由 .pt-acts 取代 */
@@ -1185,4 +1185,31 @@ body.pt-skin.pt-post-custom .content.index{
   max-width:var(--pt-max)!important;
   margin-left:auto!important; margin-right:auto!important;
   box-sizing:border-box;
+}
+
+/* ---------- 首页介绍（序式排版）：标语 / 三段白描 / 朱红竖线格言 / 序入口 ---------- */
+body.pt-skin #about > .pt-intro{display:block!important;max-width:40rem;}
+body.pt-skin .pt-intro p{
+  margin:0 0 20px;font:400 17px/1.95 var(--pt-serif);color:var(--pt-ink);
+  text-align:left;
+}
+body.pt-skin .pt-intro p:last-child{margin-bottom:0;}
+body.pt-skin .pt-intro .pt-motto{
+  margin:0 0 30px;font:11px/1.9 var(--pt-mono);letter-spacing:.2em;color:var(--pt-ink-3);
+  text-align:left;text-transform:none;
+}
+body.pt-skin .pt-intro .pt-motto i{font-style:normal;margin:0 7px;color:var(--pt-accent);opacity:.75;}
+body.pt-skin .pt-intro .pt-think{
+  margin:26px 0 26px;padding:3px 0 3px 18px;border-left:1px solid var(--pt-accent);
+  font-size:19px;line-height:2;letter-spacing:.02em;
+}
+body.pt-skin .pt-intro a{
+  color:inherit;text-decoration:none;
+  border-bottom:1px solid rgba(180,68,44,.45);
+  padding-bottom:1px;transition:color .25s ease,border-color .25s ease;
+}
+body.pt-skin .pt-intro a:hover{color:var(--pt-accent);border-bottom-color:var(--pt-accent);}
+@media (max-width:640px){
+  body.pt-skin .pt-intro p{font-size:16px;line-height:1.95;text-align:left;}
+  body.pt-skin .pt-intro .pt-think{font-size:17.5px;}
 }
