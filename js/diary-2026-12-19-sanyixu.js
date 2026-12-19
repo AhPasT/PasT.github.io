@@ -6,7 +6,7 @@
   window.__syBgm = true;
 
   var a = document.createElement('audio');
-  a.src = 'audio.mp3';
+  a.src = window.__syBgmSrc || 'audio.mp3';
   a.loop = true;
   a.preload = 'auto';
   a.volume = 0;
