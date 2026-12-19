@@ -141,7 +141,7 @@ body.pt-diary-single .post.diary-post > .content p.sy-note {
 
 .sy-card--wide {
   grid-column: 1 / -1 !important;
-  max-width: 520px !important;
+  max-width: 470px !important;
   margin: 0 auto !important;
 }
 
@@ -158,7 +158,7 @@ body.pt-diary-single .post.diary-post > .content p.sy-note {
 }
 
 .sy-card:not(.sy-card--wide) img {
-  aspect-ratio: 10 / 17 !important;
+  aspect-ratio: 4 / 5 !important;
   object-fit: cover !important;
   object-position: top center !important;
 }
@@ -180,9 +180,58 @@ body.pt-diary-single .post.diary-post > .content p.sy-note {
   box-shadow: 0 12px 30px rgba(60, 52, 38, 0.12) !important;
 }
 
+/* ---------------- 图注：贴在图下的小标签 ---------------- */
+.sy-hero figcaption.sy-figcap,
+.sy-card figcaption.sy-figcap,
+.sy-shot figcaption.sy-figcap,
+.sy-sea figcaption.sy-figcap {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 9px !important;
+  margin: 11px 0 0 !important;
+  padding: 0 !important;
+  font-family: var(--sy-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+  letter-spacing: 0.05em !important;
+  color: var(--sy-ink-3) !important;
+  text-align: left !important;
+  border: 0 !important;
+}
+
+.sy-figcap b {
+  flex: 0 0 auto !important;
+  font-family: var(--sy-mono) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  color: var(--sy-accent) !important;
+}
+
+/* ---------------- 两张并排：2024 的两张桌面 ---------------- */
+.sy-pair {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 26px !important;
+  margin: 2.8em 0 2.6em !important;
+}
+
+.sy-pair .sy-shot {
+  margin: 0 !important;
+}
+
+.sy-pair .sy-shot img {
+  padding: 5px !important;
+  aspect-ratio: 16 / 10 !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  box-shadow: 0 10px 26px rgba(60, 52, 38, 0.11) !important;
+}
+
 /* ---------------- 竖幅海面 ---------------- */
 .sy-sea {
-  margin: 3.4em auto 2.4em !important;
+  margin: 3.4em auto 3.4em !important;
   max-width: 468px !important;
 }
 
@@ -359,6 +408,21 @@ body.pt-diary-single .post.diary-post > .content > p:last-of-type a {
 
   .sy-shot {
     margin: 2.4em 0 2.6em !important;
+  }
+
+  .sy-pair {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    margin: 2.4em 0 !important;
+  }
+
+  .sy-figcap,
+  .sy-hero figcaption.sy-figcap,
+  .sy-card figcaption.sy-figcap,
+  .sy-shot figcaption.sy-figcap,
+  .sy-sea figcaption.sy-figcap {
+    font-size: 10px !important;
+    gap: 8px !important;
   }
 
   .sy-sea {
