@@ -249,9 +249,7 @@ body.pt-skin #page-nav .current{color:var(--pt-accent)!important;border-color:va
   .pt-bar .pt-nav a{font-size:11px; letter-spacing:.06em;}
   .pt-bar .pt-nav{gap:14px;overflow-x:auto;scrollbar-width:none;}
   .pt-bar .pt-nav::-webkit-scrollbar{display:none;}
-  /* 手机上只留 Home / Writing / Diary，About 与 Projects 收进桌面端 */
-  .pt-bar .pt-nav a:nth-child(2),
-  .pt-bar .pt-nav a:nth-child(5){display:none;}
+  /* 手机上导航项全部保留：Home / Writing / Diary */
   .pt-wrap{padding:0 20px 56px;}
   .pt-hero{padding:0 0 32px;}
   .pt-lede{padding-bottom:44px;}
