@@ -35,7 +35,7 @@
   /* 载入后先静音偷跑，静音自动播一般不会被拦 */
   a.muted = true;
   var warm = a.play();
-  if (warm && warm.catch) warm.catch(function () {});
+  if (warm && warm.catch) warm.catch(function () { armFallback(); });
 
   /* 真实手势：解除静音 + 播放（同一动作里做，才拿得到播放许可） */
   function audible() {
@@ -55,6 +55,7 @@
       }).catch(function () {
         a.muted = true; /* 失败退回静音继续偷跑，等下一次手势 */
         a.play().catch(function () {});
+        armFallback();
       });
     } else {
       loud = true;
@@ -67,6 +68,29 @@
   function onGesture() { audible(); }
   function attach() { evs.forEach(function (e) { window.addEventListener(e, onGesture, { passive: true, capture: true }); }); }
   function detach() { evs.forEach(function (e) { window.removeEventListener(e, onGesture, true); }); }
+
+  /* 兜底：只有浏览器硬拦着不出声时，右下角才浮出一个极小按钮，点一下即响即消失 */
+  var chip = null;
+  function armFallback() {
+    if (chip || loud) return;
+    setTimeout(function () {
+      if (loud || chip) return;
+      chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = '♪ 音乐';
+      chip.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:9999;padding:6px 10px;' +
+        'font:11px/1 "SF Mono",Menlo,Consolas,monospace;letter-spacing:.12em;color:#a8452c;' +
+        'background:rgba(255,255,255,.86);border:1px solid rgba(168,69,44,.35);border-radius:2px;' +
+        'cursor:pointer;-webkit-appearance:none;appearance:none;backdrop-filter:blur(2px)';
+      chip.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        lastTry = 0;
+        audible();
+        setTimeout(function () { if (loud && chip) { chip.remove(); chip = null; } }, 600);
+      });
+      document.body.appendChild(chip);
+    }, 8000);
+  }
 
   attach();
   window.addEventListener('load', function () { if (a.paused) { var q = a.play(); if (q && q.catch) q.catch(function () {}); } });
