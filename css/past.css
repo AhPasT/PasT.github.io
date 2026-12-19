@@ -1199,6 +1199,7 @@ body.pt-skin .pt-intro .pt-motto{
   text-align:left;text-transform:none;
 }
 body.pt-skin .pt-intro .pt-motto i{font-style:normal;margin:0 7px;color:var(--pt-accent);opacity:.75;}
+body.pt-skin .pt-intro .pt-motto b{color:var(--pt-accent);font-weight:400;}
 body.pt-skin .pt-intro .pt-think{
   margin:26px 0 26px;padding:3px 0 3px 18px;border-left:1px solid var(--pt-accent);
   font-size:19px;line-height:2;letter-spacing:.02em;
