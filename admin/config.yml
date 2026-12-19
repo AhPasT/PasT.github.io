@@ -1,0 +1,48 @@
+backend:
+  name: github
+  repo: AhPasT/PasT.github.io
+  branch: hexo-source
+  site_domain: ahpast.top
+  # 占位地址：待你在 Vercel 上部署好 OAuth 服务后，把这里替换为对应的
+  # vercel.app 域名（形如 https://xxx.vercel.app），我拿到域名后会替你替换。
+  base_url: https://YOUR_OAUTH_SERVICE.vercel.app
+
+media_folder: "source/images"
+public_folder: "/images"
+
+collections:
+  - name: diary
+    label: 日记
+    label_singular: 日记
+    folder: "source/diary"
+    create: true
+    delete: false
+    format: frontmatter
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date]
+    fields:
+      - label: "标题"
+        name: "title"
+        widget: "string"
+        required: true
+      - label: "日期"
+        name: "date"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        required: true
+      - label: "正文"
+        name: "body"
+        widget: "markdown"
+        buttons:
+          - bold
+          - italic
+          - link
+          - code
+          - bulleted-list
+          - numbered-list
+        editor_components: []

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <head>
+  <!-- so meta -->
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="description" content="适用步道乐跑 5.x · 校园跑打卡 系统Windows 10 &#x2F; 11 模拟器MuMu 多开 · Android 15 实例 用时首次约 40 分钟   全程在电脑上做。做完的效果：手机里的定位停在操场，速度稳定，配速正常，步道乐跑按一次普通跑步记里程。下面每一步写了怎么点、填什么、看到什么算成功，判定不过别往下做。  流程与准备顺序不能换：先有能装模块的模拟器，再有位置，最后才开步道乐跑">
+<meta property="og:type" content="article">
+<meta property="og:title" content="步道乐跑刷跑教程（电脑端）">
+<meta property="og:url" content="https://ahpast.top/2026/12/19/shuapao/index.html">
+<meta property="og:site_name" content="PasT.">
+<meta property="og:description" content="适用步道乐跑 5.x · 校园跑打卡 系统Windows 10 &#x2F; 11 模拟器MuMu 多开 · Android 15 实例 用时首次约 40 分钟   全程在电脑上做。做完的效果：手机里的定位停在操场，速度稳定，配速正常，步道乐跑按一次普通跑步记里程。下面每一步写了怎么点、填什么、看到什么算成功，判定不过别往下做。  流程与准备顺序不能换：先有能装模块的模拟器，再有位置，最后才开步道乐跑">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-19T07:02:11.000Z">
+<meta property="article:modified_time" content="2026-12-19T07:15:52.188Z">
+<meta property="article:author" content="PasT.">
+<meta name="twitter:card" content="summary">
+  
+  
+      
+        
+            <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+  
+  <!-- title -->
+  <title>步道乐跑刷跑教程（电脑端）</title>
+  <!-- styles -->
+  
+<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+
+  
+<link rel="stylesheet" href="/lib/meslo-LG/styles.css">
+
+  
+<link rel="stylesheet" href="/lib/justified-gallery/justifiedGallery.min.css">
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!-- rss -->
+  
+  
+  <!-- jquery -->
+  
+<script src="/lib/jquery/jquery.min.js"></script>
+
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-3537B4HZEB');
+  </script>
+  <!-- PasT. redesign : tokens + skin -->
+  <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href="/css/past.css">
+  <!-- 首屏字标加载：仅整页新进入时启用（站内跳转 / 减弱动效 / ?still=1 跳过） -->
+  <script>
+  (function(){
+    try{
+      var d=document.documentElement;
+      var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var fromSite=document.referrer&&document.referrer.indexOf(location.origin)===0;
+      if(rm||fromSite||/[?&](still=1|nosplash=1)/.test(location.search))return;
+      d.classList.add('pt-loading');
+      d.setAttribute('data-splash','');
+      d.setAttribute('data-still','');
+      /* 兜底：脚本异常时 7s 后强制放行，绝不让站点停在加载页 */
+      setTimeout(function(){
+        if(!d.classList.contains('pt-loading'))return;
+        var s=document.getElementById('pt-splash');
+        if(s&&s.parentNode)s.parentNode.removeChild(s);
+        d.classList.add('pt-revealing');
+        d.classList.remove('pt-loading');
+        setTimeout(function(){d.classList.remove('pt-revealing');},600);
+      },7000);
+    }catch(e){}
+  })();
+  </script>
+  <noscript><style>
+    html.pt-loading{overflow:auto!important}
+    html.pt-loading #pt-splash{display:none!important}
+    html.pt-loading body>*:not(#pt-splash){opacity:1!important}
+  </style></noscript>
+  <meta name="generator" content="Hexo 7.0.0"><script defer src="/t/track.js"></script>
+</head>
+
+</head>
+<body>
+    <div id="pt-splash" aria-hidden="true">
+      <div class="sp-mark"><span class="sp-P">P</span><span class="sp-as">as</span><span class="sp-T">T</span><span class="sp-dot">.</span></div>
+    </div>
+    <div class="banner">
+<div id="blogtitel" class="blogtitel">PasT.</div>
+<ul id="wrapper" class="wrapper">
+  <div class="sun">
+    <div class="star"></div>
+  </div>
+  <div class="mercury">
+    <div class="planet">
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="venus">
+    <div class="planet">
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="earth">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+  <div class="mars">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+  <div class="jupiter">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+</ul>
+</div>
+
+    <!-- 流星雨背景容器 -->
+    <div id="starfield"></div>
+    <div class="background">
+      
+        <div id="header-post">
+  <a id="menu-icon" href="#"><i class="fa fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#"><i class="fa fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+         
+          <li><a href="/">Home</a></li>
+         
+          <li><a href="/about/">About</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a href="/diary/">Diary</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://github.com/AhPasT/PasT.github.io">Projects</a></li>
+        
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        <li><a class="icon" href="/2026/12/19/ucampus/"><i class="fa fa-chevron-left" aria-hidden="true" onmouseover='$("#i-prev").toggle();' onmouseout='$("#i-prev").toggle();'></i></a></li>
+        
+        
+        <li><a class="icon" href="/2026/11/02/lengshuijiang-case/"><i class="fa fa-chevron-right" aria-hidden="true" onmouseover='$("#i-next").toggle();' onmouseout='$("#i-next").toggle();'></i></a></li>
+        
+        <li><a class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa fa-chevron-up" aria-hidden="true" onmouseover='$("#i-top").toggle();' onmouseout='$("#i-top").toggle();'></i></a></li>
+        <li><a class="icon" href="#"><i class="fa fa-share-alt" aria-hidden="true" onmouseover='$("#i-share").toggle();' onmouseout='$("#i-share").toggle();' onclick='$("#share").toggle();return false;'></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">Previous post</span>
+      <span id="i-next" class="info" style="display:none;">Next post</span>
+      <span id="i-top" class="info" style="display:none;">Back to top</span>
+      <span id="i-share" class="info" style="display:none;">Share post</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://ahpast.top/2026/12/19/shuapao/"><i class="fa fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://ahpast.top/2026/12/19/shuapao/&text=步道乐跑刷跑教程（电脑端）"><i class="fa fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://ahpast.top/2026/12/19/shuapao/&is_video=false&description=步道乐跑刷跑教程（电脑端）"><i class="fa fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=步道乐跑刷跑教程（电脑端）&body=Check out this article: https://ahpast.top/2026/12/19/shuapao/"><i class="fa fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://ahpast.top/2026/12/19/shuapao/&name=步道乐跑刷跑教程（电脑端）&description="><i class="fa fa-tumblr " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    <div id="toc">
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%81%E7%A8%8B%E4%B8%8E%E5%87%86%E5%A4%87"><span class="toc-number">1.</span> <span class="toc-text">流程与准备</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E4%B8%AA%E6%AD%A5%E9%AA%A4"><span class="toc-number">2.</span> <span class="toc-text">六个步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.1.</span> <span class="toc-text">建一台 Android 15 的实例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.2.</span> <span class="toc-text">装 root：用 KernelSU，不用设置里的开关</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.3.</span> <span class="toc-text">装模块，作用域只勾两项</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.4.</span> <span class="toc-text">落点放进跑道，速度填 2.5</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.5.</span> <span class="toc-text">确认巡航在跑，才打开步道乐跑</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.6.</span> <span class="toc-text">跑起来后核对四个数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%A5%E9%94%99%E5%AF%B9%E7%85%A7"><span class="toc-number">3.</span> <span class="toc-text">报错对照</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E8%A1%A8"><span class="toc-number">4.</span> <span class="toc-text">参数表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E4%B8%AA%E6%B3%A8%E6%84%8F"><span class="toc-number">5.</span> <span class="toc-text">两个注意</span></a></li></ol>
+    </div>
+  </span>
+</div>
+
+      
+      <div class="content index width mx-auto px2 my4">
+          
+          <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle" itemprop="name headline">
+        步道乐跑刷跑教程（电脑端）
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span itemprop="name">PasT.</span>
+      </span>
+      
+    <div class="postdate">
+        <time datetime="2026-12-19T07:02:11.000Z" itemprop="datePublished">2026-12-19</time>
+    </div>
+
+
+      
+
+    </div>
+  </header>
+  
+
+  <div class="content" itemprop="articleBody">
+    <link rel="stylesheet" href="/css/post-2026-12-19-shuapao.css">
+
+<div class="sp-meta">
+<div><span class="k">适用</span><span class="v">步道乐跑 5.x · 校园跑打卡</span></div>
+<div><span class="k">系统</span><span class="v">Windows 10 / 11</span></div>
+<div><span class="k">模拟器</span><span class="v">MuMu 多开 · Android 15 实例</span></div>
+<div><span class="k">用时</span><span class="v">首次约 40 分钟</span></div>
+</div>
+
+<p class="sp-lead">全程在电脑上做。做完的效果：手机里的定位停在操场，速度稳定，配速正常，步道乐跑按一次普通跑步记里程。下面每一步写了怎么点、填什么、看到什么算成功，判定不过别往下做。</p>
+
+<h2 id="流程与准备"><a href="#流程与准备" class="headerlink" title="流程与准备"></a>流程与准备</h2><p>顺序不能换：先有能装模块的模拟器，再有位置，最后才开步道乐跑。</p>
+<div class="sp-flow">
+<div class="fi">
+<span class="n">01</span>
+<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg>
+<span class="t">建实例</span>
+<span class="d">多开管理器里开一台 Android 15</span>
+</div>
+<div class="fi">
+<span class="n">02</span>
+<svg viewBox="0 0 24 24"><path d="M7 10V7.5a5 5 0 0 1 10 0V10"/><rect x="4.5" y="10" width="15" height="10" rx="1.6"/><path d="M12 14v2.6"/></svg>
+<span class="t">装 root</span>
+<span class="d">KernelSU 授权，验证 su</span>
+</div>
+<div class="fi">
+<span class="n">03</span>
+<svg viewBox="0 0 24 24"><path d="M9 8.2 5.4 12 9 15.8M15 8.2 18.6 12 15 15.8"/></svg>
+<span class="t">装模块</span>
+<span class="d">LSPosed + 本地刷位置，只勾乐跑</span>
+</div>
+<div class="fi">
+<span class="n">04</span>
+<svg viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-10.6A6.5 6.5 0 0 0 5.5 10.4C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg>
+<span class="t">设位置</span>
+<span class="d">落点进跑道，速度 2.5 m/s，开巡航</span>
+</div>
+<div class="fi">
+<span class="n">05</span>
+<svg viewBox="0 0 24 24"><path d="M3 12h3.2l2-5.4 3.2 10.8 2.6-7.4 1.9 4h5.1"/></svg>
+<span class="t">开乐跑</span>
+<span class="d">最后启动 App，开始跑步</span>
+</div>
+</div>
+
+<p class="sp-cap">动手之前备齐</p>
+<div class="check">
+<div class="ci"><i></i><span>MuMu 模拟器（含多开管理器）</span></div>
+<div class="ci"><i></i><span>带 KernelSU 的 Android 15 实例</span></div>
+<div class="ci"><i></i><span>LSPosed 安装包</span></div>
+<div class="ci"><i></i><span>本地刷位置 APK（locationspoofer）</span></div>
+<div class="ci"><i></i><span>步道乐跑 APK</span></div>
+<div class="ci"><i></i><span>一个终端，用来敲 adb 命令</span></div>
+</div>
+
+<h2 id="六个步骤"><a href="#六个步骤" class="headerlink" title="六个步骤"></a>六个步骤</h2><div class="step">
+<div class="shead"><span class="sno">01</span><span class="sic"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/></svg></span></div>
+<div class="sbody">
+<h3>建一台 Android 15 的实例</h3>
+<ul>
+<li>进 <code>nx_main</code> 目录，双击 <code>MuMuManager.exe</code> 打开多开管理器。</li>
+<li>看列表里的安卓版本。已经装好 KernelSU 的那台直接点启动；没有就点「新建」，内核选 <strong>Android 15</strong>，配置 4 核 4 G 起。</li>
+<li>等桌面加载完再动下一步。</li>
+</ul>
+<p>别选 Android 9：步道乐跑新版在 9 上打开直接闪退，没有提示。Android 12 能打开 App，但系统里没有 KernelSU，后面模块装不上。</p>
+<div class="kv"><span class="k">安装目录</span><span class="v">E:\Program Files\Netease\MuMu → nx_main</span></div>
+<div class="kv"><span class="k">adb 端口</span><span class="v">每台实例不同，启动后在 info 里看（示例 16480）</span></div>
+<div class="sp-code">MuMuManager.exe info -v all
+adb connect 127.0.0.1:16480</div>
+<p class="ok"><b>判定：</b>info 里该实例显示 <code>is_android_started: true</code>、<code>player_state: start_finished</code>；adb 返回 <code>connected to 127.0.0.1:16480</code>。</p>
+</div>
+</div>
+
+<div class="step">
+<div class="shead"><span class="sno">02</span><span class="sic"><svg viewBox="0 0 24 24"><path d="M7 10V7.5a5 5 0 0 1 10 0V10"/><rect x="4.5" y="10" width="15" height="10" rx="1.6"/><path d="M12 14v2.6"/></svg></span></div>
+<div class="sbody">
+<h3>装 root：用 KernelSU，不用设置里的开关</h3>
+<ul>
+<li>打开桌面上的 <strong>KernelSU</strong>（包名 <code>me.weishu.kernelsu</code>）。</li>
+<li>进「超级用户」，把 shell 和 LSPosed 的授权打开。</li>
+<li>终端执行下面两条，看返回。</li>
+</ul>
+<div class="sp-code">su -c id
+ls /data/adb/modules</div>
+<p>设置中心里那个「开启 root 权限」给的是 adb root，权限挂在 adbd 上，App 进程里用不到，LSPosed 起不来。KernelSU 是内核级授权，能在 App 启动那一刻注入。</p>
+<p class="ok"><b>判定：</b>返回 <code>uid=0(root) gid=0(root)</code>；modules 目录里能看到 lsposed 文件夹。</p>
+</div>
+</div>
+
+<div class="step">
+<div class="shead"><span class="sno">03</span><span class="sic"><svg viewBox="0 0 24 24"><path d="M9 8.2 5.4 12 9 15.8M15 8.2 18.6 12 15 15.8"/></svg></span></div>
+<div class="sbody">
+<h3>装模块，作用域只勾两项</h3>
+<ul>
+<li>先把 LSPosed 的 zip 刷进 KernelSU（模块 → 从本地安装），装完<strong>重启实例</strong>。</li>
+<li>再装本地刷位置 APK，包名 <code>com.vincenthzr.locationspoofer</code>。</li>
+<li>打开 LSPosed → 模块 → 本地刷位置 → 启用，作用域<strong>只勾</strong>系统框架和步道乐跑。</li>
+<li>保存后重启实例，让模块进到 system_server。</li>
+</ul>
+<p>不要勾「所有应用」。模块会跟着每个进程一起加载，先崩的是系统界面。</p>
+<div class="kv"><span class="k">目标包名</span><span class="v">com.lptiyu.tanke（跑步页 activities.school_run.MapRunActivity）</span></div>
+<div class="sp-code">adb shell logcat -d | findstr "LocationSpoofer"</div>
+<p class="ok"><b>判定：</b>日志里出现 <code>(system)[com.vincenthzr.locationspoofer,...]</code> 和 <code>GlobalMode match: explicitPkg=com.lptiyu.tanke</code>，说明模块已在系统进程里生效，而且只对乐跑生效。</p>
+</div>
+</div>
+
+<div class="step">
+<div class="shead"><span class="sno">04</span><span class="sic"><svg viewBox="0 0 24 24"><path d="M12 21s6.5-5.7 6.5-10.6A6.5 6.5 0 0 0 5.5 10.4C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg></span></div>
+<div class="sbody">
+<h3>落点放进跑道，速度填 2.5</h3>
+<ul>
+<li>打开本地刷位置，进「定位」页签。</li>
+<li>地图拖到学校操场，点跑道内圈，落点离边线留 2 米以上，保存。</li>
+<li>速度填 <strong>2.5</strong>（单位 m/s），不要留着默认的 5。</li>
+<li>点开始巡航，面板变成「巡航中」并显示实时速度。</li>
+</ul>
+<p>5 m/s 是 3′06″/km，接近 20 km/h，多数学校的配速上界就在 3′。2.5 m/s 是 6′40″/km，2 公里 13 分钟。</p>
+<div class="kv"><span class="k">本次设置</span><span class="v">速度 2.5 m/s · 落点 26.032394, 119.200567（旗山西区田径场）</span></div>
+<div class="sp-code">adb shell dumpsys location | findstr "last location"</div>
+<p class="ok"><b>判定：</b>定位流里出现 <code>Location[gps ... vel=2.5 ...]</code>，精度 2 米上下，卫星 18 颗以上，坐标每秒往前一点。</p>
+</div>
+</div>
+
+<div class="step">
+<div class="shead"><span class="sno">05</span><span class="sic"><svg viewBox="0 0 24 24"><path d="M3 12h3.2l2-5.4 3.2 10.8 2.6-7.4 1.9 4h5.1"/></svg></span></div>
+<div class="sbody">
+<h3>确认巡航在跑，才打开步道乐跑</h3>
+<ul>
+<li>回本地刷，确认面板还显示「巡航中」。</li>
+<li>打开步道乐跑。第一次登录要改设备身份：品牌和型号要成对（HUAWEI 配 LIO-AN00，Xiaomi 配 M2012K11AC），IMEI 点「随机」取，别手填。</li>
+<li>进跑步页点开始，看蓝点是不是沿着刚才的轨迹走。</li>
+</ul>
+<p>顺序的原因：模块在 App 进程启动时挂上去，请求到达 App 之前就被改写。先开 App 再开模块，App 已经缓存了真实定位和真实基站，第一次定位改不掉。</p>
+<p class="ok"><b>判定：</b>30 秒内里程开始增长，配速在 6′40″ 附近，打卡点按顺序解锁。</p>
+</div>
+</div>
+
+<div class="step">
+<div class="shead"><span class="sno">06</span><span class="sic"><svg viewBox="0 0 24 24"><path d="M4 17.5 9 11l3.6 3.4L20 6"/><path d="M15.6 6H20v4.4"/></svg></span></div>
+<div class="sbody">
+<h3>跑起来后核对四个数</h3>
+<ul>
+<li><strong>配速</strong>：6′20″–7′00″ 之间小幅跳，不是钉死一个值。</li>
+<li><strong>精度</strong>：2–5 米，会变，不是恒定 2.00。</li>
+<li><strong>卫星</strong>：18 颗以上。</li>
+<li><strong>打卡</strong>：按顺序解锁，没有「不在打卡范围内」。</li>
+</ul>
+<div class="sp-code">adb shell logcat -d | findstr "SysLoc"</div>
+<p class="ok"><b>判定：</b>每秒一行 <code>[SysLoc] Registration.acceptLocationChange rewrote location for com.lptiyu.tanke</code>，后面的坐标在缓慢变化。</p>
+</div>
+</div>
+
+<p class="sp-cap">提交前过一遍</p>
+<div class="check">
+<div class="ci"><i></i><span>实例是安卓版本最高的那台</span></div>
+<div class="ci"><i></i><span><code>su -c id</code> 返回 uid=0</span></div>
+<div class="ci"><i></i><span>作用域只有系统框架 + 乐跑</span></div>
+<div class="ci"><i></i><span>巡航速度 2.5，面板显示巡航中</span></div>
+<div class="ci"><i></i><span>App 是巡航之后才启动的</span></div>
+<div class="ci"><i></i><span>配速、精度、卫星、打卡四项都对</span></div>
+</div>
+
+<h2 id="报错对照"><a href="#报错对照" class="headerlink" title="报错对照"></a>报错对照</h2><p>按左边现象查中间原因，照右边改。改完从对应的那一步重做，别接着往下点。</p>
+<div class="err">
+<div class="row"><span class="e">设备异常，请联系客服</span><span class="c">机型或 IMEI 没改，改完没重启实例</span><span class="f">属性设置里改完保存，重启实例再登录</span></div>
+<div class="row"><span class="e">无法识别设备</span><span class="c">品牌与型号不成对，或 IMEI 校验位错</span><span class="f">换同一家的一对机型，IMEI 点「随机」重取</span></div>
+<div class="row"><span class="e">定位失败，请开启 GPS</span><span class="c">模块没进 system_server，或权限只给了「大致位置」</span><span class="f">先看 logcat 有没有 SysLoc，再把权限改成「精确」</span></div>
+<div class="row"><span class="e">配速异常，本次不计入</span><span class="c">速度留着默认 5 m/s，或步频和配速对不上</span><span class="f">巡航改成 2.5 m/s，重开一趟</span></div>
+<div class="row"><span class="e">检测到模拟位置</span><span class="c">先开了 App 再开模块，或作用域没勾上乐跑</span><span class="f">杀掉 App，回到第四步重做</span></div>
+<div class="row"><span class="e">不在打卡范围内</span><span class="c">落点贴了边线，或速度太快跨过打卡半径</span><span class="f">落点往内圈挪两米，速度降一档</span></div>
+<div class="row"><span class="e">点开就闪退</span><span class="c">实例是 Android 9</span><span class="f">换 Android 15 的实例重装 App</span></div>
+<div class="row"><span class="e">人脸识别失败</span><span class="c">模拟器没有摄像头，也没有活体检测</span><span class="f">电脑端做不了，回真机跑</span></div>
+</div>
+
+<h2 id="参数表"><a href="#参数表" class="headerlink" title="参数表"></a>参数表</h2><p class="sp-cap">表 1 · 按这列填，右边是正常情况下该读到的数</p>
+
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>填什么</th>
+<th>该读到的数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>巡航速度</td>
+<td>2.5 m&#x2F;s</td>
+<td>vel&#x3D;2.5，配速 6′40″&#x2F;km</td>
+</tr>
+<tr>
+<td>配速区间</td>
+<td>6′00″–7′00″&#x2F;km</td>
+<td>学校规则多在 3′–8′&#x2F;km，超出不计数</td>
+</tr>
+<tr>
+<td>定位精度</td>
+<td>不用填，模块给</td>
+<td>2–5 米，会小幅跳</td>
+</tr>
+<tr>
+<td>可见卫星</td>
+<td>不用填</td>
+<td>18–22 颗</td>
+</tr>
+<tr>
+<td>基站与 WiFi</td>
+<td>不用填，模块给</td>
+<td>3 条 CellInfo、一个合成 SSID</td>
+</tr>
+<tr>
+<td>落点</td>
+<td>跑道内圈，离边线 2 米</td>
+<td>蓝点全程在跑道内</td>
+</tr>
+</tbody></table>
+<p>精度和卫星数不用填，由模块按环境生成。全程恒定 2 米、恒定 20 颗、全程不抖的记录，和真实跑步对不上。</p>
+<h2 id="两个注意"><a href="#两个注意" class="headerlink" title="两个注意"></a>两个注意</h2><div class="warn">
+<div class="wk"><svg viewBox="0 0 24 24"><path d="M12 4.6 3.4 19.4h17.2z"/><path d="M12 9.6v4.4M12 16.9v.01"/></svg>人脸与事后核查</div>
+<p>不少学校 2024 年之后加了人脸：河北师范大学要求启动跑步后每次识别在 <strong>30 秒内</strong>完成；青岛工学院写的是途中按提示核验；江汉大学装了无感抓拍。这一步要真摄像头和活体，模拟器给不出来，跑到一半弹出来就结束。</p>
+<p>另一层是 24 小时事后核查：判定作弊的记录作废，账号进黑名单 7 天。处分按次数往上走。</p>
+</div>
+
+<div class="tier">
+<div class="t t1"><span class="lv">首次</span><span class="bar"><i></i></span><span class="d">通报批评，取消当次成绩</span></div>
+<div class="t t2"><span class="lv">二次</span><span class="bar"><i></i></span><span class="d">本学期健康跑按 0 分计</span></div>
+<div class="t t3"><span class="lv">三次</span><span class="bar"><i></i></span><span class="d">校级违纪处分，记入档案</span></div>
+</div>
+
+<p class="sp-end">按顺序做完，一次 2 公里在电脑上约 13 分钟。卡住的地方基本都在第四步的速度和第五步的顺序上。</p>
+
+<p class="sp-cap">参考</p>
+<ol class="sp-ref">
+<li><span>01</span><a href="https://mumu.163.com/help/20210518/35048_948556.html" target="_blank" rel="noopener">MuMu 模拟器帮助中心 · 模拟器设置与设备异常</a></li>
+<li><span>02</span><a href="https://github.com/tiann/KernelSU" target="_blank" rel="noopener">KernelSU · 内核级 root 方案</a></li>
+<li><span>03</span><a href="https://github.com/LSPosed/LSPosed" target="_blank" rel="noopener">LSPosed · Xposed 框架（Zygisk / Riru）</a></li>
+<li><span>04</span><a href="https://sdgtb.hebtu.edu.cn/a/2025/03/19/1B99F34922814B788EBA4EC1327249CE.html" target="_blank" rel="noopener">河北师范大学 · 步道乐跑实施细则</a></li>
+<li><span>05</span><a href="http://xgb.qit.edu.cn/info/2011/9232.htm" target="_blank" rel="noopener">青岛工学院 · 校园健康跑活动通知</a></li>
+<li><span>06</span><a href="https://jwzx.jhun.edu.cn/56/a2/c7525a218786/pagem.htm" target="_blank" rel="noopener">江汉大学 · 学生课外锻炼通知</a></li>
+<li><span>07</span><a href="http://pe.wit.edu.cn/info/1069/8494.htm" target="_blank" rel="noopener">武汉工程大学 · 校园健康跑通知</a></li>
+</ol>
+
+  </div>
+</article>
+
+<div id="valine-comment"></div>
+
+
+
+<!-- 加载 Valine 脚本 -->
+<script src="https://unpkg.com/valine/dist/Valine.min.js"></script>
+
+<!-- 初始化 Valine -->
+<script>
+var valine = new Valine({
+    el: '#valine-comment',
+    'appId': 'ldZ7GUJGyRY2rCvf8gpAkXvS-gzGzoHsz',
+    'appKey': 'CnALuVOiJH2QVfBxHPtaxo6f'
+});
+</script>
+
+      </div>
+      
+        <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+         
+          <li><a href="/">Home</a></li>
+         
+          <li><a href="/about/">About</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a href="/diary/">Diary</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://github.com/AhPasT/PasT.github.io">Projects</a></li>
+        
+      </ul>
+    </div>
+
+    <div id="toc-footer" style="display: none">
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%81%E7%A8%8B%E4%B8%8E%E5%87%86%E5%A4%87"><span class="toc-number">1.</span> <span class="toc-text">流程与准备</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E4%B8%AA%E6%AD%A5%E9%AA%A4"><span class="toc-number">2.</span> <span class="toc-text">六个步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.1.</span> <span class="toc-text">建一台 Android 15 的实例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.2.</span> <span class="toc-text">装 root：用 KernelSU，不用设置里的开关</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.3.</span> <span class="toc-text">装模块，作用域只勾两项</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.4.</span> <span class="toc-text">落点放进跑道，速度填 2.5</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.5.</span> <span class="toc-text">确认巡航在跑，才打开步道乐跑</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">2.6.</span> <span class="toc-text">跑起来后核对四个数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%A5%E9%94%99%E5%AF%B9%E7%85%A7"><span class="toc-number">3.</span> <span class="toc-text">报错对照</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E8%A1%A8"><span class="toc-number">4.</span> <span class="toc-text">参数表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E4%B8%AA%E6%B3%A8%E6%84%8F"><span class="toc-number">5.</span> <span class="toc-text">两个注意</span></a></li></ol>
+    </div>
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://ahpast.top/2026/12/19/shuapao/"><i class="fa fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://ahpast.top/2026/12/19/shuapao/&text=步道乐跑刷跑教程（电脑端）"><i class="fa fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://ahpast.top/2026/12/19/shuapao/&is_video=false&description=步道乐跑刷跑教程（电脑端）"><i class="fa fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=步道乐跑刷跑教程（电脑端）&body=Check out this article: https://ahpast.top/2026/12/19/shuapao/"><i class="fa fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://ahpast.top/2026/12/19/shuapao/&title=步道乐跑刷跑教程（电脑端）"><i class="fa fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://ahpast.top/2026/12/19/shuapao/&name=步道乐跑刷跑教程（电脑端）&description="><i class="fa fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+      <ul>
+        <li id="toc"><a class="icon" href="#" onclick='$("#toc-footer").toggle();return false;'><i class="fa fa-list fa-lg" aria-hidden="true"></i> TOC</a></li>
+        <li id="share"><a class="icon" href="#" onclick='$("#share-footer").toggle();return false;'><i class="fa fa-share-alt fa-lg" aria-hidden="true"></i> Share</a></li>
+        <li id="top" style="display:none"><a class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a></li>
+        <li id="menu"><a class="icon" href="#" onclick='$("#nav-footer").toggle();return false;'><i class="fa fa-bars fa-lg" aria-hidden="true"></i> Menu</a></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+      
+      <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy; 2026 PasT.
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+         
+          <li><a href="/">Home</a></li>
+         
+          <li><a href="/about/">About</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a href="/diary/">Diary</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://github.com/AhPasT/PasT.github.io">Projects</a></li>
+        
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+      
+<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- Google Analytics -->
+
+<!-- Disqus Comments -->
+
+
+    </div>
+    <!-- 引入流星雨脚本 -->
+    
+    <script src="/js/meteor.js"></script>
+    
+    <script src="/js/past.js" defer></script>
+</body>
+</html>

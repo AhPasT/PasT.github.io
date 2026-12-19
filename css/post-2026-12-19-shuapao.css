@@ -1,0 +1,349 @@
+/* ============================================================
+   刷跑手册 · 操作手册版式  post-2026-12-19-shuapao
+   本页被 past.js 判定为 pt-post-custom（因为正文自带 <link>），
+   全局 pt-post 排版不生效，所以版式与配色在这里整套写全。
+   颜色全部取 --pt-* 变量，明暗自动同步。
+   ============================================================ */
+
+/* ---------- 一、正文底子 ---------- */
+html body.pt-skin.pt-post-custom .post .content{
+  max-width:700px!important;
+  margin:0 auto!important;
+  padding:0 0 8px!important;
+  font-family:var(--pt-serif);
+  font-size:16.8px;
+  line-height:1.95;
+  color:var(--pt-ink-2);
+}
+html body.pt-skin.pt-post-custom .post .content p{margin:0 0 1.05em; font-size:inherit;}
+html body.pt-skin.pt-post-custom .post .content strong,b{color:var(--pt-ink); font-weight:600;}
+html body.pt-skin.pt-post-custom .post .content a{color:var(--pt-accent); text-decoration:none; border-bottom:1px solid var(--pt-rule);}
+html body.pt-skin.pt-post-custom .post .content a:hover{border-bottom-color:var(--pt-accent);}
+html body.pt-skin.pt-post-custom .post .content ul,
+html body.pt-skin.pt-post-custom .post .content ol{padding-left:1.3em; margin:0 0 1.05em;}
+html body.pt-skin.pt-post-custom .post .content li{margin:.34em 0; color:var(--pt-ink-2); font-size:inherit;}
+html body.pt-skin.pt-post-custom .post .content hr{border:0; border-top:1px solid var(--pt-rule); margin:34px 0;}
+html body.pt-skin.pt-post-custom .post .content img{max-width:100%; height:auto; border-radius:2px;}
+html body.pt-skin.pt-post-custom .post .content blockquote{
+  margin:24px 0; padding:2px 0 2px 18px;
+  border-left:2px solid var(--pt-accent); background:none;
+  color:var(--pt-ink-2); font-style:normal;
+}
+html body.pt-skin.pt-post-custom .post .content blockquote p{margin:0 0 .4em;}
+html body.pt-skin.pt-post-custom .post .content code{
+  font-family:var(--pt-mono); font-size:.87em;
+  background:var(--pt-paper-2); color:var(--pt-ink);
+  border:1px solid var(--pt-rule-soft); padding:1px 4px; border-radius:2px;
+}
+html body.pt-skin.pt-post-custom .post .content pre{
+  background:var(--pt-paper-2); border:1px solid var(--pt-rule);
+  padding:15px 17px; overflow:auto; border-radius:2px;
+  font-size:12.5px; line-height:1.8;
+}
+html body.pt-skin.pt-post-custom .post .content pre code{background:none; border:0; padding:0;}
+
+/* 表格：纸面细线，首列深墨 */
+html body.pt-skin.pt-post-custom .post .content > table,
+html body.pt-skin.pt-post-custom .post .content table{
+  width:100%; border-collapse:collapse; margin:14px 0 18px;
+  font-family:var(--pt-sans); font-size:13px; line-height:1.8;
+  background:none;
+}
+html body.pt-skin.pt-post-custom .post .content table th,
+html body.pt-skin.pt-post-custom .post .content table td{
+  background:none; border:0; border-bottom:1px solid var(--pt-rule-soft);
+  padding:10px 12px 10px 0; text-align:left; vertical-align:top;
+}
+html body.pt-skin.pt-post-custom .post .content table th{
+  font:500 10.5px/1.5 var(--pt-sans); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--pt-ink-3); border-bottom:1px solid var(--pt-rule);
+}
+html body.pt-skin.pt-post-custom .post .content table td{color:var(--pt-ink-2);}
+html body.pt-skin.pt-post-custom .post .content table tr td:first-child{color:var(--pt-ink);}
+html body.pt-skin.pt-post-custom .post .content table code{font-size:11.5px; white-space:nowrap;}
+
+/* ---------- 二、章节标题 ---------- */
+html body.pt-skin.pt-post-custom .post > header{max-width:700px!important; margin:0 auto!important; padding:0 0 6px!important;}
+html body.pt-skin.pt-post-custom .post .content{margin-top:0!important; padding-top:0!important;}
+html body.pt-skin.pt-post-custom .post .content{counter-reset:spsec;}
+html body.pt-skin.pt-post-custom .post .content h2{
+  counter-increment:spsec;
+  display:flex; align-items:baseline; gap:11px;
+  margin:50px 0 17px; padding:0 0 11px;
+  border:0; border-bottom:1px solid var(--pt-rule);
+  font-family:var(--pt-serif); font-size:21px; font-weight:600;
+  line-height:1.4; letter-spacing:.005em; color:var(--pt-ink);
+  text-transform:none;
+}
+html body.pt-skin.pt-post-custom .post .content h2::before{
+  content:"0" counter(spsec)!important; display:inline-block!important; position:static!important; left:auto!important; top:auto!important;
+  font:500 10.5px/1 var(--pt-mono); letter-spacing:.12em; color:var(--pt-accent);
+  transform:translateY(-2px);
+}
+html body.pt-skin.pt-post-custom .post .content h2 .headerlink{display:none!important;}
+html body.pt-skin.pt-post-custom .post .content h3{
+  margin:32px 0 10px; font-family:var(--pt-serif); font-size:16.5px; font-weight:600;
+  line-height:1.55; color:var(--pt-ink);
+}
+
+/* ---------- 三、首屏元信息 ---------- */
+.sp-meta{
+  display:grid; grid-template-columns:1fr 1fr; margin:0 0 22px;
+  border-top:1px solid var(--pt-rule); border-bottom:1px solid var(--pt-rule);
+}
+.sp-meta>div{padding:13px 20px 13px 0; border-bottom:1px solid var(--pt-rule-soft);}
+.sp-meta>div:nth-child(odd){border-right:1px solid var(--pt-rule-soft); padding-right:22px;}
+.sp-meta>div:nth-child(even){padding-left:22px;}
+.sp-meta>div:nth-last-child(-n+2){border-bottom:0;}
+.sp-meta .k{
+  display:block; margin-bottom:6px;
+  font:500 9.5px/1 var(--pt-sans); letter-spacing:.18em; text-transform:uppercase; color:var(--pt-ink-3);
+}
+.sp-meta .v{font:400 12.5px/1.55 var(--pt-sans); color:var(--pt-ink);}
+.sp-lead{
+  margin:0 0 4px!important; padding-left:14px; border-left:2px solid var(--pt-accent);
+  font-size:15px!important; line-height:1.9!important; color:var(--pt-ink-2)!important;
+}
+
+/* ---------- 四、五层结构（竖向阶梯） ---------- */
+.sp-flow{margin:18px 0 4px; border-top:1px solid var(--pt-rule);}
+.sp-flow .fi{
+  display:grid; grid-template-columns:26px 24px 104px 1fr; gap:0 12px;
+  align-items:center; padding:12px 0; border-bottom:1px solid var(--pt-rule-soft);
+}
+.sp-flow .fi .n{font:500 9.5px/1 var(--pt-mono); letter-spacing:.1em; color:var(--pt-ink-3);}
+.sp-flow .fi svg{
+  display:block; width:19px; height:19px; fill:none; stroke:var(--pt-ink-2);
+  stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+}
+.sp-flow .fi .t{font:600 13.5px/1.5 var(--pt-sans); color:var(--pt-ink);}
+.sp-flow .fi .d{font:400 12.5px/1.65 var(--pt-sans); color:var(--pt-ink-3);}
+.sp-flow .fi:last-child{
+  background:var(--pt-paper-2); padding-left:10px; padding-right:10px;
+  border-bottom-color:var(--pt-rule);
+}
+.sp-flow .fi:last-child svg{stroke:var(--pt-accent);}
+.sp-flow .fi:last-child .t::after{
+  content:"关键"; margin-left:8px; padding:2px 5px;
+  font:500 9px/1 var(--pt-mono); letter-spacing:.08em; color:var(--pt-accent);
+  border:1px solid var(--pt-accent); vertical-align:1px;
+}
+
+/* ---------- 五、步骤卡 ---------- */
+.step{
+  display:grid; grid-template-columns:56px 1fr; gap:0 22px; align-items:start;
+  padding:24px 0 4px; border-top:1px solid var(--pt-rule);
+}
+.step:first-of-type{border-top:0;}
+.step .shead{
+  align-self:start;
+  display:grid; grid-template-columns:auto auto; justify-content:start;
+  align-items:center; gap:7px;
+}
+.step .sno{font:400 23px/1 var(--pt-serif); color:var(--pt-ink-3); letter-spacing:-.02em;}
+.step .sic{display:block; line-height:0;}
+.step .sic svg{
+  display:block; width:16px; height:16px; fill:none; stroke:var(--pt-accent);
+  stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round;
+}
+html body.pt-skin.pt-post-custom .post .content .step h3{
+  display:flex; align-items:center; gap:8px;
+  margin:0 0 11px; padding:0; border:0;
+  font-size:17.5px; line-height:1.5; color:var(--pt-ink)!important;
+}
+.step p{margin:0 0 11px; font-size:14.8px; line-height:1.92;}
+.step ul{margin:0 0 12px; padding-left:1.15em;}
+.step ul li{font-size:14.8px; line-height:1.9; margin:.3em 0;}
+
+/* 路径 / 取值 */
+.kv{
+  display:grid; grid-template-columns:52px 1fr; gap:0 12px;
+  padding:8px 11px; margin:0 0 12px;
+  background:var(--pt-paper-2); border:1px solid var(--pt-rule-soft);
+}
+.kv .k{font:500 9.5px/2 var(--pt-mono); letter-spacing:.1em; color:var(--pt-ink-3);}
+.kv .v{font:400 12.5px/1.8 var(--pt-sans); color:var(--pt-ink);}
+
+/* 成功的样子 */
+.ok{
+  position:relative; margin:0 0 2px; padding-left:20px;
+  font-size:13.2px; line-height:1.8; color:var(--pt-ink-2);
+}
+.ok::before{
+  content:""; position:absolute; left:1px; top:.62em; width:10px; height:5px;
+  border-left:1.4px solid var(--pt-accent); border-bottom:1.4px solid var(--pt-accent);
+  transform:rotate(-45deg);
+}
+
+/* 命令 */
+.sp-code{
+  margin:0 0 12px; padding:10px 12px; overflow-x:auto;
+  background:var(--pt-paper-2); border:1px solid var(--pt-rule-soft);
+  font:400 12.5px/1.8 var(--pt-mono); color:var(--pt-ink); white-space:pre;
+}
+
+/* ---------- 六、报错对照 ---------- */
+.err{border-top:1px solid var(--pt-rule); margin-top:2px;}
+.err .row{
+  display:grid; grid-template-columns:minmax(180px,232px) 1fr;
+  gap:3px 22px; padding:14px 0; border-bottom:1px solid var(--pt-rule-soft); align-items:start;
+}
+.err .e{grid-row:1 / span 2; font:400 12.2px/1.75 var(--pt-mono); color:var(--pt-ink);}
+.err .e::before{content:"「"; color:var(--pt-ink-3);}
+.err .e::after{content:"」"; color:var(--pt-ink-3);}
+.err .c{font:400 12.2px/1.7 var(--pt-sans); color:var(--pt-ink-3);}
+.err .c::before{content:"原因 · "; color:var(--pt-ink-3); letter-spacing:.04em;}
+.err .f{font:400 12.6px/1.7 var(--pt-sans); color:var(--pt-ink-2);}
+.err .f::before{content:"处理 · "; color:var(--pt-accent); letter-spacing:.04em;}
+
+/* ---------- 七、三条防线 ---------- */
+.layers{margin:16px 0 2px; border-top:1px solid var(--pt-rule);}
+.layers .ly{
+  display:grid; grid-template-columns:24px 122px 1fr; gap:0 14px;
+  padding:14px 0; border-bottom:1px solid var(--pt-rule-soft); align-items:start;
+}
+.layers .ly svg{
+  width:19px; height:19px; margin-top:3px; fill:none; stroke:var(--pt-ink-2);
+  stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+}
+.layers .ly .nm{display:block; font:600 14px/1.5 var(--pt-serif); color:var(--pt-ink);}
+.layers .ly .en{display:block; font:500 9px/1.7 var(--pt-mono); letter-spacing:.14em; color:var(--pt-ink-3); text-transform:uppercase;}
+.layers .ly .tx{font:400 13px/1.85 var(--pt-sans); color:var(--pt-ink-2);}
+
+/* ---------- 八、题注 ---------- */
+.sp-cap{
+  margin:24px 0 8px!important;
+  font:500 10px/1 var(--pt-sans)!important; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--pt-ink-3)!important;
+}
+
+/* ---------- 九、警示块 ---------- */
+.warn{margin:18px 0; padding:16px 18px 14px; border:1px solid var(--pt-accent); border-left-width:3px;}
+.warn .wk{
+  display:flex; align-items:center; gap:7px; margin-bottom:9px;
+  font:500 9.5px/1 var(--pt-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--pt-accent);
+}
+.warn .wk svg{width:15px; height:15px; fill:none; stroke:var(--pt-accent); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;}
+.warn p{margin:0 0 9px; font-size:13.8px; line-height:1.88;}
+.warn p:last-child{margin-bottom:0;}
+
+/* ---------- 十、处罚阶梯 ---------- */
+.tier{margin:16px 0 2px; border-top:1px solid var(--pt-rule);}
+.tier .t{
+  display:grid; grid-template-columns:44px 96px 1fr; gap:0 14px;
+  align-items:center; padding:13px 0; border-bottom:1px solid var(--pt-rule-soft);
+}
+.tier .lv{font:500 9.5px/1 var(--pt-mono); letter-spacing:.1em; color:var(--pt-ink-3);}
+.tier .bar{height:2px; background:var(--pt-rule); position:relative;}
+.tier .bar i{position:absolute; left:0; top:0; bottom:0; background:var(--pt-ink-3); display:block;}
+.tier .t1 .bar i{width:26%;}
+.tier .t2 .bar i{width:58%;}
+.tier .t3 .bar i{width:100%; background:var(--pt-accent);}
+.tier .d{font:400 12.8px/1.75 var(--pt-sans); color:var(--pt-ink-2);}
+
+/* ---------- 十一、数字条 ---------- */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); margin:18px 0 6px; border:1px solid var(--pt-rule);}
+.stats .s{padding:16px 14px; border-right:1px solid var(--pt-rule);}
+.stats .s:last-child{border-right:0;}
+.stats .num{display:block; font:400 30px/1 var(--pt-serif); letter-spacing:-.02em; color:var(--pt-ink);}
+.stats .num small{font:400 11px/1 var(--pt-sans); color:var(--pt-ink-3); margin-left:4px; letter-spacing:0;}
+.stats .lb{display:block; margin-top:8px; font:400 11.5px/1.6 var(--pt-sans); color:var(--pt-ink-3);}
+
+/* ---------- 十二、检查清单 ---------- */
+.check{margin:14px 0 2px; display:grid; grid-template-columns:1fr 1fr; gap:0 24px;}
+.check .ci{
+  display:flex; align-items:flex-start; gap:9px; padding:9px 0;
+  border-bottom:1px solid var(--pt-rule-soft);
+  font:400 13px/1.7 var(--pt-sans); color:var(--pt-ink-2);
+}
+.check .ci i{flex:0 0 auto; width:12px; height:12px; margin-top:4px; border:1px solid var(--pt-ink-3); display:block;}
+
+/* ---------- 十三、参考 / 收尾 ---------- */
+.sp-ref{margin:12px 0 0; padding:0; list-style:none; border-top:1px solid var(--pt-rule);}
+.sp-ref li{
+  display:grid; grid-template-columns:24px 1fr; gap:0 8px; margin:0;
+  padding:9px 0; border-bottom:1px solid var(--pt-rule-soft);
+  font:400 12.2px/1.75 var(--pt-sans); color:var(--pt-ink-2);
+}
+.sp-ref li span{font:500 9.5px/2.1 var(--pt-mono); color:var(--pt-ink-3);}
+.sp-ref a{color:var(--pt-ink-2); text-decoration:none; border-bottom:1px solid var(--pt-rule);}
+.sp-ref a:hover{color:var(--pt-ink); border-bottom-color:var(--pt-ink-3);}
+.sp-end{
+  margin:28px 0 0; padding-top:18px; border-top:1px solid var(--pt-rule);
+  font:400 16px/1.85 var(--pt-serif); color:var(--pt-ink);
+}
+
+/* ---------- 十四、响应式 ---------- */
+@media (max-width:720px){
+  html body.pt-skin.pt-post-custom .post .content{font-size:16.2px;}
+  html body.pt-skin.pt-post-custom .post .content h2{font-size:19px; margin:42px 0 15px; gap:9px;}
+  html body.pt-skin.pt-post-custom .post .content h2::before{font-size:10px;}
+  .sp-meta{grid-template-columns:1fr;}
+  .sp-meta>div{padding:11px 0!important; border-right:0!important; border-bottom:1px solid var(--pt-rule-soft)!important;}
+  .sp-meta>div:last-child{border-bottom:0!important;}
+  .sp-meta .v{font-size:12.6px;}
+  .sp-lead{font-size:14.2px!important; line-height:1.85!important; padding-left:12px;}
+  .sp-flow .fi{grid-template-columns:24px 22px 1fr; gap:4px 10px; align-items:start; padding:12px 0;}
+  .sp-flow .fi svg{margin-top:1px; width:18px; height:18px;}
+  .sp-flow .fi .t{grid-column:3;}
+  .sp-flow .fi .d{grid-column:2 / -1; margin-top:2px;}
+  .step{grid-template-columns:1fr; gap:0; padding:20px 0 2px;}
+  .step .shead{margin-bottom:8px;}
+  .step .sno{font-size:20px;}
+  .step .sic svg{width:15px; height:15px;}
+  html body.pt-skin.pt-post-custom .post .content .step h3{font-size:16px; margin-bottom:9px;}
+  .step p,.step ul li{font-size:14px; line-height:1.88;}
+  .kv{grid-template-columns:1fr; gap:2px; padding:8px 10px;}
+  .err .row{grid-template-columns:1fr; gap:5px; padding:12px 0;}
+  .err .c::before{content:"原因 · "; color:var(--pt-ink-3);}
+  .err .f::before{content:"处理 · "; color:var(--pt-ink-3);}
+  .layers .ly{grid-template-columns:22px 1fr; gap:2px 10px;}
+  .layers .ly .en{grid-column:2;}
+  .layers .ly .tx{grid-column:2; font-size:12.6px; line-height:1.8; margin-top:3px;}
+  .tier .t{grid-template-columns:40px 1fr; gap:5px 10px;}
+  .tier .t .d{grid-column:1 / -1;}
+  .stats{grid-template-columns:1fr;}
+  .stats .s{border-right:0; border-bottom:1px solid var(--pt-rule); padding:13px 14px;}
+  .stats .s:last-child{border-bottom:0;}
+  .stats .num{font-size:26px;}
+  .check{grid-template-columns:1fr;}
+  .warn{padding:14px 14px 12px;}
+  .warn p{font-size:13.2px; line-height:1.84;}
+  .sp-end{font-size:15px;}
+  html body.pt-skin.pt-post-custom .post .content table{font-size:12.6px;}
+  html body.pt-skin.pt-post-custom .post .content table th,html body.pt-skin.pt-post-custom .post .content table td{padding:8px 8px 8px 0;}
+}
+
+/* 本页章节不编号，编号只在步骤卡上 */
+html body.pt-skin.pt-post-custom .post .content h2::before{content:none!important; display:none!important;}
+
+/* 手机端顶部留白收紧，标题不下沉 */
+@media (max-width:700px){
+  html body.pt-skin.pt-post-custom .post{padding-top:8px!important}
+  html body.pt-skin.pt-post-custom .post > header{padding-top:20px!important}
+  html body.pt-skin.pt-post-custom .post .content{padding-top:26px!important}
+}@media (max-width:700px){
+  html body.pt-skin.pt-post-custom .post .posttitle{padding-top:6px!important; padding-bottom:6px!important}
+  html body.pt-skin.pt-post-custom .post .content{padding-top:22px!important}
+}
+/* 长代码在正文列里折行，避免横向截断 */
+html body.pt-skin.pt-post-custom .post .content pre code{white-space:pre-wrap!important; overflow-wrap:anywhere; word-break:break-word;}
+html body.pt-skin.pt-post-custom .post .content pre{overflow-x:hidden;}
+
+/* 三结论条：整组不用「最后一条加重」那套 */
+html body.pt-skin.pt-post-custom .post .content .sp-flow.plain .fi:last-child{background:none; box-shadow:none; outline:0; border-bottom:1px solid var(--pt-rule-soft);}
+html body.pt-skin.pt-post-custom .post .content .sp-flow.plain .fi:last-child .t{color:var(--pt-ink);}html body.pt-skin.pt-post-custom .post .content .sp-flow.plain .fi:last-child{background:none!important; padding-left:0!important; padding-right:0!important; border-bottom:1px solid var(--pt-rule-soft)!important;}
+html body.pt-skin.pt-post-custom .post .content .sp-flow.plain .fi:last-child .t::after{content:none!important; display:none!important;}
+html body.pt-skin.pt-post-custom .post .content .sp-flow.plain .fi:last-child svg{stroke:var(--pt-ink-2)!important;}
+/* highlight.js 生成的表格结构：去掉行号列，代码折行不横截 */
+html body.pt-skin.pt-post-custom .post .content figure.highlight{margin:16px 0 20px; background:var(--pt-paper-2); border:1px solid var(--pt-rule); border-radius:2px;}
+html body.pt-skin.pt-post-custom .post .content figure.highlight table{table-layout:fixed!important; width:100%!important; margin:0!important; border:0!important; background:none!important;}
+html body.pt-skin.pt-post-custom .post .content figure.highlight .gutter{display:none!important;}
+html body.pt-skin.pt-post-custom .post .content figure.highlight td.code{width:100%!important; padding:0!important; border:0!important;}
+html body.pt-skin.pt-post-custom .post .content figure.highlight pre{margin:0!important; padding:15px 17px!important; border:0!important; background:none!important; overflow:visible!important; font-size:12.4px!important; line-height:1.75!important;}
+html body.pt-skin.pt-post-custom .post .content figure.highlight pre,
+html body.pt-skin.pt-post-custom .post .content figure.highlight code{white-space:pre-wrap!important; word-break:break-word!important; overflow-wrap:anywhere!important; color:var(--pt-ink-2);}
+/* 锚点跳转时给固定顶栏留位，标题不被压住 */
+html body.pt-skin.pt-post-custom .post .content h2,
+html body.pt-skin.pt-post-custom .post .content h3,
+html body.pt-skin.pt-post-custom .post .content .step{scroll-margin-top:76px;}

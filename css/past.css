@@ -1,0 +1,1188 @@
+/* ============================================================
+   PasT. past.css  —  单轴编辑部 · 纸白 / 墨黑
+   只做三件事：换掉旧外壳、重建字标、把列表统一成单轴行。
+   不碰 .post（文章正文）与 diary-*.css，日记专属排版原样保留。
+   ============================================================ */
+
+:root{
+  --pt-paper:#f7f5f0; --pt-paper-2:#efebe1; --pt-ink:#1a1916; --pt-ink-2:#57534a; --pt-ink-3:#968f80;
+  --pt-rule:#ded8ca; --pt-rule-soft:#e9e4d8; --pt-accent:#b4442c; --pt-bar:rgba(247,245,240,.94);
+  --pt-serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --pt-sans:-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --pt-mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --pt-max:1180px;
+  --hl-c:#9c9484; --hl-k:#a8412a; --hl-s:#4b6b3f; --hl-n:#8a5a1f;
+  --hl-f:#2f5d7c; --hl-a:#6b4a86; --hl-d:#9b3b3b;
+}
+html[data-theme="dark"]{
+  --pt-paper:#12110f; --pt-paper-2:#1b1a17; --pt-ink:#eae6dc; --pt-ink-2:#a8a294; --pt-ink-3:#726c60;
+  --pt-rule:#2e2b26; --pt-rule-soft:#232019; --pt-accent:#d9613f; --pt-bar:rgba(18,17,15,.94);
+  --hl-c:#6f6a5e; --hl-k:#e0805f; --hl-s:#a7c48c; --hl-n:#d8b06a;
+  --hl-f:#8bb8d8; --hl-a:#bda6dc; --hl-d:#d98a8a;
+}
+
+/* ---------- 旧外壳清场（只在首页生效，文章页不动） ---------- */
+body.pt-home .banner,
+body.pt-home #starfield,
+body.pt-home .solar,
+body.pt-home #wrapper.wrapper{display:none!important;}
+body.pt-home{background:var(--pt-paper)!important;color:var(--pt-ink)!important;}
+body.pt-home .background{background:none!important;}
+
+/* ---------- 顶栏：吸顶实底条，与内容物理分离 ---------- */
+.pt-bar{
+  position:sticky; top:0; z-index:60;
+  background:var(--pt-bar); color:var(--pt-ink);
+  border-bottom:1px solid var(--pt-rule);
+  -webkit-backdrop-filter:saturate(1.1) blur(6px); backdrop-filter:saturate(1.1) blur(6px);
+  transition:box-shadow .3s ease;
+}
+body.scrolled .pt-bar{box-shadow:0 1px 0 rgba(0,0,0,.03),0 6px 18px -14px rgba(0,0,0,.35);}
+.pt-bar-in{
+  max-width:var(--pt-max); margin:0 auto; padding:13px 24px;
+  display:flex; align-items:center; gap:24px;
+}
+.pt-bar .pt-nav{margin-left:auto; display:flex; align-items:center; gap:26px;}
+.pt-bar .pt-nav a{
+  font:500 12.5px/1 var(--pt-sans); letter-spacing:.08em; text-transform:uppercase;
+  color:var(--pt-ink-2); text-decoration:none; padding:6px 0; border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.pt-bar .pt-nav a:hover{color:var(--pt-ink);}
+.pt-bar .pt-nav a.on{color:var(--pt-ink); border-bottom-color:var(--pt-accent);}
+
+/* 顶栏缩小字标：静态，与页面大标题不重复 */
+.pt-mark-mini{
+  display:inline-flex; align-items:baseline; text-decoration:none;
+  font-family:var(--pt-serif); font-size:19px; line-height:1; letter-spacing:-.01em;
+}
+.pt-mark-mini .P,.pt-mark-mini .T{font-weight:600; color:var(--pt-ink);}
+.pt-mark-mini .as{font-weight:300; color:var(--pt-ink-2); padding:0 .06em;}
+.pt-mark-mini .dot{font-weight:600; color:var(--pt-accent);}
+
+/* 明暗开关：太阳 / 月亮 + 中文，图标随切换旋转淡入淡出 */
+.pt-theme{
+  display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  background:none; border:1px solid var(--pt-rule); color:var(--pt-ink-2);
+  font:500 12px/1 var(--pt-sans); letter-spacing:.06em;
+  padding:8px 11px; border-radius:2px; transition:border-color .2s,color .2s;
+}
+.pt-theme:hover{border-color:var(--pt-ink-3); color:var(--pt-ink);}
+.pt-theme .ics{position:relative; display:block; width:14px; height:14px;}
+.pt-theme .ic{
+  position:absolute; left:0; top:0; width:14px; height:14px;
+  opacity:0; transform:scale(.6) rotate(-30deg);
+  transition:opacity .24s ease, transform .28s cubic-bezier(.33,0,.2,1);
+}
+.pt-theme .ic svg{display:block; width:14px; height:14px; fill:currentColor; stroke:none;}
+.pt-theme .ic.sun svg path{fill:none; stroke:currentColor; stroke-width:1.45; stroke-linecap:round;}
+.pt-theme .ic.sun{opacity:1; transform:none;}
+html[data-theme="dark"] .pt-theme .ic.sun{opacity:0; transform:scale(.6) rotate(30deg);}
+html[data-theme="dark"] .pt-theme .ic.moon{opacity:1; transform:none;}
+.pt-theme .lbl::after{content:"白昼";}
+html[data-theme="dark"] .pt-theme .lbl::after{content:"暗黑";}
+
+/* ---------- 首页容器 ---------- */
+.pt-wrap{max-width:var(--pt-max); margin:0 auto; padding:0 24px 72px;}
+
+/* ---------- 字标：PT 收拢 → 滑开 → as 淡入 → 句点落下 ---------- */
+.pt-hero{padding:0 0 44px;}
+.pt-mark{
+  position:relative; display:inline-flex; align-items:baseline;
+  font-family:var(--pt-serif); font-weight:600;
+  font-size:clamp(64px,12.5vw,96px); line-height:.84; letter-spacing:-.015em;
+  cursor:pointer; -webkit-user-select:none; user-select:none;
+}
+.pt-mark .P,.pt-mark .T{font-weight:600; opacity:0;
+  animation:ptIn .52s cubic-bezier(.2,.7,.2,1) both, ptOpen .70s cubic-bezier(.4,0,.2,1) .92s both;}
+.pt-mark .P{translate:-.50em 0; animation-delay:.10s,.92s;}
+.pt-mark .T{translate:.50em 0;  animation-delay:.34s,.92s;}
+.pt-mark .as{
+  font-weight:300; color:var(--pt-ink-2); opacity:0; padding:0 .04em;
+  animation:ptFade .38s cubic-bezier(.4,0,.2,1) 1.62s both;
+}
+.pt-mark .dot{
+  color:var(--pt-accent); opacity:0; margin-left:-.09em; transform-origin:50% 78%;
+  animation:ptDot .40s cubic-bezier(.2,1.25,.35,1) 1.96s both;
+}
+.pt-mark .sweep{
+  position:absolute; left:0; right:0; bottom:-.10em; height:1px; background:var(--pt-ink);
+  opacity:0; transform:scaleX(.2); transform-origin:0 50%;
+  animation:ptSweep 6.4s cubic-bezier(.4,0,.2,1) 2.45s infinite;
+}
+@keyframes ptIn{from{opacity:0; transform:translateY(.10em)} to{opacity:1; transform:none}}
+@keyframes ptOpen{to{translate:0 0}}
+@keyframes ptFade{from{opacity:0} to{opacity:1}}
+@keyframes ptDot{from{opacity:0; transform:scale(.15)} to{opacity:1; transform:scale(1)}}
+@keyframes ptSweep{
+  0%{opacity:0; transform:scaleX(.2)}
+  4%{opacity:.55}
+  100%{opacity:0; transform:scaleX(1)}
+}
+
+/* 注脚 */
+.pt-legend{
+  margin-top:22px; display:flex; flex-wrap:wrap; align-items:baseline; gap:10px;
+  font:400 11.5px/1 var(--pt-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--pt-ink-3);
+}
+.pt-legend b{font-weight:500; color:var(--pt-ink-2); text-transform:none;}
+.pt-legend .sep{color:var(--pt-ink-3); opacity:.62;}
+
+/* ---------- 引言 ---------- */
+.pt-lede{padding:0 0 64px;}
+.pt-lede p{
+  max-width:40rem; margin:0;
+  font:400 17px/1.95 var(--pt-serif); color:var(--pt-ink);
+  text-align:justify; text-justify:inter-ideograph;
+}
+.pt-acts{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px;}
+.pt-acts a{
+  display:inline-flex; align-items:center; gap:9px;
+  padding:11px 16px; border:1px solid var(--pt-rule); border-radius:2px;
+  font:500 12px/1 var(--pt-sans); letter-spacing:.10em; text-transform:uppercase;
+  color:var(--pt-ink); text-decoration:none; background:transparent;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.pt-acts a em{font-style:normal; color:var(--pt-ink-3); transition:color .2s,transform .2s;}
+.pt-acts a:hover{background:var(--pt-paper-2); border-color:var(--pt-ink-3);}
+.pt-acts a:hover em{color:var(--pt-accent); transform:translateX(2px);}
+
+/* ---------- 精选 ---------- */
+.pt-pick{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:18px 0 20px; border-top:1px solid var(--pt-rule); border-bottom:1px solid var(--pt-rule);
+  margin-bottom:56px; text-decoration:none; color:inherit;
+  transition:background .2s;
+}
+.pt-pick:hover{background:var(--pt-paper-2);}
+.pt-pick .badge{
+  font:500 10.5px/1 var(--pt-mono); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--pt-accent); border:1px solid var(--pt-accent); padding:5px 7px; border-radius:2px;
+}
+.pt-pick .k{font:500 11px/1 var(--pt-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--pt-ink-3);}
+.pt-pick .tt{font:400 17px/1.4 var(--pt-serif); color:var(--pt-ink);}
+.pt-pick .dt{margin-left:auto; font:400 12px/1 var(--pt-mono); color:var(--pt-ink-3);}
+
+/* ---------- 分区标题 ---------- */
+.pt-sec{margin-bottom:56px;}
+.pt-sec-head{
+  display:flex; align-items:baseline; gap:14px;
+  padding-bottom:12px; border-bottom:1px solid var(--pt-rule); margin-bottom:4px;
+}
+.pt-sec-head h2{
+  margin:0; font:600 13px/1 var(--pt-sans); letter-spacing:.16em; text-transform:uppercase; color:var(--pt-ink);
+}
+.pt-sec-head span{font:400 11.5px/1 var(--pt-mono); color:var(--pt-ink-3);}
+.pt-sec-head a{
+  margin-left:auto; font:500 11.5px/1 var(--pt-mono); letter-spacing:.10em; text-transform:uppercase;
+  color:var(--pt-ink-3); text-decoration:none; transition:color .2s;
+}
+.pt-sec-head a:hover{color:var(--pt-accent);}
+
+/* ---------- 单轴行 ---------- */
+.pt-rows{list-style:none; margin:0; padding:0;}
+.pt-rows li{border-bottom:1px solid var(--pt-rule-soft);}
+.pt-rows a{
+  display:grid; grid-template-columns:96px 1fr auto 18px; align-items:baseline; gap:18px;
+  padding:17px 4px; text-decoration:none; color:inherit;
+  transition:background .2s,padding .2s;
+}
+.pt-rows a:hover{background:var(--pt-paper-2); padding-left:10px; padding-right:10px;}
+.pt-rows .d{font:400 12px/1.5 var(--pt-mono); color:var(--pt-ink-3); letter-spacing:.03em;}
+.pt-rows .t{font:400 17px/1.55 var(--pt-serif); color:var(--pt-ink);}
+.pt-rows .k{
+  font:500 10.5px/1 var(--pt-mono); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--pt-ink-3); border:1px solid var(--pt-rule); padding:5px 7px; border-radius:2px; white-space:nowrap;
+}
+.pt-rows .k.pick{color:var(--pt-accent); border-color:var(--pt-accent);}
+.pt-rows .ar{font:400 13px/1 var(--pt-mono); color:var(--pt-ink-3); opacity:0; transition:opacity .2s,transform .2s;}
+.pt-rows a:hover .ar{opacity:1; transform:translateX(3px); color:var(--pt-accent);}
+
+/* ---------- 分页 ---------- */
+body.pt-skin .pagination,
+body.pt-skin .page-nav,
+body.pt-skin #page-nav{
+  display:flex;align-items:center;gap:16px;justify-content:center;
+  padding:34px 0 0;font:500 11.5px/1 var(--pt-mono);letter-spacing:.10em;text-transform:uppercase;
+}
+body.pt-skin .pagination a,
+body.pt-skin .page-nav a,
+body.pt-skin #page-nav a{
+  color:var(--pt-ink-2)!important;text-decoration:none;border:1px solid var(--pt-rule);
+  padding:9px 13px;border-radius:2px;transition:border-color .2s,color .2s,background .2s;
+}
+body.pt-skin .pagination a:hover,
+body.pt-skin .page-nav a:hover,
+body.pt-skin #page-nav a:hover{border-color:var(--pt-ink-3);color:var(--pt-ink)!important;background:var(--pt-paper-2);}
+body.pt-skin .pagination .current,
+body.pt-skin .page-nav .current,
+body.pt-skin #page-nav .current{color:var(--pt-accent)!important;border-color:var(--pt-accent);padding:9px 13px;}
+
+/* ---------- 脚注 ---------- */
+.pt-foot{
+  border-top:1px solid var(--pt-rule); margin-top:24px;
+  padding:26px 0 0; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:baseline;
+  font:400 11.5px/1.6 var(--pt-mono); letter-spacing:.08em; color:var(--pt-ink-3);
+}
+.pt-foot .r{margin-left:auto; display:flex; gap:18px; flex-wrap:wrap;}
+.pt-foot a{color:var(--pt-ink-2); text-decoration:none; transition:color .2s;}
+.pt-foot a:hover{color:var(--pt-accent);}
+
+/* ---------- 归档页 / 日记页：沿用行样式 ---------- */
+.post-list .post-item{display:grid; grid-template-columns:96px 1fr; gap:18px; align-items:baseline;
+  padding:15px 4px; border-bottom:1px solid var(--pt-rule-soft); list-style:none;}
+.post-list .post-item .meta{font:400 12px/1.5 var(--pt-mono); color:var(--pt-ink-3);}
+.post-list .post-item a{font:400 16.5px/1.55 var(--pt-serif); color:var(--pt-ink); text-decoration:none;}
+.post-list .post-item:hover{background:var(--pt-paper-2);}
+
+.diary-list{list-style:none; margin:0; padding:0;}
+.diary-item{display:grid; grid-template-columns:96px 1fr; gap:18px; align-items:baseline;
+  padding:15px 4px; border-bottom:1px solid var(--pt-rule-soft);}
+.diary-item .diary-date{font:400 12px/1.5 var(--pt-mono); color:var(--pt-ink-3);}
+.diary-item a{font:400 16.5px/1.55 var(--pt-serif); color:var(--pt-ink); text-decoration:none;}
+.diary-item:hover{background:var(--pt-paper-2);}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:720px){
+  .pt-bar-in{padding:11px 18px; gap:12px;}
+  .pt-bar .pt-nav{gap:16px;}
+  .pt-bar .pt-nav a{font-size:11px; letter-spacing:.06em;}
+  .pt-bar .pt-nav{gap:14px;overflow-x:auto;scrollbar-width:none;}
+  .pt-bar .pt-nav::-webkit-scrollbar{display:none;}
+  /* 手机上只留 Home / Writing / Diary，About 与 Projects 收进桌面端 */
+  .pt-bar .pt-nav a:nth-child(2),
+  .pt-bar .pt-nav a:nth-child(5){display:none;}
+  .pt-wrap{padding:0 20px 56px;}
+  .pt-hero{padding:0 0 32px;}
+  .pt-lede{padding-bottom:44px;}
+  .pt-lede p{font-size:16px; line-height:1.9;}
+  .pt-rows a{grid-template-columns:1fr 16px; gap:6px 10px; padding:15px 2px;}
+  .pt-rows .d{grid-column:1; grid-row:1;}
+  .pt-rows .k{grid-column:1; grid-row:3; justify-self:start; margin-top:2px;}
+  .pt-rows .t{grid-column:1; grid-row:2;}
+  .pt-rows .ar{grid-column:2; grid-row:2; opacity:1;}
+  .pt-pick{gap:10px;}
+  .pt-pick .dt{margin-left:0; width:100%;}
+  .post-list .post-item,.diary-item{grid-template-columns:1fr; gap:4px;}
+  .pt-foot{font-size:11px;}
+  .pt-foot .r{margin-left:0; width:100%;}
+  /* 窄屏开关收紧，给导航留出气口；段落改左对齐，避免中文行被拉出大字距 */
+  .pt-theme{font-size:11.5px; padding:7px 9px; gap:5px;}
+  .pt-theme .ics,.pt-theme .ic,.pt-theme .ic svg{width:13px; height:13px;}
+  body.pt-skin #about > p:first-of-type{text-align:left;}
+}
+
+/* ---------- 无障碍 / 静止模式 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .pt-mark .P,.pt-mark .T,.pt-mark .as,.pt-mark .dot,.pt-mark .sweep{animation:none!important;}
+  .pt-mark .P,.pt-mark .T{translate:0 0!important; opacity:1!important;}
+  .pt-mark .as,.pt-mark .dot{opacity:1!important;}
+  .pt-mark .sweep{display:none;}
+}
+html[data-still] .pt-mark .P,
+html[data-still] .pt-mark .T{translate:0 0!important; opacity:1!important; animation:none!important;}
+html[data-still] .pt-mark .as,
+html[data-still] .pt-mark .dot{opacity:1!important; animation:none!important;}
+html[data-still] .pt-mark .sweep{display:none;}
+.pt-mark.pause *{animation-play-state:paused!important;}
+
+/* 减少背板重绘：顶栏吸顶时不再用 backdrop-filter 之外的滤镜 */
+
+/* ============================================================
+   旧站选择器适配层：把 solar 现有 DOM 直接映射到新设计
+   （只在 body.pt-skin 下生效，文章页不加此类，原样保留）
+   ============================================================ */
+body.pt-skin{background:var(--pt-paper)!important;color:var(--pt-ink)!important;overflow-x:hidden;
+  font-family:var(--pt-sans)!important;font-size:15px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;}
+body.pt-skin .banner,
+body.pt-skin #starfield{display:none!important;}
+body.pt-skin .background{background:none!important;}
+body.pt-skin #header{display:none!important;}
+
+/* 主容器 */
+body.pt-skin .content.index{max-width:var(--pt-max)!important;width:auto!important;
+  box-sizing:border-box!important;margin:0 auto!important;
+  padding:64px 24px 72px!important;box-shadow:none!important;background:none!important;}
+
+/* 引言段 */
+body.pt-skin #about{padding:0 0 56px;}
+body.pt-skin #about > p:first-of-type{
+  max-width:40rem;margin:0;font:400 17px/1.95 var(--pt-serif);color:var(--pt-ink);
+  text-align:justify;text-justify:inter-ideograph;
+}
+body.pt-skin #about > *:not(:first-child):not(.pt-acts){display:none!important;}
+body.pt-skin #about > p:not(:first-child){display:none!important;}   /* 旧的 “Find me on” 行，由 .pt-acts 取代 */
+
+/* 精选条 */
+body.pt-skin .update-notice{margin:0 0 56px!important;padding:0!important;background:none!important;
+  border:0!important;box-shadow:none!important;border-left:0!important;}
+body.pt-skin .update-notice-link{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 0!important;
+  border:0!important;border-top:1px solid var(--pt-rule)!important;
+  border-bottom:1px solid var(--pt-rule)!important;border-radius:0!important;
+  background:none!important;color:inherit!important;
+  text-decoration:none;transition:background .2s;
+}
+body.pt-skin .update-notice-link:hover,
+body.pt-skin .update-notice-link:focus{background:var(--pt-paper-2)!important;border-color:var(--pt-rule)!important;}
+body.pt-skin .update-notice-badge{
+  font:500 10.5px/1.1 var(--pt-mono)!important;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--pt-accent)!important;background:none!important;
+  border:1px solid var(--pt-accent)!important;padding:6px 8px;border-radius:2px;
+  display:inline-block;vertical-align:baseline;
+}
+body.pt-skin .update-notice-section{font:500 11px/1 var(--pt-mono)!important;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--pt-ink-3)!important;flex:0 0 auto;}
+body.pt-skin .update-notice-sep{color:var(--pt-ink-3)!important; opacity:.62;}
+body.pt-skin .update-notice-title{font:400 17px/1.4 var(--pt-serif)!important;color:var(--pt-ink)!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;flex:1 1 auto;}
+body.pt-skin .update-notice-date{margin-left:auto;font:400 12px/1 var(--pt-mono)!important;color:var(--pt-ink-3)!important;}
+
+/* 分区标题 */
+body.pt-skin #writing{margin-bottom:56px;}
+body.pt-skin #writing .h1{display:flex;align-items:baseline;gap:14px;
+  padding-bottom:12px;border-bottom:1px solid var(--pt-rule);}
+body.pt-skin #writing .h1 span{font:400 11.5px/1 var(--pt-mono); color:var(--pt-ink-3);}
+body.pt-skin .pt-all,
+body.pt-skin .pt-sec-head a{
+  position:relative;display:inline-flex;align-items:center;
+  margin-left:auto;font:500 11.5px/1 var(--pt-mono)!important;letter-spacing:.10em;
+  text-transform:uppercase;color:var(--pt-ink-3)!important;
+  text-decoration:none!important;border:0!important;box-shadow:none!important;
+  background:none!important;background-image:none!important;
+  padding-right:14px;transition:color .2s;
+}
+/* 两块入口共用同一套 hover：变强调色 + 箭头滑入，与首屏 GITHUB → 同一语言，不叠下划线 */
+body.pt-skin .pt-all::after,
+body.pt-skin .pt-sec-head a::after{
+  content:"\2192";position:absolute;right:0;top:50%;
+  transform:translateY(-50%) translateX(-2px);opacity:.38;
+  transition:opacity .2s ease,transform .30s cubic-bezier(.33,0,.2,1);
+}
+body.pt-skin .pt-all:hover,
+body.pt-skin .pt-sec-head a:hover{color:var(--pt-accent)!important;}
+body.pt-skin .pt-all:hover::after,
+body.pt-skin .pt-sec-head a:hover::after{opacity:1;transform:translateY(-50%) translateX(0);}
+body.pt-skin .pt-sec-head h1{margin:0;font:600 13px/1 var(--pt-sans);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--pt-ink);}
+body.pt-skin #writing .h1 > a:not(.pt-all){
+  font:600 13px/1 var(--pt-sans)!important;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--pt-ink)!important;text-decoration:none;
+}
+body.pt-skin .pt-sec-head h2 a{color:inherit;text-decoration:none;}
+
+/* 列表：旧的 .post-list / .diary-list */
+body.pt-skin .post-list,
+body.pt-skin .diary-list{list-style:none;margin:0!important;padding:0!important;}
+body.pt-skin .post-list .post-item{
+  display:grid!important;grid-template-columns:96px 1fr auto 18px;gap:18px;align-items:baseline;
+  padding:17px 4px!important;border-bottom:1px solid var(--pt-rule-soft);margin:0!important;
+  transition:background .2s,padding .2s;
+}
+body.pt-skin .post-list .post-item:hover{background:var(--pt-paper-2);padding-left:10px!important;}
+body.pt-skin .post-list .meta{font:400 12px/1.5 var(--pt-mono)!important;color:var(--pt-ink-3)!important;}
+body.pt-skin .post-list .post-item a{
+  font:400 17px/1.55 var(--pt-serif)!important;color:var(--pt-ink)!important;text-decoration:none;
+}
+body.pt-skin .diary-list .diary-item{
+  display:grid!important;grid-template-columns:96px 1fr auto 18px;gap:18px;align-items:baseline;
+  padding:15px 4px!important;border-bottom:1px solid var(--pt-rule-soft);margin:0!important;
+  transition:background .2s,padding .2s;
+}
+body.pt-skin .diary-list .diary-item:hover{background:var(--pt-paper-2);padding-left:10px!important;}
+body.pt-skin:not(.pt-diary-single) .diary-date{font:400 12px/1.5 var(--pt-mono)!important;color:var(--pt-ink-3)!important;}
+body.pt-skin .post-list .post-item > a,
+body.pt-skin .post-list .post-item > span > a,
+body.pt-skin .diary-item > a{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+body.pt-skin .post-list a,
+body.pt-skin .diary-list a,
+body.pt-skin .pt-rows a{border-bottom:0!important;background-image:none!important;box-shadow:none!important;}
+body.pt-skin .post-list .k,
+body.pt-skin .diary-list .k{
+  font:500 10.5px/1 var(--pt-mono)!important;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--pt-ink-3);border:1px solid var(--pt-rule);padding:5px 7px;border-radius:2px;
+  white-space:nowrap;justify-self:end;align-self:center;
+}
+body.pt-skin .post-list .ar,
+body.pt-skin .diary-list .ar{
+  font:400 13px/1 var(--pt-mono);color:var(--pt-ink-3);opacity:0;justify-self:end;align-self:center;
+  transition:opacity .2s,transform .2s;
+}
+body.pt-skin .post-item:hover .ar,
+body.pt-skin .diary-item:hover .ar{opacity:1;color:var(--pt-accent);transform:translateX(3px);}
+body.pt-skin .diary-item a{font:400 17px/1.55 var(--pt-serif)!important;color:var(--pt-ink)!important;
+  text-decoration:none;}
+body.pt-skin .pt-rows .t a{color:inherit;text-decoration:none;}
+
+/* 非首页容器（归档 / 日记索引） */
+body.pt-skin:not(.pt-post) .content:not(.index){
+  max-width:var(--pt-max)!important;width:auto!important;box-sizing:border-box!important;
+  margin:0 auto!important;padding:64px 24px 0!important;
+  box-shadow:none!important;background:none!important;
+}
+
+/* 页内大标题（“随笔日记” 那种 h1） */
+body.pt-skin .post.diary-post{box-shadow:none!important;background:none!important;padding:0!important;}
+body.pt-skin:not(.pt-diary-single) .post.diary-post > .content > h1{
+  font:600 13px/1 var(--pt-sans)!important;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--pt-ink)!important;padding-bottom:12px;border-bottom:1px solid var(--pt-rule);
+  margin:56px 0 4px!important;
+}
+
+/* 脚注 */
+body.pt-skin #footer{
+  border-top:1px solid var(--pt-rule)!important;background:none!important;
+  max-width:var(--pt-max);margin:0 auto;padding:26px 24px 46px!important;
+  display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;
+  font:400 11.5px/1.6 var(--pt-mono)!important;letter-spacing:.08em;color:var(--pt-ink-3)!important;
+}
+body.pt-skin #footer .footer-left{font:inherit;}
+body.pt-skin #footer .footer-right{margin-left:auto!important;}
+body.pt-skin #footer nav ul{display:flex!important;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+body.pt-skin #footer nav li{border:0!important;margin:0!important;padding:0!important;}
+body.pt-skin #footer nav li + li{border-left:0!important;}
+body.pt-skin #footer nav a{color:var(--pt-ink-2)!important;text-decoration:none;font:inherit;}
+body.pt-skin #footer nav a:hover{color:var(--pt-accent)!important;}
+
+@media (max-width:720px){
+  body.pt-skin .content.index{padding:40px 20px 56px!important;}
+  body.pt-skin .content:not(.index){padding:40px 20px 0!important;}
+  body.pt-skin .post-list .post-item,
+  body.pt-skin .diary-list .diary-item{grid-template-columns:1fr 16px!important;gap:5px 10px!important;
+    padding:15px 2px!important;}
+  body.pt-skin .post-list .meta,
+  body.pt-skin .diary-date{grid-column:1;grid-row:1;}
+  body.pt-skin .post-list .post-item > span:not(.k):not(.ar),
+  body.pt-skin .diary-item > a{grid-column:1;grid-row:2;}
+  body.pt-skin .post-list a,
+body.pt-skin .diary-list a,
+body.pt-skin .pt-rows a{border-bottom:0!important;background-image:none!important;box-shadow:none!important;}
+body.pt-skin .post-list .k,
+  body.pt-skin .diary-list .k{grid-column:1;grid-row:3;justify-self:start;margin-top:3px;}
+  body.pt-skin .post-list .ar,
+  body.pt-skin .diary-list .ar{grid-column:2;grid-row:2;opacity:1;align-self:center;}
+  body.pt-skin #footer{padding:24px 20px 40px!important;}
+  body.pt-skin #footer .footer-right{margin-left:0!important;width:100%;}
+}
+
+/* ============================================================
+   首页列表真实结构适配：.post-item > .post-item-main + .post-summary
+   ============================================================ */
+body.pt-skin .post-list .post-item:has(.post-item-main){
+  display:block!important; grid-template-columns:none!important;
+  padding:17px 4px!important; border-bottom:1px solid var(--pt-rule-soft)!important;
+  transition:background .2s,padding .2s;
+}
+body.pt-skin .post-list .post-item:hover{padding-left:10px!important;}
+body.pt-skin .post-list .post-item-main{
+  display:grid!important; grid-template-columns:96px 1fr auto 18px;
+  gap:18px; align-items:baseline;
+}
+body.pt-skin .post-list .post-summary{
+  display:-webkit-box!important; -webkit-line-clamp:1; -webkit-box-orient:vertical;
+  overflow:hidden; margin:7px 0 0 114px!important; max-width:none!important;
+  font:400 13px/1.65 var(--pt-serif)!important; color:var(--pt-ink-3)!important;
+}
+@media (max-width:720px){
+  body.pt-skin .post-list .post-item-main{grid-template-columns:1fr 16px!important;gap:5px 10px!important;}
+  body.pt-skin .post-list .post-item-main .meta{grid-column:1;grid-row:1;}
+  body.pt-skin .post-list .post-item-main > span:not(.k):not(.ar){grid-column:1;grid-row:2;}
+  body.pt-skin .post-list .post-item-main .k{grid-column:1;grid-row:3;justify-self:start;margin-top:3px;}
+  body.pt-skin .post-list .post-item-main .ar{grid-column:2;grid-row:2;opacity:1;align-self:center;}
+  body.pt-skin .post-list .post-summary{margin:6px 0 0!important;-webkit-line-clamp:2;}
+}
+
+/* ---- 子页收口：日记索引去冗余标签、压顶部空白 ---- */
+body.pt-on-diary .post-list .k,
+body.pt-on-diary .post-list .ar{display:none!important;}
+body.pt-on-diary .content.index,
+body.pt-on-archives .content.index{padding-top:26px!important;}
+body.pt-on-diary .post-list .post-item,
+body.pt-on-diary .post-list li{padding-top:14px!important;padding-bottom:14px!important;}body.pt-skin .diary-list .k,
+body.pt-skin .diary-list .ar{display:none!important;}
+/* ============================================================
+   阅读页（post / diary 详情）：并入同一套纸面语言
+   ============================================================ */
+body.pt-post .banner,
+body.pt-post #starfield,
+body.pt-post #header-post,
+body.pt-post #starfield + .background > #header{display:none!important;}
+body.pt-post .background{background:none!important;padding:0!important;min-height:0!important;box-shadow:none!important;}
+body.pt-post .background > .content{background:none!important;box-shadow:none!important;}
+
+body.pt-post #post,
+body.pt-post .post{
+  max-width:var(--pt-max); width:auto!important; margin:0 auto!important;
+  padding:60px 24px 40px!important; float:none!important;
+  background:none!important; border:0!important; box-shadow:none!important;
+}
+/* 文章页/独立页：.post 的 24px 侧内边距和外层 .content.index 的 24px 叠成了 48px，
+   比顶栏字标多缩进一格；这里去掉内层那一道，标题与顶栏字标对齐同一条竖线 */
+body.pt-post:not(.pt-diary-single) .content.index > .post{padding-left:0!important; padding-right:0!important;}
+body.pt-post .posttitle{
+  font-family:var(--pt-serif)!important; font-weight:600!important;
+  font-size:clamp(27px,3.6vw,42px)!important; line-height:1.3!important;
+  letter-spacing:-.01em!important; color:var(--pt-ink)!important; margin:0 0 16px!important;
+}
+body.pt-post .post > header .meta,
+body.pt-post .post .meta{
+  font-family:var(--pt-sans)!important; font-size:11px!important; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--pt-ink-3)!important;
+  border:0!important; padding:0!important; margin:0!important;
+}
+body.pt-post .post .meta *{color:var(--pt-ink-3)!important; font-size:11px!important;}
+
+body.pt-post .post .content,
+body.pt-post .post #content{
+  max-width:700px!important; width:auto!important; margin:34px 0 0!important; padding:0!important;
+  font-family:var(--pt-serif); font-size:17px!important; line-height:1.95!important;
+  color:var(--pt-ink-2)!important; background:none!important; box-shadow:none!important;
+  border:0!important; float:none!important;
+}
+body.pt-post .post:has(.posttitle) .content > h1:first-child{display:none!important;}
+body.pt-post .post .content h1,
+body.pt-post .post .content h2,
+body.pt-post .post .content h3,
+body.pt-post .post .content h4,
+body.pt-post .post .content h5{
+  font-family:var(--pt-serif)!important; font-weight:600!important;
+  color:var(--pt-ink)!important; letter-spacing:0!important; line-height:1.45!important; text-decoration:none!important;
+}
+body.pt-post .post .content h2{
+  font-size:23px!important; margin:46px 0 12px!important; padding-bottom:9px!important;
+  border-bottom:1px solid var(--pt-rule)!important; border-left:0!important; background:none!important;
+}
+body.pt-post .post .content h3{font-size:19px!important; margin:32px 0 10px!important; border:0!important; background:none!important;}
+body.pt-post .post .content h2::before,
+body.pt-post .post .content h3::before{content:none!important;}
+body.pt-post .post .content p{margin:0 0 1.05em!important;}
+body.pt-post .post .content strong{color:var(--pt-ink)!important; font-weight:600;}
+body.pt-post .post .content a{color:var(--pt-accent)!important; text-decoration:none; border-bottom:1px solid var(--pt-rule);}
+body.pt-post .post .content a:hover{border-bottom-color:var(--pt-accent);}
+body.pt-post .post .content blockquote{
+  margin:26px 0!important; padding:2px 0 2px 18px!important;
+  border-left:2px solid var(--pt-accent)!important; background:none!important;
+  color:var(--pt-ink-2)!important; font-style:normal!important;
+}
+body.pt-post .post .content blockquote p{margin:0 0 .5em!important;}
+body.pt-post .post .content ul,
+body.pt-post .post .content ol{padding-left:1.35em!important;}
+body.pt-post .post .content li{margin:.35em 0!important; color:var(--pt-ink-2)!important;}
+body.pt-post .post .content img{max-width:100%; height:auto; border-radius:2px;}
+body.pt-post .post .content hr{border:0!important; border-top:1px solid var(--pt-rule)!important; margin:36px 0!important;}
+body.pt-post .post .content code{font-family:var(--pt-mono)!important; font-size:.88em!important;
+  background:var(--pt-rule-soft)!important; color:var(--pt-ink)!important; padding:1px 5px; border-radius:2px;}
+body.pt-post .post .content pre{background:var(--pt-paper-2)!important; border:1px solid var(--pt-rule)!important;
+  padding:16px 18px!important; overflow:auto; font-size:13px!important; line-height:1.75!important; border-radius:2px;}
+body.pt-post .post .content pre code{background:none!important; padding:0; color:var(--pt-ink)!important;}
+
+/* 代码块：figure.highlight 面板 + 令牌配色（明/暗各一套，令牌色用变量） */
+body.pt-skin figure.highlight{
+  margin:26px 0!important; padding:0!important; border:1px solid var(--pt-rule)!important;
+  border-radius:2px!important; background:var(--pt-paper-2)!important; box-shadow:none!important;
+  overflow:auto!important;
+}
+body.pt-skin figure.highlight table{margin:0!important; border:0!important; background:none!important; width:auto!important;}
+body.pt-skin figure.highlight tbody,
+body.pt-skin figure.highlight tr,
+body.pt-skin figure.highlight td{border:0!important; background:none!important; padding:0!important; vertical-align:top;}
+body.pt-skin figure.highlight pre{
+  margin:0!important; padding:14px 16px!important; border:0!important; background:none!important;
+  font-family:var(--pt-mono)!important; font-size:12.5px!important; line-height:1.85!important;
+  color:var(--pt-ink-2)!important; white-space:pre; box-shadow:none!important;
+}
+body.pt-skin .post .content figure.highlight pre,
+body.pt-skin .post .content figure.highlight .gutter pre,
+body.pt-skin .post .content figure.highlight .code pre{
+  border:0!important; background:none!important; box-shadow:none!important;
+}
+body.pt-skin figure.highlight .gutter{border-right:1px solid var(--pt-rule-soft)!important;}
+body.pt-skin figure.highlight .gutter pre{padding:14px 12px 14px 16px!important; color:var(--pt-ink-3)!important; opacity:.7; text-align:right;}
+body.pt-skin figure.highlight .code pre{padding:14px 18px 14px 16px!important;}
+body.pt-skin figure.highlight .line{color:var(--pt-ink-2)!important; display:inline;}
+body.pt-skin figure.highlight .line.marked{background:var(--pt-rule-soft)!important;}
+body.pt-skin .highlight .comment,
+body.pt-skin .highlight .quote{color:var(--hl-c)!important; font-style:italic;}
+body.pt-skin .highlight .keyword,
+body.pt-skin .highlight .built_in,
+body.pt-skin .highlight .type,
+body.pt-skin .highlight .literal,
+body.pt-skin .highlight .meta-keyword,
+body.pt-skin .highlight .selector-tag{color:var(--hl-k)!important;}
+body.pt-skin .highlight .string,
+body.pt-skin .highlight .regexp,
+body.pt-skin .highlight .addition,
+body.pt-skin .highlight .meta-string{color:var(--hl-s)!important;}
+body.pt-skin .highlight .number,
+body.pt-skin .highlight .symbol,
+body.pt-skin .highlight .bullet,
+body.pt-skin .highlight .link{color:var(--hl-n)!important;}
+body.pt-skin .highlight .title,
+body.pt-skin .highlight .name,
+body.pt-skin .highlight .function,
+body.pt-skin .highlight .selector-id,
+body.pt-skin .highlight .selector-class{color:var(--hl-f)!important;}
+body.pt-skin .highlight .attr,
+body.pt-skin .highlight .attribute,
+body.pt-skin .highlight .variable,
+body.pt-skin .highlight .template-variable,
+body.pt-skin .highlight .tag,
+body.pt-skin .highlight .params,
+body.pt-skin .highlight .meta{color:var(--hl-a)!important;}
+body.pt-skin .highlight .deletion{color:var(--hl-d)!important;}
+body.pt-post .post .content table{width:100%; border-collapse:collapse; font-size:15px;}
+body.pt-post .post .content th,
+body.pt-post .post .content td{border-bottom:1px solid var(--pt-rule)!important; padding:9px 10px!important; text-align:left;}
+
+/* 表格：墨色跟正文同一套变量，明暗两套自动跟随；只作用于正文直属表格，
+   自定义版式的文章（表格嵌在自己的容器里）保持原样 */
+body.pt-post .post .content > table{background:none!important; color:var(--pt-ink)!important; margin:26px 0 30px;}
+body.pt-post .post .content > table tr,
+body.pt-post .post .content > table thead,
+body.pt-post .post .content > table tbody{background:none!important;}
+body.pt-post .post .content > table th{
+  color:var(--pt-ink)!important; background:none!important;
+  font-family:var(--pt-sans)!important; font-size:12.5px!important; font-weight:600!important;
+  letter-spacing:.04em; border-bottom:1px solid var(--pt-ink-3)!important;
+}
+body.pt-post .post .content > table td{
+  color:var(--pt-ink-2)!important; background:none!important; vertical-align:top;
+  line-height:1.72;
+}
+body.pt-post .post .content > table td:first-child{color:var(--pt-ink)!important;}
+body.pt-post .post .content > table code{background:var(--pt-paper-2)!important; color:var(--pt-ink)!important;}
+@media (max-width:480px){
+  body.pt-post .post .content > table{font-size:13px!important;}
+  body.pt-post .post .content > table th,
+  body.pt-post .post .content > table td{padding:7px 6px!important; line-height:1.62;}
+}
+
+/* 目录：收成细列，窄屏隐藏 */
+body.pt-post .toc{
+  float:none!important; width:auto!important; max-width:700px; margin:0 0 26px!important;
+  padding:14px 0 0!important; border-top:1px solid var(--pt-rule-soft);
+  font-family:var(--pt-sans)!important; font-size:12px!important; color:var(--pt-ink-3)!important;
+}
+body.pt-post .toc .toc-link{color:var(--pt-ink-2)!important; border:0!important;}
+body.pt-post .toc ol{list-style:none; padding-left:0;}
+body.pt-post .toc .toc-child{padding-left:14px;}
+
+/* 页脚统一 */
+body.pt-post #footer,body.pt-on-diary #footer,body.pt-on-archives #footer{
+  max-width:var(--pt-max); margin:40px auto 0!important; padding:22px 24px!important;
+  border-top:1px solid var(--pt-rule)!important; background:none!important;
+  font-family:var(--pt-sans)!important; font-size:12px!important; color:var(--pt-ink-3)!important;
+}
+body.pt-post #footer a,body.pt-on-diary #footer a,body.pt-on-archives #footer a{color:var(--pt-ink-2)!important; border:0!important;}
+
+@media (max-width:820px){
+  body.pt-post #post,body.pt-post .post{padding:38px 20px 28px!important;}
+  body.pt-post .post .content{font-size:16px!important;}
+  body.pt-post .toc{display:none!important;}
+}
+/* 收尾硬覆盖：正文标题去装饰 */
+body.pt-post article.post .content h1,
+body.pt-post article.post .content h2,
+body.pt-post article.post .content h3,
+body.pt-post article.post .content h4,
+body.pt-post article.post .content h5,
+body.pt-post article.post .content h6,
+body.pt-post .post .content h1,
+body.pt-post .post .content h2,
+body.pt-post .post .content h3,
+body.pt-post .post .content h4,
+body.pt-post .post .content h5,
+body.pt-post .post .content h6{
+  text-decoration:none!important; border:0!important; border-bottom:0!important;
+  -webkit-text-decoration:none!important; background-image:none!important;
+}
+body.pt-post .post .content h2{
+  border-bottom:1px solid var(--pt-rule)!important; padding-bottom:9px!important;
+}
+/* ============================================================
+   日记详情：只拆外壳，交给每篇自带的排版（diary-*.css）
+   ============================================================ */
+body.pt-diary-single .banner,
+body.pt-diary-single #starfield,
+body.pt-diary-single #header-post{display:none!important;}
+body.pt-diary-single .background,
+body.pt-post-custom .background{background:none!important;padding:0!important;min-height:0!important;}
+body.pt-diary-single .content.index,
+body.pt-post-custom .content.index{
+  padding:0!important;margin:0!important;max-width:none!important;
+  background:none!important;box-shadow:none!important;
+}
+body.pt-diary-single .post.diary-post{
+  max-width:none!important;margin:0!important;padding:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;
+}
+/* 自带深色调版式的篇目（正文浅色、无自带底色）：给同色系深画布 */
+body.pt-diary-single.pt-diary-dark{
+  --pt-paper:#0b0d10; --pt-paper-2:#12151a; --pt-ink:#eef2f8; --pt-ink-2:#b8c4d6;
+  --pt-ink-3:#7d8798; --pt-rule:#232833; --pt-rule-soft:#1a1e25;
+  --pt-bar:rgba(11,13,16,.94);
+}
+body.pt-diary-single.pt-diary-dark .post.diary-post,
+body.pt-diary-single.pt-diary-dark .content.index{background:transparent!important;}
+body.pt-diary-single .post.diary-post > .content{box-shadow:none!important;}
+/* ============================================================
+   首屏：字标加载页 → 落版到正文位置
+   ============================================================ */
+#pt-splash{display:none;}
+html.pt-loading #pt-splash,
+html.pt-revealing #pt-splash{
+  display:flex; position:fixed; inset:0; z-index:9999;
+  align-items:center; justify-content:center;
+  background:var(--pt-paper); color:var(--pt-ink);
+  transition:background .40s cubic-bezier(.33,0,.2,1);
+}
+html.pt-loading,html.pt-revealing{overflow:hidden;}
+html #pt-splash.sp-out{background:transparent!important;pointer-events:none;}
+html.pt-loading body > *:not(#pt-splash){opacity:0!important;}
+/* 正文在字标飞行的后半程就开始浮出：落版时页面已经成形，不会“先空一帧再整片冒出来” */
+html.pt-revealing body > *:not(#pt-splash){opacity:1;transition:opacity .40s cubic-bezier(.33,0,.2,1);}
+/* 只藏“落点”那一枚：首页藏大标题、子页藏顶栏小字标，另一枚正常跟着淡入 */
+html.pt-revealing body.pt-home .pt-hero .pt-mark{opacity:0!important;}
+html.pt-revealing.pt-landed body.pt-home .pt-hero .pt-mark{opacity:1!important;}
+html.pt-revealing body:not(.pt-home) .pt-bar .pt-mark-mini{opacity:0!important;}
+html.pt-revealing.pt-landed body:not(.pt-home) .pt-bar .pt-mark-mini{opacity:1!important;}
+/* 有加载页的这一次进入，首屏字标直接停在终态：开场演出只由加载页那一枚负责 */
+html[data-splash] .pt-mark .P,
+html[data-splash] .pt-mark .T{animation:none!important;opacity:1!important;translate:0 0!important;transform:none!important;}
+html[data-splash] .pt-mark .as,
+html[data-splash] .pt-mark .dot{animation:none!important;opacity:1!important;transform:none!important;}
+
+#pt-splash .sp-mark{
+  position:relative; display:inline-flex; align-items:baseline; white-space:nowrap;
+  font-family:var(--pt-serif); font-weight:600;
+  font-size:clamp(92px,15vw,148px); line-height:.84; letter-spacing:-.015em;
+  transform-origin:50% 50%; will-change:transform;
+}
+/* 落点是顶栏小字标时换同一套度量：行高、字距、as 内边距、句点负边距都对齐，缩小后才是同一幅字 */
+#pt-splash .sp-mark.sp-mini{line-height:1; letter-spacing:-.01em;}
+#pt-splash .sp-mark.sp-mini .sp-as{padding:0 .06em;}
+#pt-splash .sp-mark.sp-mini .sp-dot{margin-left:0;}
+/* P 与 T 起始帧重合在正中（--sp-x 由脚本按真实字宽算出），再对称裂开 */
+#pt-splash .sp-mark span{display:inline-block; opacity:0;}
+/* 起跑前先停住：等脚本按真实字宽量出偏移，再放行动画，避免开头两字错位 */
+#pt-splash .sp-P,
+#pt-splash .sp-T{
+  animation:spIn .46s cubic-bezier(.22,.7,.24,1) both,
+            spOut .64s cubic-bezier(.18,.72,.28,1) .52s both;
+  animation-play-state:paused;
+}
+#pt-splash.sp-run .sp-P,
+#pt-splash.sp-run .sp-T{animation-play-state:running;}
+#pt-splash .sp-as{
+  font-weight:300; color:var(--pt-ink-2); font-size:1em; padding:0 .04em;
+  animation:spAs .34s ease 1.14s forwards;
+}
+#pt-splash .sp-dot{
+  color:var(--pt-accent); font-weight:600; margin-left:-.09em;
+  animation:spDot .34s cubic-bezier(.2,.7,.3,1) 1.40s forwards;
+}
+@keyframes spIn{
+  0%{opacity:0; transform:translateX(var(--sp-x,0px)) translateY(.12em);}
+  62%{opacity:1; transform:translateX(var(--sp-x,0px)) translateY(0);}
+  100%{opacity:1; transform:translateX(var(--sp-x,0px)) translateY(0);}
+}
+@keyframes spOut{
+  0%{transform:translateX(var(--sp-x,0px))}
+  100%{transform:translateX(0)}
+}
+@keyframes spAs{ from{opacity:0;} to{opacity:1;} }
+@keyframes spDot{
+  0%{opacity:0; transform:translateY(-.16em) scale(.3);}
+  60%{opacity:1; transform:translateY(0) scale(1.06);}
+  100%{opacity:1; transform:translateY(0) scale(1);}
+}
+@media (prefers-reduced-motion: reduce){
+  html.pt-loading #pt-splash{display:none!important;}
+  html.pt-loading body > *:not(#pt-splash){opacity:1!important;}
+}
+/* 自带设计稿的文章：只给标题与页脚，正文完全交给它自己的 CSS */
+body.pt-post-custom .posttitle{
+  font-family:var(--pt-serif)!important; font-weight:600!important;
+  font-size:clamp(26px,3.4vw,40px)!important; line-height:1.32!important;
+  letter-spacing:-.01em!important; color:var(--pt-ink)!important;
+  max-width:var(--pt-max); margin:0 auto!important; padding:56px 24px 0!important;
+}
+body.pt-post-custom .post > header .meta{
+  max-width:var(--pt-max); margin:14px auto 0!important; padding:0 24px!important;
+  font-family:var(--pt-sans)!important; font-size:11px!important; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--pt-ink-3)!important; border:0!important;
+}
+body.pt-post-custom .post > header .meta *{color:var(--pt-ink-3)!important; font-size:11px!important;}
+body.pt-post-custom .post > header{padding-bottom:10px;}
+body.pt-post-custom .post .content{margin:0!important;}
+/* ============================================================
+   自带整页设计稿的文章（如「冷水江案」）：只做外壳与配色适配
+   稿子本身是深色阴雨调，这里把它的色板换成纸张墨色，保留其版面语义
+   ============================================================ */
+body.pt-post-custom .banner,
+body.pt-post-custom #starfield,
+body.pt-post-custom #header,
+body.pt-post-custom #header-post{display:none!important;}
+body.pt-post-custom .post{background:none!important;box-shadow:none!important;padding:0!important;}
+body.pt-post-custom .post .content{max-width:none!important;padding:0 0 64px!important;background:none!important;box-shadow:none!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-article{
+  --lsj-line:#a49b8b;--lsj-ink:#232019;--lsj-dim:#6f6859;
+  --lsj-rain:rgba(90,110,140,.06);
+  --lsj-def:#3f5f7e;--lsj-court:#8d4636;--lsj-evid:#3d6650;--lsj-disp:#77602f;
+}
+html[data-theme="light"] body.pt-post-custom .lsj-article p strong{color:#191713!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-hero{border-color:var(--pt-rule)!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-toc{
+  background:var(--pt-rule-soft)!important;
+  border-color:var(--pt-rule)!important;
+}
+html[data-theme="light"] body.pt-post-custom .lsj-toc li{border-color:var(--pt-rule)!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-toc .toc-page{color:var(--pt-ink-3)!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-article h1{border-top-color:var(--pt-rule)!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-article h1::after{background:var(--pt-ink-3)!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-article h2{border-left-color:var(--lsj-def)!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-article .sblock{background:rgba(120,110,90,.06)!important;}
+
+/* 日记详情：旧主题给内容 h1 上的绿色标题要收掉，正文排版交回各篇自己的 CSS */
+body.pt-diary-single .post.diary-post > .content > h1{
+  color:var(--pt-ink); border:0; padding:0;
+}
+
+/* 无专属设计的日记：中性衬线兜底，不沿用旧主题的彩色标题 */
+body.pt-diary-plain .post.diary-post > .content{max-width:720px;margin:0 auto;padding:56px 24px 64px;}
+body.pt-diary-plain .post.diary-post > .content h1,
+body.pt-diary-plain .post.diary-post > .content h2,
+body.pt-diary-plain .post.diary-post > .content h3,
+body.pt-diary-plain .post.diary-post > .content h4{
+  color:var(--pt-ink)!important;background:none!important;border:0!important;
+  font-family:var(--pt-serif)!important;font-weight:600!important;letter-spacing:.01em;
+  text-decoration:none!important;
+}
+body.pt-diary-plain .post.diary-post > .content h1{font-size:clamp(26px,3.2vw,36px)!important;line-height:1.3;margin:0 0 6px!important;}
+body.pt-diary-plain .post.diary-post > .content h2{font-size:21px!important;margin:38px 0 12px!important;}
+body.pt-diary-plain .post.diary-post > .content h3{font-size:17px!important;margin:28px 0 10px!important;}
+body.pt-diary-plain .post.diary-post > .content .diary-date{
+  display:block;font:400 11px/1.6 var(--pt-mono)!important;letter-spacing:.14em;
+  color:var(--pt-ink-3)!important;margin:0 0 26px!important;
+  padding-bottom:18px;border-bottom:1px solid var(--pt-rule);
+}
+body.pt-diary-plain .post.diary-post > .content p,
+body.pt-diary-plain .post.diary-post > .content li{
+  font-family:var(--pt-serif);font-size:16.5px;line-height:1.95;color:var(--pt-ink);margin:0 0 14px;
+}
+body.pt-diary-plain .post.diary-post > .content a{color:var(--pt-ink-2);text-decoration:none;border-bottom:1px solid var(--pt-rule);}
+
+/* 旧主题给正文 h2 的绿色 “#” 装饰、以及标题锚点链：统一收掉 */
+body.pt-skin .content h2:before,
+body.pt-skin .content h3:before,
+body.pt-skin article .content h2:before,
+body.pt-skin article .content h3:before{content:none!important;display:none!important;}
+body.pt-skin .content .headerlink{display:none!important;}
+/* ============================================================
+   明暗一致：原稿自带配色与当前主题相反时，整块反相
+   （手写 CSS 的日记 / 定制长稿各自写死了字色与底色，逐个改不现实，
+     统一 invert + hue-rotate 反相；图片视频再反相一次还原本来颜色）
+   ============================================================ */
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content{
+  filter:invert(1) hue-rotate(180deg);
+}
+/* 原稿正文没写死字色的段落，继承的是主题色（明暗相反）；
+   反相后会和自己的底色同亮，所以先把基色摆回原稿那一侧：反相一次正好落成主题字色 */
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content{color:#e6e4e0;}
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content{color:#1c1a17;}
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content img,
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content video,
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content iframe,
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content canvas,
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content picture,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content img,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content video,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content iframe,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content canvas,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content picture{
+  filter:invert(1) hue-rotate(180deg);
+}
+/* 反相后纸白基础色仍是“纸”，给它压一层主题底，避免边缘发灰 */
+html[data-theme="dark"] body.pt-diary-single.pt-native-light{background:var(--pt-paper);}/* 反相容器里的“外壳件”（页面标题、日期）不由原稿 CSS 上色，
+   先取纸色：反相后正好等于当前主题的墨色，暗底不会糊成一片 */
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content > h1,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content > h1{
+  color:var(--pt-paper)!important;
+}
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content > .diary-date,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content > .diary-date{
+  color:var(--pt-paper)!important; opacity:.42;
+}body.pt-diary-single .post.diary-post > .content > h1.pt-dup-title{display:none;}/* 索引页条目字色：旧主题把链接写死成深灰，明暗切换后必须跟主题走 */
+body.pt-skin .diary-list .diary-item > a,
+body.pt-skin .post-list .post-item a,
+body.pt-skin .post-list .post-item .posttitle,
+body.pt-skin .pt-rows a{color:var(--pt-ink)!important;}
+body.pt-skin .diary-list .diary-item:hover > a,
+body.pt-skin .post-list .post-item:hover a{color:var(--pt-accent)!important;}/* 细衬线在小字号下笔画偏淡，索引标题补半档字重，暗底更容易读 */
+body.pt-skin .diary-list .diary-item > a{font-weight:500!important;}/* 加载页期间滚动条是藏着的，用等宽内边距占位：滚动条回来的那一帧不会把整页横向挤一下 */
+/* 滚动条槽位常驻：加载页锁滚动时也留着这条槽，滚动条回来时不会把版心横向挤一下 */
+html{scrollbar-gutter:stable;}
+/* 窄屏横排会把中英混排行拉出大字距，这里的覆盖必须晚于引言段基础规则 */
+@media (max-width:720px){
+  body.pt-skin #about > p:first-of-type{text-align:left;}
+}
+
+/* ---------- 评论（Valine）：默认皮肤和纸墨底不咬合，做一层薄适配 ---------- */
+body.pt-skin #valine-comment{max-width:700px; margin:48px 0 0;}
+body.pt-skin #valine-comment .vwrap{border:1px solid var(--pt-rule)!important; border-radius:2px; background:transparent!important;}
+body.pt-skin #valine-comment .vwrap .vheader .vinput{border-bottom:1px dashed var(--pt-rule)!important; color:var(--pt-ink)!important; background:transparent!important;}
+body.pt-skin #valine-comment .veditor{color:var(--pt-ink)!important; background:transparent!important; font-family:var(--pt-sans)!important;}
+body.pt-skin #valine-comment .vwrap .vedit .vctrl span{color:var(--pt-ink-3)!important;}
+body.pt-skin #valine-comment .vwrap .vedit .vbtn{
+  border:1px solid var(--pt-rule)!important; border-radius:2px; color:var(--pt-ink-2)!important;
+  background:transparent!important; letter-spacing:.06em;
+}
+body.pt-skin #valine-comment .vwrap .vedit .vbtn:hover{color:var(--pt-accent)!important; border-color:var(--pt-accent)!important;}
+body.pt-skin #valine-comment .vempty,
+body.pt-skin #valine-comment .vcount,
+body.pt-skin #valine-comment .vpower,
+body.pt-skin #valine-comment .vpower a{color:var(--pt-ink-3)!important;}
+body.pt-skin #valine-comment .vlist .vcard{border-top:1px solid var(--pt-rule-soft)!important; padding-top:20px!important;}
+body.pt-skin #valine-comment .vlist .vcard .vhead .vnick{color:var(--pt-ink)!important;}
+body.pt-skin #valine-comment .vlist .vcard .vhead .vsys{
+  background:var(--pt-rule-soft)!important; color:var(--pt-ink-3)!important; border-radius:2px;
+}
+body.pt-skin #valine-comment .vlist .vcard .vh .vtime,
+body.pt-skin #valine-comment .vlist .vcard .vmeta,
+body.pt-skin #valine-comment .vlist .vcard .vmeta a{color:var(--pt-ink-3)!important;}
+body.pt-skin #valine-comment .vlist .vcard .vcontent p,
+body.pt-skin #valine-comment .vlist .vcard .vcontent{color:var(--pt-ink-2)!important;}
+body.pt-skin #valine-comment .vlist .vcard .vquote{
+  background:var(--pt-paper-2)!important; border-left:2px solid var(--pt-rule)!important;
+}
+body.pt-skin #valine-comment .vlist .vcard .vquote *{color:var(--pt-ink-3)!important;}
+body.pt-skin #valine-comment .vlist .vcard .vwrap{border:0!important;}
+body.pt-skin #valine-comment .vbtn{border-radius:2px;}
+
+/* ---------- 阅读页右侧目录：只在大屏出现，小屏整块不渲染 ---------- */
+.pt-toc{display:none;}
+@media (min-width:1280px){
+  body.pt-skin.pt-post:not(.pt-diary-single) .content.index{
+    display:grid!important;
+    grid-template-columns:minmax(0,700px) minmax(190px,232px);
+    column-gap:clamp(48px,5vw,110px); justify-content:start; align-items:start;
+  }
+  body.pt-skin.pt-post:not(.pt-diary-single) .content.index > *{grid-column:1;}
+  body.pt-skin .pt-toc{
+    grid-column:2!important; grid-row:1; display:block;
+    position:sticky; top:108px; align-self:start;
+    font-family:var(--pt-sans); font-size:12px; line-height:1.55;
+  }
+  .pt-toc .t{
+    font-family:var(--pt-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--pt-ink-3); margin:0 0 14px;
+  }
+  .pt-toc ol{
+    list-style:none; margin:0; padding:0 0 0 1px;
+    border:0!important; background:none!important;
+  }
+  .pt-toc li{margin:0; padding:0; list-style:none; background:none;}
+  .pt-toc a{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    padding:6px 0 5px 12px; margin-left:-1px; line-height:1.5;
+    border-left:2px solid transparent; border-top:0; border-right:0; border-bottom:0;
+    color:var(--pt-ink-3); text-decoration:none; background:none!important;
+    transition:color .18s,border-color .18s;
+  }
+  .pt-toc li.lv3 a{padding-left:24px; font-size:11.5px;}
+  .pt-toc a:hover{color:var(--pt-ink);}
+  .pt-toc a.on{color:var(--pt-accent); border-left-color:var(--pt-accent);}
+}
+
+/* 索引类页面（日记/归档）里，“.post > .content” 又叠了一层 24px 侧内边距，
+   和主容器的 24px 叠成 48px，行首比顶栏多缩进一格；去掉内层那一道，全站同一竖线起排 */
+body.pt-skin.pt-on-diary:not(.pt-diary-single) .content.index > .post > .content,
+body.pt-skin.pt-on-archives .content.index > .post > .content{
+  padding-left:0!important; padding-right:0!important;
+}
+
+/* ============================================================
+   宽屏首屏：仍是单轴——字标、图例、引言共用同一条左竖线，
+   引言与三个入口合成一行：文字靠左缘起排，入口靠右缘收口（与下方
+   ALL WRITING 箭头同一条右线）。两端都有东西落地，所以既不把引言
+   挤成左边一窄条，也不会把整页重量压到右侧去。
+   ============================================================ */
+@media (min-width:1180px){
+  body.pt-skin.pt-home .content.index{display:block!important;}
+  body.pt-skin.pt-home .content.index > header{display:none!important;}
+  body.pt-skin.pt-home .content.index > .pt-hero{padding:0 0 clamp(20px,1.8vw,30px)!important;}
+  /* 宽屏把图例挪到字标同一行的右端：左侧重（字标+正文）↔ 右侧轻（注脚+入口），两处右缘都落在版心右线 */
+  body.pt-skin.pt-home .content.index > .pt-hero{
+    display:flex!important; align-items:flex-end; justify-content:space-between;
+    column-gap:clamp(24px,4vw,64px);
+  }
+  body.pt-skin.pt-home .content.index > .pt-hero .pt-legend{
+    margin:0 0 .18em!important; text-align:right;
+  }
+  body.pt-skin.pt-home .content.index > .pt-hero > .pt-mark{margin-top:-.06em;}
+
+  body.pt-skin.pt-home #about{
+    display:grid!important;
+    /* 固定 44rem 行宽：1180→2560 正文断行完全一致，跨尺寸不会一会儿 3 行一会儿 4 行 */
+    grid-template-columns:44rem max-content;
+    column-gap:clamp(24px,3vw,56px);
+    align-items:end; justify-content:space-between;
+    margin:clamp(24px,2.2vw,36px) 0 0!important;
+    padding-bottom:clamp(24px,2.2vw,34px)!important;
+  }
+  body.pt-skin.pt-home #about > p:first-of-type{
+    grid-column:1; max-width:100%!important;
+    font-size:17px!important; line-height:2.02!important;
+    text-align:left!important; text-justify:auto!important;
+    /* 避免末行只剩“与！”这类孤字：浏览器会把词匀到上一行 */
+    text-wrap:pretty;
+    margin:0!important;
+  }
+  /* 入口与引言末行同基线，右端与列表右缘对齐 */
+  body.pt-skin.pt-home #about .pt-acts{
+    grid-column:2; justify-self:end; align-self:end;
+    margin:0 0 2px!important; flex-wrap:nowrap;
+  }
+  body.pt-skin.pt-home .content.index > .update-notice{margin:clamp(28px,2.6vw,40px) 0 52px!important;}
+}
+
+/* 超宽屏：字标与行距同步放大，避免版心在大屏上显得袖珍 */
+@media (min-width:1600px){
+  body.pt-skin .pt-mark{font-size:104px;}
+}
+
+/* 平板横屏：引言放宽到 46rem，右侧留白收窄，和下方整幅列表对齐更自然 */
+@media (min-width:900px) and (max-width:1179px){
+  body.pt-skin #about > p:first-of-type{max-width:46rem;}
+}
+
+/* 平板竖屏及以下：引言满幅，不做窄栏 */
+@media (max-width:899px){
+  body.pt-skin #about > p:first-of-type{max-width:100%;}
+  body.pt-skin #about{padding-bottom:44px;}
+  body.pt-skin .content.index{padding:52px 22px 64px!important;}
+}
+
+/* 超窄屏（iPhone SE / 320px）：顶栏与三入口再收一档，保证一行放得下 */
+@media (max-width:380px){
+  body.pt-skin .pt-bar-in{padding:10px 12px!important; gap:8px!important;}
+  body.pt-skin .pt-bar .pt-mark-mini{font-size:15.5px!important;}
+  body.pt-skin .pt-bar .pt-nav{gap:10px!important; min-width:0; overflow-x:auto;}
+  body.pt-skin .pt-bar .pt-nav a{font-size:10.5px!important; letter-spacing:.04em!important;}
+  body.pt-skin .pt-theme{flex:0 0 auto; white-space:nowrap; font-size:10.5px!important; padding:6px 7px!important; gap:4px;}
+  body.pt-skin .pt-theme .ics,body.pt-skin .pt-theme .ic,body.pt-skin .pt-theme .ic svg{width:12px!important; height:12px!important;}
+  body.pt-skin .pt-acts a{font-size:10px!important; letter-spacing:.02em!important; padding:9px 4px!important;}
+  body.pt-skin .pt-acts a em{display:none;}
+  body.pt-skin .pt-legend{font-size:9.5px!important; letter-spacing:.06em!important; gap:6px!important;}
+  body.pt-skin.pt-home #about > p:first-of-type{font-size:15px!important; line-height:1.92!important;}
+  body.pt-skin .pt-mark{font-size:50px!important;}
+}
+
+@media (max-width:480px){
+  body.pt-skin .content.index{padding:44px 18px 56px!important;}
+  body.pt-skin .pt-mark{font-size:clamp(52px,15vw,64px);}
+  body.pt-skin .pt-legend{margin-top:18px; font-size:10.5px; gap:8px;}
+  body.pt-skin.pt-home #about > p:first-of-type{font-size:15.5px!important; line-height:1.95!important;}
+  body.pt-skin .pt-hero{padding:0 0 26px!important;}
+  /* 小屏三个入口改成等分三栏，避免 FACEBOOK 单独折行挂在第二排 */
+  body.pt-skin .pt-acts{display:grid!important; grid-template-columns:repeat(3,1fr); gap:8px;}
+  body.pt-skin .pt-acts a{
+    justify-content:center; padding:10px 6px!important;
+    font-size:11px!important; letter-spacing:.06em!important;
+  }
+  body.pt-skin .pt-acts a em{margin-left:2px;}
+}
+
+
+/* ============================================================
+   日记正文页的「日期」标签：原稿把它写成和页面底色同色（靠深色条承载），
+   皮肤换底之后就成了纸上看不见的浅灰；统一接管成 ink-3，
+   反相容器里再由 filter 反算回正确的明暗，双主题都可读。
+   ============================================================ */
+body.pt-skin.pt-diary-single .diary-date,
+body.pt-skin.pt-diary-single .diary-header .diary-date,
+body.pt-skin.pt-diary-single article.post .diary-date{
+  color:var(--pt-ink-3)!important;
+  opacity:.95;
+}
+
+/* ============================================================
+   1) 页脚贴底：短页面（404、标签页）不再让版权行飘在半空
+   2) 404 页：正文块与主容器同一竖线起排，窄栏（34rem）读起来不散
+   ============================================================ */
+body.pt-skin .content.index{min-height:calc(100vh - 168px); box-sizing:border-box;}
+
+body.pt-404 .content.index > .post{padding-top:52px!important;}
+body.pt-404 .content.index > .post > .content{max-width:34rem;}
+body.pt-404 .content.index > .post > .content p{margin:0 0 .85em;}
+body.pt-404 .content.index > .post > .content p:first-child{font-size:23px; line-height:1.6; color:var(--pt-ink); margin-bottom:.9em;}
+body.pt-404 .content.index > .post{width:100%!important; max-width:none!important; margin:0!important;}
+body.pt-404 .content.index > .post > .content{max-width:34rem!important; margin:0!important;}
+
+/* ============================================================
+   移动端底部工具条（主题自带 #footer-post：TOC / Share / Menu）
+   原样式是纯黑底 + 荧光绿图标，和纸白/墨黑体系打架；
+   改成纸底 + 发丝线 + 大写小字标签，图标降到辅助灰。
+   ============================================================ */
+#footer-post{
+  background:var(--pt-paper-2)!important;
+  border-top:1px solid var(--pt-rule)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+#footer-post #actions-footer ul{border:0!important; margin:0!important; padding:0!important;}
+#footer-post #actions-footer li{border:0!important; background:none!important;}
+#footer-post #actions-footer li + li{border-left:1px solid var(--pt-rule-soft)!important;}
+#footer-post #actions-footer a.icon{
+  color:var(--pt-ink-2)!important;
+  font-family:var(--pt-ui,system-ui,sans-serif)!important;
+  font-size:10.5px!important; letter-spacing:.14em!important; text-transform:uppercase!important;
+  padding:13px 4px!important; display:flex; align-items:center; justify-content:center; gap:6px;
+  background:none!important; text-decoration:none!important;
+}
+#footer-post #actions-footer a.icon i{font-size:11px!important; opacity:.7; margin:0!important;}
+#footer-post #actions-footer a.icon:hover,
+#footer-post #actions-footer a.icon:active{color:var(--pt-accent)!important;}
+#footer-post #nav-footer,#footer-post #toc-footer,#footer-post #share-footer{
+  background:var(--pt-paper)!important;
+  border-top:1px solid var(--pt-rule)!important;
+  max-height:56vh; overflow:auto;
+  padding:8px 0!important;
+}
+#footer-post #nav-footer ul,#footer-post #toc-footer ol,#footer-post #share-footer ul{margin:0!important; padding:0!important; border:0!important;}
+#footer-post #nav-footer a,#footer-post #toc-footer a,#footer-post #share-footer ul a{
+  display:block; color:var(--pt-ink-2)!important;
+  font-size:13px!important; line-height:1.9!important;
+  padding:2px 18px!important; text-decoration:none!important; border:0!important;
+}
+#footer-post #nav-footer a:hover,#footer-post #toc-footer a:hover{color:var(--pt-accent)!important;}
+#footer-post .toc-number{color:var(--pt-ink-3)!important; margin-right:6px;}
+
+/* ============================================================
+   带宽：旧主题在每页加载 7 张行星 PNG（合计约 300KB）做背景装饰，
+   皮肤下这些装饰早已不可见，却仍在下载。全部摘掉背景与动画，
+   首屏图片请求 8 → 1，GitHub Pages 流量与首屏时间同步下降。
+   ============================================================ */
+/* 不带 body.pt-skin 前缀：给 body 加类发生在 JS 里，那时图片请求已经发了；
+   必须从 CSS 解析阶段就生效，才能真正省掉这 7 次下载 */
+.sun, .sun .star, .shadow,
+.mercury, .venus, .earth, .mars, .jupiter, .saturn, .uranus, .neptune, .pluto,
+.planet, .planet::before, .planet::after, .sun::before, .sun::after{
+  background-image:none!important;
+  animation:none!important;
+}
+
+/* ============================================================
+   定制长稿（读 post-*.css 的那类）：它自带 780px 居中栏与手写目录卡，
+   所以 1) 不再生成右侧自动目录（会掉到文末变成一堵清单）
+        2) 外层容器收回标准版心，让它的中轴与顶栏一致
+   ============================================================ */
+body.pt-skin.pt-post-custom .pt-toc{display:none!important;}
+body.pt-skin.pt-post-custom .content.index{
+  max-width:var(--pt-max)!important;
+  margin-left:auto!important; margin-right:auto!important;
+  box-sizing:border-box;
+}
