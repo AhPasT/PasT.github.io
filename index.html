@@ -264,11 +264,17 @@
       Find me on
       <ul id="sociallinks">
         
-          <li><a class="icon" target="_blank" href="https://github.com/AhPasT" title="github"><i class="fa fa-github"></i></a></li>
+          
+            <li><a class="icon" target="_blank" href="https://github.com/AhPasT" title="github"><i class="fa fa-github"></i></a></li>
+          
         
-          <li><a class="icon" target="_blank" href="https://twitter.com/haosun63875958" title="twitter"><i class="fa fa-twitter"></i></a></li>
+          
+            <li><a class="icon wx-open" href="https://ahpast.top/images/wechat-qr.webp" title="WeChat" aria-label="微信 AhPasT"><i class="fa fa-weixin"></i></a></li>
+          
         
-          <li><a class="icon" target="_blank" href="https://www.facebook.com/ahxpast" title="facebook"><i class="fa fa-facebook"></i></a></li>
+          
+            <li><a class="icon" target="_blank" href="https://www.facebook.com/ahxpast" title="facebook"><i class="fa fa-facebook"></i></a></li>
+          
         
       </ul>.
     
@@ -422,6 +428,86 @@
   </ul>
 </section>
 
+
+
+<style>
+  #wx-qr {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(18, 16, 13, .74);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  #wx-qr[hidden] { display: none; }
+  .wx-qr-card {
+    position: relative;
+    max-width: min(84vw, 330px);
+    padding: 16px 16px 12px;
+    background: #fff;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .4);
+  }
+  .wx-qr-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .wx-qr-id {
+    display: block;
+    margin-top: 10px;
+    font: 11px/1 "SF Mono", Menlo, Consolas, monospace;
+    letter-spacing: .14em;
+    color: #8d8574;
+    text-align: center;
+  }
+  .wx-qr-x {
+    position: absolute;
+    top: -13px;
+    right: -13px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #ddd6c6;
+    border-radius: 50%;
+    background: #fff;
+    color: #a8452c;
+    font: 16px/1 "SF Mono", Menlo, monospace;
+    cursor: pointer;
+  }
+</style>
+
+<div id="wx-qr" hidden>
+  <div class="wx-qr-card" role="dialog" aria-modal="true" aria-label="微信二维码">
+    <img src="/images/wechat-qr.webp" alt="微信二维码 AhPasT">
+    <span class="wx-qr-id">微信 · AhPasT</span>
+    <button class="wx-qr-x" type="button" aria-label="关闭">×</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('wx-qr');
+    if (!box) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      var hit = a && (a.classList.contains('wx-open') || /wechat-qr\.webp/.test(a.getAttribute('href') || ''));
+      if (hit) {
+        e.preventDefault();
+        box.hidden = false;
+        return;
+      }
+      if (!box.hidden && (e.target === box || (e.target.closest && e.target.closest('.wx-qr-x')))) {
+        box.hidden = true;
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') box.hidden = true;
+    });
+  })();
+</script>
 
 
       </div>
