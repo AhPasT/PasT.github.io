@@ -544,3 +544,125 @@ body.pt-post-custom .post > .content:not(#_) .xu-title {
     padding: 92px 22px 84px !important;
   }
 }
+/* ============ 「序」页双栏：左档案卡 + 右纸面 ============ */
+body.pt-post-custom .post.xu-page {
+  display: grid !important;
+  grid-template-columns: 296px minmax(0, 720px) !important;
+  gap: 44px !important;
+  align-items: start !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin: 40px auto 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body.pt-post-custom .post.xu-page > .content:not(#_) {
+  grid-column: 2 !important;
+  max-width: 720px !important;
+  margin: 0 !important;
+  padding: 96px 44px 88px !important;
+  box-sizing: border-box !important;
+  background-color: #f7f5f0 !important;
+  background-image: radial-gradient(rgba(120, 108, 88, 0.06) 1px, transparent 1px) !important;
+  background-size: 3px 3px !important;
+}
+
+/* ---- 左侧档案卡 ---- */
+body.pt-post-custom .post.xu-page > .xu-rail {
+  grid-column: 1 !important;
+  position: sticky !important;
+  top: 104px !important;
+  align-self: start !important;
+  padding: 66px 0 48px !important;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif !important;
+}
+
+.xu-card {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 26px 24px 22px;
+}
+
+.xu-who {
+  margin: 0 0 6px !important;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: #f0eadd;
+}
+
+.xu-sub {
+  margin: 0 0 22px !important;
+  font: 10.5px/1.8 "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  color: #8d8574;
+}
+
+.xu-dl {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 9px 12px;
+  margin: 0 !important;
+}
+
+.xu-dl dt {
+  font: 10.5px/1.9 "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.16em;
+  color: #6f6a61;
+}
+
+.xu-dl dd {
+  margin: 0 !important;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #c3bcae;
+}
+
+.xu-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 22px;
+  font: 10.5px/1 "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+}
+
+.xu-links a,
+.xu-dl dd a {
+  color: #a8452c !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(168, 69, 44, 0.45) !important;
+  cursor: pointer;
+}
+.xu-links a:hover,
+.xu-dl dd a:hover {
+  color: #d0603f !important;
+}
+
+@media (max-width: 980px) {
+  body.pt-post-custom .post.xu-page {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    max-width: 720px !important;
+    margin: 20px auto 0 !important;
+    padding: 0 20px !important;
+  }
+  body.pt-post-custom .post.xu-page > .content:not(#_) {
+    grid-column: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 56px 22px 72px !important;
+    box-sizing: border-box !important;
+  }
+  body.pt-post-custom .post.xu-page > .xu-rail {
+    position: static !important;
+    width: 100% !important;
+    padding: 64px 0 0 !important;
+    box-sizing: border-box !important;
+  }
+  .xu-card {
+    padding: 20px 18px 18px;
+  }
+  .xu-sub {
+    margin-bottom: 16px !important;
+  }
+}

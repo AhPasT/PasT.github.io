@@ -21,8 +21,8 @@
 <meta property="og:image" content="https://ahpast.top/images/diary/2026-12-19/05-deploy-error.jpg">
 <meta property="og:image" content="https://ahpast.top/images/diary/2026-12-19/06-old-home.jpg">
 <meta property="og:image" content="https://ahpast.top/images/diary/2026-12-19/07-sea.jpg">
-<meta property="article:published_time" content="2026-12-19T12:11:37.347Z">
-<meta property="article:modified_time" content="2026-12-19T12:11:37.347Z">
+<meta property="article:published_time" content="2026-12-19T12:22:51.299Z">
+<meta property="article:modified_time" content="2026-12-19T12:22:51.299Z">
 <meta property="article:author" content="PasT.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://ahpast.top/images/diary/2026-12-19/01-snow-night.jpg">
@@ -170,8 +170,6 @@
        
         <li><a href="/">Home</a></li>
        
-        <li><a href="/about/">About</a></li>
-       
         <li><a href="/archives/">Writing</a></li>
        
         <li><a href="/diary/">Diary</a></li>
@@ -183,9 +181,24 @@
 </header>
 
           
-          <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
-  
-
+          <article class="post xu-page" itemscope itemtype="http://schema.org/AboutPage">
+  <aside class="xu-rail" aria-label="关于我">
+    <div class="xu-card">
+      <p class="xu-who">PasT.</p>
+      <p class="xu-sub">福建师范大学 · 法学 2026 级</p>
+      <dl class="xu-dl">
+        <dt>坐标</dt><dd>福州</dd>
+        <dt>在做</dt><dd>读书、写日记、把这个站接着做下去</dd>
+        <dt>微信</dt><dd><a href="#" class="wx-open">AhPasT</a></dd>
+        <dt>代码</dt><dd><a href="https://github.com/AhPasT" target="_blank" rel="noopener">GitHub</a></dd>
+      </dl>
+      <div class="xu-links">
+        <a href="#" class="wx-open">微信</a>
+        <a href="https://github.com/AhPasT" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.facebook.com/ahxpast" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </aside>
   <div class="content" itemprop="articleBody">
     <link rel="stylesheet" href="/css/post-xu.css">
 
@@ -277,6 +290,86 @@
   </div>
 </article>
 
+<style>
+  #wx-qr {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(18, 16, 13, .74);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  #wx-qr[hidden] { display: none; }
+  .wx-qr-card {
+    position: relative;
+    max-width: min(84vw, 330px);
+    padding: 16px 16px 12px;
+    background: #fff;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .4);
+  }
+  .wx-qr-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .wx-qr-id {
+    display: block;
+    margin-top: 10px;
+    font: 11px/1 "SF Mono", Menlo, Consolas, monospace;
+    letter-spacing: .14em;
+    color: #8d8574;
+    text-align: center;
+  }
+  .wx-qr-x {
+    position: absolute;
+    top: -13px;
+    right: -13px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #ddd6c6;
+    border-radius: 50%;
+    background: #fff;
+    color: #a8452c;
+    font: 16px/1 "SF Mono", Menlo, monospace;
+    cursor: pointer;
+  }
+</style>
+
+<div id="wx-qr" hidden>
+  <div class="wx-qr-card" role="dialog" aria-modal="true" aria-label="微信二维码">
+    <img src="/images/wechat-qr.webp" alt="微信二维码 AhPasT">
+    <span class="wx-qr-id">微信 · AhPasT</span>
+    <button class="wx-qr-x" type="button" aria-label="关闭">×</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('wx-qr');
+    if (!box) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      var hit = a && (a.classList.contains('wx-open') || /wechat-qr\.webp/.test(a.getAttribute('href') || ''));
+      if (hit) {
+        e.preventDefault();
+        box.hidden = false;
+        return;
+      }
+      if (!box.hidden && (e.target === box || (e.target.closest && e.target.closest('.wx-qr-x')))) {
+        box.hidden = true;
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') box.hidden = true;
+    });
+  })();
+</script>
+
+
       </div>
       
       <footer id="footer">
@@ -290,8 +383,6 @@
           <li><a href="/xu/">序</a></li>
          
           <li><a href="/">Home</a></li>
-         
-          <li><a href="/about/">About</a></li>
          
           <li><a href="/archives/">Writing</a></li>
          
