@@ -78,6 +78,7 @@
         v: vid,
         s: sid,
         p: pathNow(),
+        t: (document.title || '').slice(0, 120),
         r: document.referrer && document.referrer.indexOf(H) === -1 ? document.referrer : '',
         sc: screen.width + 'x' + screen.height + 'x' + (window.devicePixelRatio || 1),
         vw: (window.innerWidth || 0) + 'x' + (window.innerHeight || 0),
