@@ -307,7 +307,7 @@
         var tr=document.createElement('tr');
         tr.innerHTML=
           '<td class="tm">'+(showDay?'<span class="d">'+day+'</span>':'')+'<span class="c">'+clock+'</span>'+(it.dwell?'<span class="mwd">· '+it.dwell+' 秒</span>':'')+'</td>'+
-          '<td>'+(rawT?'<div class="ttl">'+esc(rawT)+'</div>':'')+'<div class="pg">'+esc(dec(it.path))+'</div></td>'+
+          '<td>'+(rawT?'<div class="ttl">'+esc(rawT)+'</div>':'')+'<div class="pg"'+(rawT?'':' style="font-size:12.5px;color:#6f665c"')+'>'+esc(nice(it.path))+'</div></td>'+
           '<td class="dwcell'+(it.dwell?'':' nowd')+'"><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'—')+'</div>'+
             ''+'</td>'+
           '<td class="eq"><div class="mod">'+esc(it.model||it.device||'—')+'</div><div class="dev">'+esc(it.os||'')+(it.browser?' · '+esc(it.browser):'')+'</div><span class="mloc">'+esc(loc)+'</span></td>'+
