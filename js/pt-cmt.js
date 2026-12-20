@@ -14,6 +14,12 @@
     return (dt.getMonth() + 1) + ' 月 ' + dt.getDate() + ' 日';
   }
 
+  var EMO = { bow: '🙇', smile: '🙂', cry: '😢', heart: '❤', thumbsup: '👍', thinking: '🤔', sweat: '😅', laugh: '😄', angry: '😠', ok: '👌', flower: '🌸', eyes: '👀' };
+  function emojify(s) {
+    return String(s || '').replace(/:([a-z0-9_+-]{2,20}):/gi, function (m, k) {
+      return EMO[String(k).toLowerCase()] || m;
+    });
+  }
   function el(tag, cls, txt) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -106,7 +112,7 @@
       h.appendChild(say);
       card.appendChild(h);
       var txt = el('div', 'ptc-text');
-      txt.innerHTML = it.body;
+      txt.innerHTML = emojify(it.body);
       card.appendChild(txt);
       return card;
     }
@@ -200,5 +206,6 @@
   else boot();
   window.addEventListener('pageshow', function (e) { if (e.persisted) boot(); });
 })();
+
 
 
