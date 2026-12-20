@@ -134,7 +134,7 @@
   </div>
 
   <table>
-    <thead><tr><th style="width:132px">时间</th><th style="width:180px">设备</th><th style="width:150px">系统 · 浏览器</th><th style="width:120px">地点</th><th>页面</th><th style="width:60px">停留</th><th style="width:96px">IP 段</th></tr></thead>
+    <thead><tr><th style="width:132px">时间</th><th style="width:180px">设备</th><th style="width:150px">系统 · 浏览器</th><th style="width:120px">地点</th><th>页面</th><th style="width:60px">停留</th><th style="width:96px">IP 段</th><th style="width:44px"></th></tr></thead>
     <tbody class="v" id="vrows"></tbody>
   </table>
   <div class="pager"><button id="vprev">上一页</button><span id="vpageinfo"></span><button id="vnext">下一页</button></div>
@@ -272,11 +272,13 @@
           '<td style="font-size:13px">'+esc(where)+'</td>'+
           '<td class="path">'+esc(it.path)+'</td>'+
           '<td style="font-size:13px">'+(it.dwell?it.dwell+'″':'—')+'</td>'+
-          '<td class="path">'+esc(String(it.ip_hash||'').slice(0,8))+'</td>';
+          '<td class="path">'+esc(String(it.ip_hash||'').slice(0,8))+'</td>'+
+          '<td class="act"><button class="mini del" title="删掉这条记录">删</button></td>';
         tr.onclick=function(){ openVisitor(it); };
+        tr.querySelector('button').onclick=function(e){ e.stopPropagation(); if(!confirm('删掉这条浏览记录？')) return; api('/admin/visits/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){ if(r.ok){ toast('已删除'); loadVisits(vpage); loadVStats(); } else toast(r.err); }); };
         rows.appendChild(tr);
       });
-      if(!d.items.length){ rows.innerHTML='<tr><td colspan="7" style="color:var(--soft);padding:22px 8px">这个范围里还没有记录。</td></tr>'; }
+      if(!d.items.length){ rows.innerHTML='<tr><td colspan="8" style="color:var(--soft);padding:22px 8px">这个范围里还没有记录。</td></tr>'; }
       var pages=Math.max(1,Math.ceil(vtotal/vsize));
       $('#vpageinfo').textContent='第 '+vpage+' / '+pages+' 页，共 '+vtotal+' 条';
     });
