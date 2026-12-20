@@ -169,10 +169,15 @@
   /* av-min.js 也放本地并先加载：Valine 是点「提交」时才去 CDN 拉这个 SDK 的，
      拉不动就卡成「按钮灰了、消息没出去」。 */
   function loadAV(cb) {
-    if (window.AV) return cb();
+    var ready = function () {
+      /* 先把 SDK 初始化掉：Valine 只有在 AV 已 init 时才不再去 CDN 拉 av-min */
+      try { if (!window.AV.applicationId) window.AV.init({ appId: APP_ID, appKey: APP_KEY }); } catch (e) {}
+      cb();
+    };
+    if (window.AV) return ready();
     var s = document.createElement('script');
     s.src = '/js/av-min.js'; s.async = true;
-    s.onload = cb; s.onerror = cb;
+    s.onload = ready; s.onerror = cb;
     document.head.appendChild(s);
   }
 
