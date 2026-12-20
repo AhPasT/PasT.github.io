@@ -164,7 +164,7 @@
   .cf .chd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:13px}
   .cf .chd h3{margin:0;font-size:12px;letter-spacing:.16em;color:var(--soft);font-weight:400}
   .cf .chd .at{font:10.5px/1 "SF Mono",Menlo,monospace;color:#bcb2a2}
-  .cf .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .cf .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;max-width:600px}
   .cf .cd{border-left:2px solid #d8cfc0;padding:0 0 0 11px}
   .cf .cd.cur{border-left-color:var(--red)}
   .cf .cd h4{margin:0 0 6px;font-size:11.5px;color:var(--soft);font-weight:400;letter-spacing:.03em}
@@ -172,13 +172,13 @@
   .cf .cd .n s{font:400 11px/1 -apple-system,sans-serif;color:var(--soft);text-decoration:none;margin-left:5px;letter-spacing:.04em}
   .cf .cd .r{margin-top:7px;font-size:11.5px;color:#6f665c;line-height:1.5}
   .cf .cd .r em{font-style:normal;color:var(--ink);font-weight:600}
-  .cf .bars{display:flex;align-items:flex-end;gap:5px;height:72px;margin:2px 0 0}
+  .cf .bars{display:flex;align-items:flex-end;gap:5px;height:96px;margin:6px 0 0;max-width:760px}
   .cf .bars i{flex:1;background:#e2dbcf;min-height:2px;border-radius:1px;position:relative;cursor:default}
   .cf .bars i.b{background:#8f857a}
   .cf .bars i.t{background:var(--red)}
   .cf .lab{display:flex;gap:5px;margin-top:5px}
   .cf .lab span{flex:1;text-align:center;font:9.5px/1 "SF Mono",Menlo,monospace;color:#c0b6a7;overflow:hidden;white-space:nowrap}
-  .cf table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
+  .cf table{width:100%;max-width:560px;border-collapse:collapse;margin-top:18px;font-size:12px}
   .cf table th{font:400 10.5px/1.4 -apple-system,sans-serif;color:#a79d8f;text-align:right;padding:0 0 6px;border-bottom:1px solid var(--line)}
   .cf table th:first-child{text-align:left}
   .cf table td{padding:6px 0;text-align:right;border-bottom:1px solid #f1ece3;font-variant-numeric:tabular-nums}
@@ -221,10 +221,10 @@
     <div class="bars" id="cfbars"></div>
     <div class="lab" id="cflab"></div>
     <table>
-      <thead><tr><th>日期</th><th>页面浏览</th><th>请求</th><th>独立 IP</th></tr></thead>
+      <thead><tr><th>日期 (UTC)</th><th>页面浏览</th><th>请求</th><th>独立 IP</th></tr></thead>
       <tbody id="cfrows"></tbody>
     </table>
-    <p class="fn">浏览按北京日切；独立 IP 是 Cloudflare 的 UTC 日口径，跨 8 小时，看量级就行。这张表直接读 CF 接口，十分钟缓存一次。</p>
+    <p class="fn">上面两栏按北京日算，用来回答「今天、昨天来了多少人」；下面表格是 Cloudflare 原生的 UTC 日，跨 8 小时，所以今天的数会比表格里多一点。柱高做了平方根压缩，否则十几倍差距会把小日子压成一条线。数据直连 CF 接口，十分钟缓存一次。</p>
   </section>
 
   <div class="bar">
@@ -356,13 +356,13 @@
           '<div class="n">'+nfmt(x.pv)+'<s>页面浏览</s></div>'+
           '<div class="r"><em>'+nfmt(x.req)+'</em> 请求 · 独立 IP <em>'+nfmt(cur?d.uv.today:d.uv.yest)+'</em></div></div>';
       }
-      $('#cftwo').innerHTML = card('昨天 '+String(y.d||'').slice(5), y, false) +
-        card('今天 '+String(t.d||'').slice(5)+' · 进行中', t, true);
+      $('#cftwo').innerHTML = card('昨天 '+String(y.d||'').slice(5)+' · 北京日', y, false) +
+        card('今天 '+String(t.d||'').slice(5)+' · 北京日 · 进行中', t, true);
 
       var days=d.days||[];
       var max=Math.max.apply(null, days.map(function(x){return x.pv;}).concat([1]));
       $('#cfbars').innerHTML = days.map(function(x,i){
-        var h=Math.max(2, Math.round(x.pv/max*70));
+        var h=Math.max(3, Math.round(Math.sqrt(x.pv/max)*92));
         var cls = i===days.length-1 ? 't' : (i===days.length-2 ? 'b' : '');
         return '<i class="'+cls+'" style="height:'+h+'px" title="'+x.d+'：'+x.pv+' 次浏览 / '+x.req+' 请求 / '+x.uv+' IP"></i>';
       }).join('');
