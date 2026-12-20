@@ -1389,3 +1389,8 @@ body.pt-post #valine-comment{margin-top:14px!important}
 .pt-cmt-fail button{font:inherit;font-size:13px;color:#b4442c;background:none;border:1px solid rgba(180,68,44,.35);border-radius:2px;padding:5px 14px;cursor:pointer}
 .pt-cmt-fail button:hover{background:rgba(180,68,44,.06)}
 #valine-comment .vloading,#pt-chat-log .vloading{min-height:40px}
+
+/* ---- ⑩ 日记页评论（v18） ---- */
+#valine-comment .vmail{display:none!important}
+.diary-post #valine-comment{margin-top:30px;max-width:700px}
+.diary-post #valine-comment .vwrap{border:0!important;padding:0!important}
