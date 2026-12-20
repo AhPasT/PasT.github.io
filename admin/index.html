@@ -43,7 +43,7 @@
 
   table{width:100%;border-collapse:collapse;font-size:14px}
   th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.1em;color:var(--soft);padding:0 8px 9px;border-bottom:1px solid var(--line)}
-  td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   tbody.v tr{cursor:pointer}
   tbody.v tr:hover td{background:rgba(0,0,0,.02)}
   .tm{font:12px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);white-space:nowrap}
@@ -111,7 +111,7 @@
     .cols{grid-template-columns:1fr 1fr;gap:18px}
     table,tbody{display:block}
     thead{display:none}
-    tbody.v tr{display:block;border-bottom:1px solid var(--line);padding:12px 36px 14px 0;position:relative}
+    tbody.v tr{display:block;border-bottom:1px solid var(--line);padding:11px 36px 12px 0;position:relative}
     tbody.v td{border:0;padding:0;display:block}
     td.tm{font-size:11px;color:var(--soft);white-space:nowrap}
     .tm .d{display:inline;margin-right:4px}
@@ -119,7 +119,7 @@
     tbody.v td.dwcell{display:none}
     tbody.v td.loc{display:none}
     tbody.v td:nth-child(2){margin-top:4px}
-    .ttl{font-size:14.5px;line-height:1.45}
+    .ttl{font-size:14px;line-height:1.42}
     .pg{font-size:10px;margin-top:3px;color:#a79d8f}
     td.eq{margin-top:6px;font-size:11.5px;color:#6f665c}
     td.eq .mod{display:inline;font-size:11.5px}
@@ -277,7 +277,8 @@
       $('#spark').innerHTML=days.map(function(x,i){
         return '<i class="'+(i===days.length-1&&x.c>0?'hi':'')+'" style="height:'+Math.max(2,Math.round(x.c/max*26))+'px" title="'+x.d+'：'+x.c+' 次 / '+x.u+' 人"></i>';
       }).join('');
-      $('#spkcap').textContent='近十四日 '+((days[days.length-1]||{}).d||'').slice(5);
+      var dsum=0; days.forEach(function(x){dsum+=x.c||0;});
+      $('#spkcap').textContent='近十四日 '+dsum+' 次';
 
       rank($('#r-device'),d.device);
       rank($('#r-os'),d.os.slice(0,7));
