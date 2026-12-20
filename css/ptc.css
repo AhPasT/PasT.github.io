@@ -40,27 +40,63 @@
 .ptc-send:disabled { opacity: .45; cursor: default; }
 .ptc-hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
 
-/* 树洞：聊天式 */
-[data-ptc][data-mode="chat"] { margin: 0; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 100%; }
-[data-ptc][data-mode="chat"] .ptc-list { margin-top: auto; }
-[data-ptc][data-mode="chat"] .ptc-item { border-bottom: 0; padding: 0 0 22px; }
-[data-ptc][data-mode="chat"] .ptc-meta { display: inline-flex; gap: 10px; margin-bottom: 6px; }
-[data-ptc][data-mode="chat"] .ptc-who { font-size: 12px; color: #9a9188; }
-[data-ptc][data-mode="chat"] .ptc-time { color: #6f675f; margin-right: 0; }
-[data-ptc][data-mode="chat"] .ptc-reply { display: none; }
-[data-ptc][data-mode="chat"] .ptc-text { font-size: 15.5px; line-height: 1.95; color: #e8e2d9; padding-left: 14px; border-left: 1px solid rgba(180, 68, 44, .45); }
-[data-ptc][data-mode="chat"] .ptc-form { margin: 6px 0 0; border: 0; background: none; }
-[data-ptc][data-mode="chat"] .ptc-nick {
-  display: block; margin: 0 0 8px; padding: 0 12px; height: 30px; line-height: 30px;
-  border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02);
-  color: #cfc7bb; font-size: 12px; letter-spacing: .06em; border-radius: 2px;
+/* 树洞：聊天式 —— 头固定、输入固定、只有消息列表滚 */
+[data-ptc][data-mode="chat"] {
+  margin: 0; display: flex; flex-direction: column;
+  flex: 1 1 auto; height: 100%; min-height: 0; overflow: hidden;
 }
-[data-ptc][data-mode="chat"] .ptc-nick::placeholder { color: #6f675f; letter-spacing: .06em; }
-[data-ptc][data-mode="chat"] .ptc-nick:focus { border-color: rgba(180,68,44,.5); color: #e8e2d9; }
-[data-ptc][data-mode="chat"] .ptc-body { border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); border-radius: 2px; color: #e8e2d9; padding: 14px 16px; min-height: 74px; }
-[data-ptc][data-mode="chat"] .ptc-bar { padding: 10px 0 0; }
-[data-ptc][data-mode="chat"] .ptc-send { color: #e8e2d9; border-color: rgba(180, 68, 44, .6); }
-[data-ptc][data-mode="chat"] .ptc-empty { color: #7d7369; }
+[data-ptc][data-mode="chat"] .ptc-list {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  margin: 0; padding: 20px 22px 10px;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+[data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar { width: 4px; }
+[data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); }
+[data-ptc][data-mode="chat"] .ptc-item { border-bottom: 0; padding: 0 0 22px; }
+[data-ptc][data-mode="chat"] .ptc-item:first-child { padding-top: 2px; }
+[data-ptc][data-mode="chat"] .ptc-meta { display: inline-flex; gap: 10px; margin-bottom: 6px; align-items: baseline; }
+[data-ptc][data-mode="chat"] .ptc-who { font-size: 12px; color: #9a9188; letter-spacing: .04em; }
+[data-ptc][data-mode="chat"] .ptc-time { color: #6f675f; margin-right: 0; font-size: 10.5px; }
+[data-ptc][data-mode="chat"] .ptc-reply { display: none; }
+[data-ptc][data-mode="chat"] .ptc-text {
+  font-size: 15.5px; line-height: 1.95; color: #e8e2d9;
+  padding-left: 14px; border-left: 1px solid rgba(180, 68, 44, .45);
+}
+[data-ptc][data-mode="chat"] .ptc-empty { color: #7d7369; padding: 40px 22px; text-align: center; }
+
+/* 输入区：贴底、不参与滚动 */
+[data-ptc][data-mode="chat"] .ptc-form {
+  flex: 0 0 auto; margin: 0; border: 0; border-top: 1px solid rgba(231,225,213,.09);
+  background: rgba(18,17,16,.96); backdrop-filter: blur(10px);
+  padding: 10px 22px calc(10px + env(safe-area-inset-bottom, 0px));
+  position: relative; z-index: 2;
+}
+[data-ptc][data-mode="chat"] .ptc-nick {
+  display: block; width: 100%; margin: 0 0 8px; padding: 0 10px; height: 28px; line-height: 28px;
+  border: 0; border-bottom: 1px dashed rgba(231,225,213,.14); border-radius: 0;
+  background: none; color: #cfc7bb; font-size: 11.5px; letter-spacing: .08em;
+}
+[data-ptc][data-mode="chat"] .ptc-nick::placeholder { color: #5f5951; letter-spacing: .08em; }
+[data-ptc][data-mode="chat"] .ptc-nick:focus { border-bottom-color: rgba(180,68,44,.55); color: #e8e2d9; }
+[data-ptc][data-mode="chat"] .ptc-body {
+  display: block; width: 100%; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+  border-radius: 2px; color: #e8e2d9; padding: 12px 14px; min-height: 68px; max-height: 30vh;
+  font-size: 15px; line-height: 1.8; resize: none;
+}
+[data-ptc][data-mode="chat"] .ptc-body::placeholder { color: #6b635a; }
+[data-ptc][data-mode="chat"] .ptc-body:focus { border-color: rgba(180,68,44,.4); }
+[data-ptc][data-mode="chat"] .ptc-bar { padding: 8px 0 0; }
+[data-ptc][data-mode="chat"] .ptc-hint { font-size: 11px; color: #b4442c; letter-spacing: .04em; }
+[data-ptc][data-mode="chat"] .ptc-send {
+  height: 30px; padding: 0 16px; font-size: 11.5px; letter-spacing: .14em;
+  color: #e8e2d9; border-color: rgba(180, 68, 44, .6);
+}
+[data-ptc][data-mode="chat"] .ptc-send:hover { background: rgba(180,68,44,.12); }
+
+@media (max-height: 560px) {
+  [data-ptc][data-mode="chat"] .ptc-body { min-height: 46px; }
+}
 
 /* 深色站 */
 html[data-theme="dark"] [data-ptc] { --ptc-ink: #e6e0d6; --ptc-soft: #8d8378; --ptc-line: rgba(255, 255, 255, .11); --ptc-paper: rgba(255, 255, 255, .03); }

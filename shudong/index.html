@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>树洞</title>
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/css/ptc.css?v=4">
+<link rel="stylesheet" href="/css/ptc.css?v=6">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
 :root{
@@ -16,21 +16,23 @@
   --serif:"Noto Serif SC","Songti SC",serif;
   --sans:"Noto Sans SC",-apple-system,"Segoe UI",sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{
   margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
-  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  height:100dvh;overflow:hidden;display:flex;justify-content:center;
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
   background-image:radial-gradient(rgba(255,255,255,.035) .5px,transparent .5px);background-size:3px 3px;
 }
-.wrap{position:relative;width:100%;max-width:680px;min-height:100%;display:flex;flex-direction:column}
+.wrap{position:relative;width:100%;max-width:680px;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 
 /* ===== 闸 ===== */
-.gate{margin:auto;padding:8vh 28px 12vh;width:100%;max-width:420px}
+.gate{flex:1;min-height:0;overflow-y:auto;padding:8vh 28px 12vh;width:100%;max-width:420px;margin:0 auto}
 .gate h1{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.18em;margin:0 0 14px}
 .gate .sub{color:var(--ink-3);font-size:12.5px;letter-spacing:.06em;margin:0 0 40px}
 .dots{display:flex;gap:16px;margin:0 0 10px}
@@ -45,85 +47,41 @@ body::before{
 .shake{animation:sh .3s}
 @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
-/* ===== 房间 ===== */
-.room{display:none;flex:1;flex-direction:column;min-height:100%}
+/* ===== 房间：一整屏，只有中段滚 ===== */
+.room{display:none;flex:1;min-height:0;flex-direction:column}
 .room.on{display:flex}
 .head{
-  position:sticky;top:0;z-index:20;background:rgba(18,17,16,.94);backdrop-filter:blur(6px);
-  border-bottom:1px solid var(--rule);padding:14px 22px;display:flex;align-items:baseline;gap:12px;
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:12px 20px;border-bottom:1px solid var(--rule);
+  background:rgba(18,17,16,.92);backdrop-filter:blur(8px);
 }
-.head .name{font-family:var(--serif);font-size:16px;letter-spacing:.16em}
-.head .who{font-size:11px;color:var(--ink-3);letter-spacing:.04em;margin-left:auto}
-.head .out{font-size:11px;color:var(--ink-3);text-decoration:none;letter-spacing:.06em;border-bottom:1px solid var(--rule);padding-bottom:1px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:var(--sans)}
-.foot{padding:10px 22px 26px;font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;text-align:center}
+.head .name{font-family:var(--serif);font-size:15px;letter-spacing:.2em}
+.head .who{
+  font-size:11px;color:var(--ink-3);letter-spacing:.05em;
+  max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.head .tools{margin-left:auto;display:flex;align-items:center;gap:2px}
+.head .tool{
+  appearance:none;border:0;background:none;color:var(--ink-3);cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:6px 8px;line-height:1;
+  display:inline-flex;align-items:center;gap:5px;transition:color .2s;
+}
+.head .tool:hover{color:var(--ink-2)}
+.head .snd{position:relative;font-size:13px;padding:6px 7px}
+.head .snd.on{color:var(--accent)}
+.head .snd.on::after{
+  content:"";position:absolute;inset:2px;border:1px solid rgba(180,68,44,.45);border-radius:50%;
+  animation:snd-ring 2.8s ease-out infinite;
+}
+@keyframes snd-ring{0%{transform:scale(.72);opacity:.75}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+.head .cnt{font-size:10.5px;color:#57534b;letter-spacing:.08em;padding:0 6px 0 2px;font-variant-numeric:tabular-nums}
+.head .out{
+  appearance:none;border:0;background:none;color:var(--ink-3);cursor:pointer;
+  font-family:var(--sans);font-size:11px;letter-spacing:.08em;padding:6px 0 6px 6px;
+}
+.head .out:hover{color:var(--ink-2)}
 
-/* 聊天列表：旧的在上、新的在下；输入区吸底。
-   Valine 的容器是 .vpanel＞（.vwrap 输入 / .vcards 列表 / .vempty 空态），
-   所以顺序靠 order 调，列表靠 column-reverse 翻成时间正序。 */
-#pt-chat-log{flex:1;overflow-y:auto;padding:18px 22px 4px;display:flex;flex-direction:column}
-#pt-chat-log > .vpanel{
-  order:3;position:sticky;bottom:0;z-index:10;margin:0;
-  padding:10px 0 6px;background:linear-gradient(to top,var(--paper) 76%,rgba(18,17,16,.87));
-}
-#pt-chat-log > .vcards{order:1;display:flex;flex-direction:column-reverse;gap:20px;margin-top:auto;padding:4px 0 12px}
-#pt-chat-log > .vempty{order:1;margin:auto;font-size:0;text-align:center}
-#pt-chat-log > .vcount,#pt-chat-log > .vpower,#pt-chat-log > .vmark,
-#pt-chat-log > .vload-top,#pt-chat-log > .vload-bottom,#pt-chat-log > .vpage{display:none!important}
-#pt-chat-log .vwrap{margin:0!important;border:0!important;padding:0!important;background:none!important}#pt-chat-log .vwrap .vheader{border:0!important;padding:0!important;display:flex;gap:8px;margin-bottom:8px}
-#pt-chat-log .vheader .vinput{
-  border:0!important;background:var(--paper-2);height:32px;padding:0 10px!important;
-  font-size:12px;color:var(--ink);flex:1;min-width:0;
-}
-#pt-chat-log .vheader input.vmail,#pt-chat-log .vheader input.vlink{display:none!important}
-#pt-chat-log .vheader .vinput::placeholder{color:var(--ink-3)}
-#pt-chat-log .vedit{border:0!important;background:var(--paper-2);padding:2px 4px 6px!important}
-#pt-chat-log .veditor{
-  background:var(--paper-2)!important;border:0!important;padding:10px 10px 6px!important;
-  min-height:42px!important;height:auto!important;font-size:14px!important;line-height:1.7;
-  color:var(--ink)!important;font-family:var(--sans)!important;resize:none;
-}
-#pt-chat-log .vrow{display:flex;align-items:center;padding:0 8px 4px!important}
-#pt-chat-log .vctrl{display:none!important}
-#pt-chat-log .vcol.status-bar{display:block!important;width:100%;font-size:11px;color:var(--accent);letter-spacing:.06em;text-align:left;min-height:0;padding:0 8px}
-#pt-chat-log .vcol.status-bar:empty{display:none!important}
-#pt-chat-log .vcol.vcol-70.text-right{width:100%;text-align:right}
-#pt-chat-log button.vsubmit.vbtn{
-  background:transparent!important;border:1px solid rgba(180,68,44,.55)!important;color:var(--accent)!important;
-  height:28px;line-height:26px;font-size:11.5px;letter-spacing:.12em;border-radius:2px;padding:0 16px;
-}
-#pt-chat-log button.vsubmit.vbtn:not(.disable):hover{background:rgba(180,68,44,.1)}
-#pt-chat-log .vcount,#pt-chat-log .vpower,#pt-chat-log .vmark,
-#pt-chat-log .vload-top,#pt-chat-log .vload-bottom,#pt-chat-log .vpage,
-#pt-chat-log .vemojis,#pt-chat-log .vpreview,#pt-chat-log .cancel-reply{display:none!important}
-#pt-chat-log .vempty{order:1;margin:auto!important;padding:0!important;text-align:center;font-size:0}
-#pt-chat-log .vempty::after{content:"还没有人开口。";font-size:13px;letter-spacing:.06em;color:var(--ink-3)}
-#pt-chat-log .vcard{border:0!important;padding:0!important;margin:0!important;max-width:86%}
-#pt-chat-log .vcard .vhead{padding:0!important;margin:0 0 5px!important;font-size:10.5px;line-height:1.4}
-#pt-chat-log .vcard .vhead .vnick{font-size:10.5px;color:var(--ink-3);font-weight:400;letter-spacing:.06em;margin:0}
-#pt-chat-log .vcard .vhead .vtime{margin:0 0 0 8px;font-size:10.5px;color:#57534b;letter-spacing:.02em}
-#pt-chat-log .vcard .vhead .vsys,#pt-chat-log .vcard .vhead .vtag{display:none!important}
-#pt-chat-log .vcard .vavatar,#pt-chat-log .vcard .vimg{display:none!important}
-#pt-chat-log .vcard .vh{margin-left:0!important;border-bottom:0!important;padding:0!important}
-#pt-chat-log .vcard .vhead{display:inline-block;margin:0!important}
-#pt-chat-log .vcard .vmeta{display:inline-block;margin:0 0 0 8px!important}
-#pt-chat-log .vcard .vmeta .vat{display:none!important}
-#pt-chat-log .vcards{gap:14px}
-#pt-chat-log .vheader{display:none!important}
-#pt-chat-log .vemoji-btn,#pt-chat-log .vpreview-btn,#pt-chat-log .vicon{display:none!important}
-#pt-chat-log .vrow{min-height:30px}
-#pt-chat-log .vcard .vcontent{
-  font-size:14.5px!important;line-height:1.85;color:var(--ink)!important;
-  border-left:1px solid rgba(180,68,44,.45);padding-left:12px!important;margin:0!important;
-}
-#pt-chat-log .vcard .vcontent p{margin:0!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important}
-#pt-chat-log .vcard .vcontent a{color:var(--accent);border-bottom:1px solid rgba(180,68,44,.4);text-decoration:none}
-#pt-chat-log .vcard .vquote{border-left:1px solid var(--rule);padding-left:10px;margin:6px 0;color:var(--ink-3);font-size:12.5px}
-#pt-chat-log .vcard .vreply{font-size:10.5px;color:var(--ink-3);margin-top:4px}
-#pt-chat-log .vspinner{display:none!important}@media (max-width:480px){
-  #pt-chat-log{padding:20px 18px 6px}
-  .gate{padding:10vh 22px 12vh}
-  #pt-chat-log .vcard{max-width:92%}
-}
+#pt-chat-log{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 </style>
 </head>
 <body>
@@ -149,15 +107,20 @@ body::before{
     <div class="head">
       <span class="name">树洞</span>
       <span class="who" id="who">无名之人</span>
-      <button class="out" id="out">离开</button>
+      <div class="tools">
+        <button class="tool snd" id="snd" aria-pressed="false" aria-label="背景乐" title="背景乐">♪</button>
+        <span class="cnt" id="cnt">—</span>
+        <button class="out" id="out">离开</button>
+      </div>
     </div>
     <div id="pt-chat-log"><div data-ptc data-mode="chat" data-path="/shudong" data-nofoot></div></div>
-    <div class="foot">这里的话只留在这里，编辑也在看。</div>
   </section>
 
 </div>
 
-<script src="/js/pt-cmt.js?v=7"></script>
+<audio id="bgm" src="/audio/love-language.mp3" loop preload="none"></audio>
+
+<script src="/js/pt-cmt.js?v=8"></script>
 <script>
 (function(){
   var PASS = '0394';
@@ -174,14 +137,81 @@ body::before{
     setTimeout(function(){ gate.classList.remove('shake'); },320);
     setTimeout(function(){ hint.classList.remove('show'); buf=''; paint(); },900);
   }
+
+  /* ── 背景乐 ── */
+  var au = document.getElementById('bgm');
+  var snd = document.getElementById('snd');
+  var wantSnd = true;
+  try { wantSnd = localStorage.getItem('pt-sd-snd') !== '0'; } catch (e) {}
+  au.volume = 0;
+  var fading = null;
+
+  function fadeTo(target, ms){
+    clearInterval(fading);
+    var from = au.volume, steps = Math.max(1, Math.round(ms / 60)), i = 0;
+    fading = setInterval(function(){
+      i++;
+      var v = from + (target - from) * (i / steps);
+      au.volume = Math.max(0, Math.min(1, v));
+      if (i >= steps) { clearInterval(fading); if (target === 0) au.pause(); }
+    }, 60);
+  }
+  function sndOn(){
+    snd.classList.add('on'); snd.setAttribute('aria-pressed','true');
+    au.play().then(function(){ fadeTo(0.42, 1400); }).catch(function(){ /* 等下一次手势 */ });
+  }
+  function sndOff(){
+    snd.classList.remove('on'); snd.setAttribute('aria-pressed','false');
+    fadeTo(0, 500);
+  }
+  function toggleSnd(){
+    if (snd.classList.contains('on')) { try{localStorage.setItem('pt-sd-snd','0');}catch(e){} sndOff(); }
+    else { try{localStorage.setItem('pt-sd-snd','1');}catch(e){} sndOn(); }
+  }
+  snd.addEventListener('click', toggleSnd);
+
+  /* ── 头上的称呼与句数 ── */
+  var who = document.getElementById('who');
+  var cnt = document.getElementById('cnt');
+  function syncWho(){
+    var inp = document.querySelector('.ptc-nick');
+    var v = inp && inp.value ? inp.value.trim() : '';
+    who.textContent = v || '无名之人';
+  }
+  function syncCnt(){
+    var list = document.querySelector('.ptc-list');
+    var n = list ? list.children.length : 0;
+    cnt.textContent = n ? n + ' 句' : '—';
+  }
+  function wire(){
+    var inp = document.querySelector('.ptc-nick');
+    if (inp && !inp.__wired) {
+      inp.__wired = true;
+      inp.addEventListener('input', syncWho);
+    }
+    var list = document.querySelector('.ptc-list');
+    if (list && !list.__wired) {
+      list.__wired = true;
+      new MutationObserver(syncCnt).observe(list, { childList: true });
+    }
+    syncWho(); syncCnt();
+  }
+
   function open(){
     gate.style.display = 'none';
     room.classList.add('on');
+    if (wantSnd) sndOn(); else sndOff();
+    wire();
+    setTimeout(wire, 260);
+    setTimeout(wire, 900);
     var box = document.getElementById('pt-chat-log');
     var ta = box.querySelector('.ptc-body');
-    if (ta) try { ta.focus({ preventScroll: true }); } catch (e) {}
+    var lst = box.querySelector('.ptc-list');
+    if (lst) lst.scrollTop = lst.scrollHeight;
+    if (ta && window.innerWidth > 720) try { ta.focus({ preventScroll: true }); } catch (e) {}
     window.scrollTo(0, 0);
   }
+
   pad.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
     var k = b.getAttribute('data-k');
@@ -197,9 +227,11 @@ body::before{
     else if(e.key === 'Backspace'){ buf = buf.slice(0,-1); paint(); }
     else if(e.key === 'Enter'){ buf === PASS ? open() : wrong(); }
   });
+
   /* 离开就回主页面，不留人在密码页；顺手把这间房从会话里注销 */
   document.getElementById('out').addEventListener('click', function(){
     try { sessionStorage.removeItem('pt-shudong-ok'); } catch (e) {}
+    sndOff();
     location.href = '/';
   });
 
@@ -210,22 +242,13 @@ body::before{
   try {
     if (sessionStorage.getItem('pt-shudong-ok') === '1') open();
   } catch (e) {}
+
+  /* 自动开局没有手势，播放会被拦；等第一次触摸再起 */
+  document.addEventListener('pointerdown', function once(){
+    if (snd.classList.contains('on') && au.paused) au.play().then(function(){ fadeTo(0.42, 1000); }).catch(function(){});
+    if (!au.paused) document.removeEventListener('pointerdown', once);
+  }, { passive: true });
 })();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
