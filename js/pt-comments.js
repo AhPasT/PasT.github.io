@@ -93,7 +93,7 @@
               '6b2782474cfcf854657054c4', '6b2774b0ba190177fd764d21',
               '6b27749bba190177fd764d0e', '6b276e78c7327336819d09e3',
               '6b276c5237090277efb97b0c', '6b276c68bb86b3464ec9e937',
-              '6b278479bb86b3464eca066e'];
+              '6b278479bb86b3464eca066e', '6b27851efbd32e67653e797d'];
   var swept = 0;
   function sweep(root) {
     if (!root) return;
@@ -314,3 +314,4 @@
   /* 从 bfcache 回来时容器可能已被清空，补一次 */
   window.addEventListener('pageshow', function (e) { if (e.persisted) { started = false; booted = false; auto(); } });
 })();
+
