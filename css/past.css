@@ -1477,7 +1477,7 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
 
 /* 文章信息条：字数 / 阅读时长 / 读过的人 */
 .pt-stats{
-  display:flex;align-items:center;flex-wrap:wrap;
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;
   margin:22px 0 34px;padding:11px 0;
   border-top:1px solid var(--pt-rule);
   border-bottom:1px solid var(--pt-rule);
@@ -1490,7 +1490,7 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
 .pt-stats-c:last-child{padding-right:0;}
 .pt-stats-c b{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:14px;font-weight:600;color:var(--pt-ink);
+  font-size:15px;font-weight:600;color:var(--pt-ink);
   font-variant-numeric:tabular-nums;letter-spacing:.04em;
 }
 .pt-stats-c i{font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--pt-ink-3);}
