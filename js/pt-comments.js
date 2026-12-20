@@ -104,6 +104,44 @@
       if (m) cnt.textContent = cnt.textContent.replace(m[0], Math.max(0, parseInt(m[0], 10) - hit));
     }
   }
+
+  /* 全被藏掉之后列表是空的，只有一行「0 评论」，看着像坏了 —— 补一句空态 */
+  function markEmpty(root) {
+    if (!root) return;
+    var cards = root.querySelectorAll('.vcard');
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) if (cards[i].offsetHeight > 0) shown++;
+    var hint = root.querySelector('.pt-cmt-none');
+    if (!shown && !hint) {
+      var d = document.createElement('div');
+      d.className = 'pt-cmt-none';
+      d.textContent = root.id === 'pt-chat-log' ? '还没人开口。' : '还没有人说话。';
+      (root.querySelector('.vcards') || root).appendChild(d);
+    } else if (shown && hint && hint.parentNode) {
+      hint.parentNode.removeChild(hint);
+    }
+  }
+
+  /* 自己发的这一条：Valine 成功后插卡这一步在移动端会崩（1.4.14），
+     所以树洞里不刷页，直接把卡片补上、清空输入框、把按钮解灰。 */
+  function pushMine(root, nick, html) {
+    if (!root) return;
+    var plain = String(html || '').replace(/<[^>]+>/g, '').trim();
+    var cards = root.querySelectorAll('.vcard .vcontent');
+    for (var i = 0; i < cards.length; i++) {
+      if ((cards[i].innerText || '').trim() === plain) return;
+    }
+    var card = document.createElement('div');
+    card.className = 'vcard pt-sent';
+    card.innerHTML = '<div class="vhead"><span class="vnick">' + (nick || '无名氏') +
+      '</span><span class="vsys">刚刚</span></div><div class="vcontent">' + (html || '') + '</div>';
+    (root.querySelector('.vcards') || root).appendChild(card);
+    var ta = root.querySelector('.veditor');
+    if (ta) { ta.value = ''; fire(ta); }
+    var btn = root.querySelector('.vsubmit');
+    if (btn) { btn.disabled = false; btn.removeAttribute('disabled'); }
+    markEmpty(root);
+  }
   function boot() {
     if (booted) return;
     booted = true;
@@ -128,8 +166,8 @@
         if (n && /^(无名氏?|匿名)$/.test((n.value || '').trim())) { n.value = ''; fire(n); }
         if (m && /^shudong@/.test((m.value || '').trim())) { m.value = ''; fire(m); }
       })();
-      new MutationObserver(function () { sweep(post); }).observe(post, { childList: true, subtree: true });
-      setTimeout(function () { sweep(post); }, 1200);
+      new MutationObserver(function () { sweep(post); markEmpty(post); }).observe(post, { childList: true, subtree: true });
+      setTimeout(function () { sweep(post); markEmpty(post); }, 1200);
     }
 
     /* 文章页：Valine 存成功了却不往上插卡片（1.4.14 这个版本的老毛病），
@@ -143,6 +181,12 @@
             var self = this;
             return origSave.apply(this, arguments).then(function (r) {
               if (self.className === 'Comment') {
+                var box = document.getElementById('pt-chat-log');
+                if (box) {
+                  /* 树洞：原地补卡，不刷页 */
+                  setTimeout(function () { pushMine(box, self.get('nick'), self.get('comment')); }, 200);
+                  return r;
+                }
                 try { sessionStorage.setItem('pt-back-y', String(window.scrollY || 0)); } catch (e) {}
                 setTimeout(function () { location.reload(); }, 300);
               }
@@ -216,8 +260,8 @@
       var mail = chat.querySelector('.vmail');
       if (mail) { mail.value = 'shudong@ahpast.top'; fire(mail); }
       guard(chat, '无名氏', 'shudong@ahpast.top');
-      new MutationObserver(function () { sweep(chat); }).observe(chat, { childList: true, subtree: true });
-      setTimeout(function () { sweep(chat); }, 1200);
+      new MutationObserver(function () { sweep(chat); markEmpty(chat); }).observe(chat, { childList: true, subtree: true });
+      setTimeout(function () { sweep(chat); markEmpty(chat); }, 1200);
 
       var stick = function () { try { chat.scrollTop = chat.scrollHeight; } catch (e) {} };
       setTimeout(stick, 600);

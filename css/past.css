@@ -1394,3 +1394,9 @@ body.pt-post #valine-comment{margin-top:14px!important}
 #valine-comment .vmail{display:none!important}
 .diary-post #valine-comment{margin-top:30px;max-width:700px}
 .diary-post #valine-comment .vwrap{border:0!important;padding:0!important}
+
+/* ---- ⑪ 空态与刚发出的那条（v19） ---- */
+.pt-cmt-none{padding:18px 0 6px;font-size:14px;line-height:1.9;color:#8b8177;letter-spacing:.02em}
+#pt-chat-log .pt-cmt-none{padding:14px 0;color:#7d7369}
+.pt-sent .vhead{margin-bottom:4px}
+.pt-sent .vcontent{margin-top:2px}
