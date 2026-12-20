@@ -1419,3 +1419,41 @@ body.pt-post #valine-comment{margin-top:14px!important}
 #valine-comment{min-height:96px}
 #valine-comment:empty::after{content:"评论正在加载…";display:block;padding:22px 0 8px;font-size:14px;line-height:1.9;color:#8b8177;letter-spacing:.02em}
 html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
+
+/* 文章内「划掉的旧稿」：原样保留、整段消隐划线 */
+.pt-void{
+  margin: 2.2em 0 2.6em;
+  padding: 1.25em 1.35em 1.1em;
+  border-left: 2px solid rgba(140,60,50,.28);
+  background: rgba(140,60,50,.028);
+  color: #6f6a60;
+  opacity: .78;
+  font-size: .94em;
+  line-height: 1.9;
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(140,60,50,.42);
+}
+.pt-void *{
+  text-decoration-line: inherit;
+  text-decoration-color: inherit;
+  text-decoration-thickness: inherit;
+}
+.pt-void h2,.pt-void h3{
+  font-size: 1.02em;font-weight:600;letter-spacing:.02em;
+  margin: 1.1em 0 .55em;color:#5c574e;
+}
+.pt-void p{margin:.65em 0;}
+.pt-void ol,.pt-void ul{margin:.6em 0 .6em 1.2em;padding-left:.9em;}
+.pt-void li{margin:.3em 0;}
+.pt-void a{color:#8d5a45;pointer-events:none;}
+.pt-void code{font-size:.92em;background:rgba(0,0,0,.045);padding:.1em .38em;border-radius:2px;white-space:nowrap;}
+.pt-void .pt-void-tag{
+  display:block;margin:0 0 .9em;font-family:ui-monospace,Menlo,monospace;
+  font-size:.72em;letter-spacing:.18em;text-transform:uppercase;color:rgba(140,60,50,.72);
+  text-decoration:none;
+}
+@media (max-width:640px){
+  .pt-void{padding:1em 1em .9em;font-size:.9em;}
+  .pt-void code{white-space:normal;word-break:break-all;}
+}

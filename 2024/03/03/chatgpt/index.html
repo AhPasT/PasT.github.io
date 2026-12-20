@@ -7,15 +7,15 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <meta name="description" content="2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为“异常地区登录”被封。所以那阵子有一堆“免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。 我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。 免费接口的真相所谓“免费">
+  <meta name="description" content="原文 · 2024-03-03 · 已作废 免费ChatGPT接口分享 想必大家都已经知道了chatGPT这个生成式ai,但是有一些朋友却苦于限制或者付费而不能使用,因此，我想分享一个免费的ChatGPT接口给大家使用。以下是详细操作步骤：  访问网址 https:&#x2F;&#x2F;copilot.3211000.xyz&#x2F;#&#x2F;chat 在页面上找到设置选项，并选择自定义接口 在接口地址中填入 https:&#x2F;&#x2F;">
 <meta property="og:type" content="article">
 <meta property="og:title" content="chatGPT免费使用项目">
 <meta property="og:url" content="https://ahpast.top/2024/03/03/chatgpt/index.html">
 <meta property="og:site_name" content="PasT.">
-<meta property="og:description" content="2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为“异常地区登录”被封。所以那阵子有一堆“免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。 我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。 免费接口的真相所谓“免费">
+<meta property="og:description" content="原文 · 2024-03-03 · 已作废 免费ChatGPT接口分享 想必大家都已经知道了chatGPT这个生成式ai,但是有一些朋友却苦于限制或者付费而不能使用,因此，我想分享一个免费的ChatGPT接口给大家使用。以下是详细操作步骤：  访问网址 https:&#x2F;&#x2F;copilot.3211000.xyz&#x2F;#&#x2F;chat 在页面上找到设置选项，并选择自定义接口 在接口地址中填入 https:&#x2F;&#x2F;">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-03-02T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-20T13:26:29.336Z">
+<meta property="article:modified_time" content="2026-12-20T13:43:29.695Z">
 <meta property="article:author" content="PasT.">
 <meta name="twitter:card" content="summary">
   
@@ -70,7 +70,7 @@
   </script>
   <!-- PasT. redesign : tokens + skin -->
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="/css/past.css?v=24">
+  <link rel="stylesheet" href="/css/past.css?v=25">
   <link rel="stylesheet" href="/css/ptc.css?v=3">
   <script src="/js/pt-track.js?v=1" defer></script>
     
@@ -200,7 +200,7 @@
 
     </div>
     <div id="toc">
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%8D%E8%B4%B9%E6%8E%A5%E5%8F%A3%E7%9A%84%E7%9C%9F%E7%9B%B8"><span class="toc-number">1.</span> <span class="toc-text">免费接口的真相</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E6%83%B3%E8%87%AA%E5%B7%B1%E6%90%9E%E4%B8%80%E5%A5%97"><span class="toc-number">2.</span> <span class="toc-text">如果你想自己搞一套</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%8C%E5%85%A8%E5%85%8D%E8%B4%B9%E7%9A%84%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88"><span class="toc-number">3.</span> <span class="toc-text">完全免费的替代方案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E6%8F%90%E9%86%92"><span class="toc-number">4.</span> <span class="toc-text">一句提醒</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">1.</span> <span class="toc-text">免费ChatGPT接口分享</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link"><span class="toc-number"></span> <span class="toc-text">更新3&#x2F;22</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%82%A3%E7%B1%BB%E2%80%9C%E5%85%8D%E8%B4%B9%E6%8E%A5%E5%8F%A3%E2%80%9D%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number"></span> <span class="toc-text">一、那类“免费接口”到底是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%A6%82%E6%9E%9C%E5%8F%AA%E6%98%AF%E5%81%B6%E5%B0%94%E7%94%A8%E4%B8%80%E4%B8%8B"><span class="toc-number"></span> <span class="toc-text">二、如果只是偶尔用一下</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%A6%82%E6%9E%9C%E8%A6%81%E6%8E%A5%E8%BF%9B%E8%87%AA%E5%B7%B1%E7%9A%84%E7%A8%8B%E5%BA%8F"><span class="toc-number"></span> <span class="toc-text">三、如果要接进自己的程序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%88%91%E7%8E%B0%E5%9C%A8%E7%9A%84%E7%9C%8B%E6%B3%95"><span class="toc-number"></span> <span class="toc-text">四、我现在的看法</span></a>
     </div>
   </span>
 </div>
@@ -234,27 +234,41 @@
   
 
   <div class="content" itemprop="articleBody">
-    <p>2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为“异常地区登录”被封。所以那阵子有一堆“免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。</p>
-<p>我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。</p>
-<h2 id="免费接口的真相"><a href="#免费接口的真相" class="headerlink" title="免费接口的真相"></a>免费接口的真相</h2><p>所谓“免费 API”，几乎都是同一个结构：某个人或某个组织在后台买了一个额度（或者用多个账号拼出来），在前面搭一个转发层，把你的请求加上他的 key 发给 api.openai.com，再把结果转回来。</p>
-<p>所以你用的不是“免费的 GPT”，是别人付钱的额度。这套模式必然有三个结局：</p>
-<p>一是被滥用。key 一旦公开，几分钟内就会被脚本抓走，跑批量任务，把额度烧光。</p>
-<p>二是被 OpenAI 封。同一个 key 从几十个 IP、几万次请求过来，风控会直接判为滥用。</p>
-<p>三是作者停止维护。转发层要服务器、要域名、要防刷，长期没有收益，撑不了几个月。</p>
-<p>我原来那篇里贴的 key 早就不能用了，而且把 key 明文写在公开文章里本身是个错误——那等于把别人钱包的密码公示出来。这次一起撤掉。</p>
-<h2 id="如果你想自己搞一套"><a href="#如果你想自己搞一套" class="headerlink" title="如果你想自己搞一套"></a>如果你想自己搞一套</h2><p>正规路线不难，麻烦的是前两步：</p>
-<p>第一，拿 key。到 platform.openai.com 注册（需要能接收验证码的邮箱、海外手机号或信用卡），在 Billing 里充值（最低 5 美元），然后去 API keys 页面生成。新账号早期通常有免费额度，但随时间政策变动，别指望。</p>
-<p>第二，绑卡。这是国内用户最大的卡点。虚拟卡（Depay、WildCard 之类）能过一部分风控，但成功率不稳定，且这类服务本身有跑路风险。</p>
-<p>第三，选一个前端。GitHub 上开源的 ChatGPT-Next-Web、LobeChat 都支持填自定义接口地址和 key，部署到自己电脑或 Vercel 上，就能得到一个干净的界面。</p>
-<p>第四，如果只是不想每次都开代理，可以在境外服务器（比如 Cloudflare Workers）做一层反向代理，把自己的域名指到 <code>api.openai.com</code>，前端填这个域名。注意这一步要考虑服务条款和网络合规，风险自担。</p>
-<h2 id="完全免费的替代方案"><a href="#完全免费的替代方案" class="headerlink" title="完全免费的替代方案"></a>完全免费的替代方案</h2><p>如果目标只是“有个能用的对话模型”，2024 年之后国内可选项已经很多，且不必折腾网络：</p>
-<ul>
-<li>通义千问、豆包、Kimi、智谱清言都有免费额度或免费版本，日常问答、长文摘要、代码解释够用；</li>
-<li>本地跑：用 Ollama 拉一个 Qwen2.5-7B 或 Llama-3-8B，在 16GB 内存的机器上能跑到每秒十几 token。能力比不上 GPT-4，但断网可用、数据不出本机；</li>
-<li>教育&#x2F;学生场景：很多平台有学生认证额度，GitHub Student Pack 里也常年挂着一些 API 的免费额度。</li>
-</ul>
-<h2 id="一句提醒"><a href="#一句提醒" class="headerlink" title="一句提醒"></a>一句提醒</h2><p>看到“免费无限次 GPT-4”的站点，先想一件事：它靠什么活下去。如果答案说不出来，那你就是被卖的那一方——要么是对话内容被拿去标注，要么是页面里挂着挖矿脚本，要么过两周连域名都打不开。</p>
-<p>真正稳定的方案只有两种：自己付钱，或者用公开提供的免费额度。中间那些灰色地带，能应急，不能依赖。</p>
+    <div class="pt-void">
+<span class="pt-void-tag">原文 · 2024-03-03 · 已作废</span>
+<h3>免费ChatGPT接口分享</h3>
+<p>想必大家都已经知道了chatGPT这个生成式ai,但是有一些朋友却苦于限制或者付费而不能使用,因此，我想分享一个免费的ChatGPT接口给大家使用。以下是详细操作步骤：</p>
+<ol>
+<li>访问网址 <a target="_blank" rel="noopener" href="https://copilot.3211000.xyz/#/chat">https://copilot.3211000.xyz/#/chat</a></li>
+<li>在页面上找到<strong>设置</strong>选项，并选择<strong>自定义接口</strong></li>
+<li>在<strong>接口地址</strong>中填入 <code>https://api.chatanywhere.tech</code></li>
+<li>在<strong>apikey</strong>中填入 <code>sk-h1Kzu3MsX5BP1Yq61giJaCF32ZtZbgJGnWZlhsl3gEY0e7mj</code></li>
+<li>返回聊天界面，点击<strong>机器人</strong>，选择使用GPT-3.5模型</li>
+</ol>
+<p>请注意，GPT-4的使用次数有限,因此请使用GPT-3.5模型,请勿在短时间内频繁刷新,会导致无法使用。此apikey仅供个人使用，如果被封禁或者使用人数过多，可能会导致无法继续使用。你也可以申请自己的apikey，或者访问 <a target="_blank" rel="noopener" href="https://github.com/chatanywhere/GPT_API_free?tab=readme-ov-file#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8">这里</a> 申请一个免费的API供个人使用。如果更多人需要apikey，我会考虑购买一些供大家使用。</p>
+<p>另外，如果觉得以上步骤繁琐，也可以直接使用现成的网站。以下是一些可供使用的网站链接(注:此提供的网站为网络搜集,非本人搭建)：</p>
+<ul><li><a target="_blank" rel="noopener" href="https://chat18.aichatos.xyz/#/chat/">https://chat18.aichatos.xyz/#/chat/</a></li></ul>
+<p>请注意，这些网站可能会存在失效情况,因此我将持续更新在此博文页面,如果遇到任何法律问题本博文将会删除,感谢大家的支持！让每一个都能享受到科技的乐趣!!</p>
+<h2>更新3/22</h2>
+<ol>
+<li>https://aicnn.cn/loginPage?aff=LZLdjT65n7</li>
+<li>https://chat.3211000.xyz/#/chat（注意以上链接都为网络搜集）</li>
+</ol>
+</div>
+
+<p>上面那段是 2024 年 3 月写的，一直挂在网上。今天重新翻出来划掉，不是因为它写错了什么，是因为它已经不对了：那个 <code>sk-</code> 开头的 key 早就被用光了，链接里有一半打不开，剩下的一半换了域名。原文留着，当作一个样本。</p>
+<h2 id="一、那类“免费接口”到底是什么"><a href="#一、那类“免费接口”到底是什么" class="headerlink" title="一、那类“免费接口”到底是什么"></a>一、那类“免费接口”到底是什么</h2><p>免费共享 key 的本质是把一份付费额度摊给陌生人用。它有三个必然结局，不分好坏，只分早晚。</p>
+<p>额度耗尽。这类中转站用的是自己的 key 做池子，公开一个就会被爬虫抓走，半天之内用量翻十倍，然后开始限流、报 429。</p>
+<p>被风控。服务侧看的是一个 key 的异常特征：同一 key 来自几百个 IP、上千个设备指纹、并发远超个人使用。这种流量很快会被标记，接着封号。</p>
+<p>被墙或关停。中转服务本身要面对成本与合规，多数活不过一年。2023 年那批“免费 GPT 站”我数过，一年后还在的不到两成。</p>
+<p>所以“免费”的真实含义不是零成本，是成本由别人垫着，垫的人随时会撤。</p>
+<h2 id="二、如果只是偶尔用一下"><a href="#二、如果只是偶尔用一下" class="headerlink" title="二、如果只是偶尔用一下"></a>二、如果只是偶尔用一下</h2><p>国内现在有一批正经产品，注册即用，免费额度够日常提问。它们在中文语境下的表现比 2024 年那个 GPT-3.5 强得多，而且不用折腾 key、不用挂代理、不用担心哪天突然 429。</p>
+<p>这一步的取舍很简单：你要的是“能问问题”，不是“用上 ChatGPT 这个牌子”。牌子不产生答案。</p>
+<h2 id="三、如果要接进自己的程序"><a href="#三、如果要接进自己的程序" class="headerlink" title="三、如果要接进自己的程序"></a>三、如果要接进自己的程序</h2><p>那就别用共享 key，任何时候都不要。共享 key 意味着你的请求内容和别人的请求走同一条链路，中间那一跳的人能看到什么，你无法验证。</p>
+<p>自建的成本现在也不高：主流厂商的 API 都有免费额度或极低的首充门槛，一个 key 绑定自己的手机号，写在环境变量里，不进 git、不进前端代码。个人做个小工具，一个月通常花不到一杯咖啡的钱。</p>
+<p>如果要的是“本地、离线、数据不出机器”，那就是另一条路：用 Ollama 或 llama.cpp 跑一个 7B&#x2F;8B 的量化模型，一张 8GB 显存的卡足够。回答质量不如在线模型，但你的输入不会离开本机。</p>
+<h2 id="四、我现在的看法"><a href="#四、我现在的看法" class="headerlink" title="四、我现在的看法"></a>四、我现在的看法</h2><p>2024 年写那篇的时候，我觉得“让每个人都能用上”是件好事，所以把 key 直接贴了出来。现在回头看，那个做法有两个问题：一是把风险转给了不认识的人（他们不知道这个 key 什么时候失效、会被谁看到），二是它把“能用”和“可靠”混为一谈。</p>
+<p>工具的价值不在免费，在你能预期它明天还在。</p>
 
   </div>
 </article>
@@ -280,7 +294,7 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%8D%E8%B4%B9%E6%8E%A5%E5%8F%A3%E7%9A%84%E7%9C%9F%E7%9B%B8"><span class="toc-number">1.</span> <span class="toc-text">免费接口的真相</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E6%9E%9C%E4%BD%A0%E6%83%B3%E8%87%AA%E5%B7%B1%E6%90%9E%E4%B8%80%E5%A5%97"><span class="toc-number">2.</span> <span class="toc-text">如果你想自己搞一套</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%8C%E5%85%A8%E5%85%8D%E8%B4%B9%E7%9A%84%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88"><span class="toc-number">3.</span> <span class="toc-text">完全免费的替代方案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E6%8F%90%E9%86%92"><span class="toc-number">4.</span> <span class="toc-text">一句提醒</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-number">1.</span> <span class="toc-text">免费ChatGPT接口分享</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link"><span class="toc-number"></span> <span class="toc-text">更新3&#x2F;22</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%82%A3%E7%B1%BB%E2%80%9C%E5%85%8D%E8%B4%B9%E6%8E%A5%E5%8F%A3%E2%80%9D%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-number"></span> <span class="toc-text">一、那类“免费接口”到底是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%A6%82%E6%9E%9C%E5%8F%AA%E6%98%AF%E5%81%B6%E5%B0%94%E7%94%A8%E4%B8%80%E4%B8%8B"><span class="toc-number"></span> <span class="toc-text">二、如果只是偶尔用一下</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%A6%82%E6%9E%9C%E8%A6%81%E6%8E%A5%E8%BF%9B%E8%87%AA%E5%B7%B1%E7%9A%84%E7%A8%8B%E5%BA%8F"><span class="toc-number"></span> <span class="toc-text">三、如果要接进自己的程序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%88%91%E7%8E%B0%E5%9C%A8%E7%9A%84%E7%9C%8B%E6%B3%95"><span class="toc-number"></span> <span class="toc-text">四、我现在的看法</span></a>
     </div>
 
     <div id="share-footer" style="display: none">
