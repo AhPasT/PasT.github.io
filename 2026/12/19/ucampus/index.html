@@ -70,7 +70,7 @@
   </script>
   <!-- PasT. redesign : tokens + skin -->
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="/css/past.css?v=26">
+  <link rel="stylesheet" href="/css/past.css?v=27">
   <link rel="stylesheet" href="/css/ptc.css?v=3">
   <script src="/js/pt-track.js?v=1" defer></script>
     
@@ -230,9 +230,10 @@
     </div>
     
     <div class="pt-stats" aria-label="文章信息">
-      <span class="pt-stats-c"><b>1,867</b><i>字</i></span>
-      <span class="pt-stats-c"><b>5</b><i>分钟读完</i></span>
-      <span class="pt-stats-c"><b id="pt-uv">—</b><i>人读过</i></span>
+      <span class="pt-stats-lead">本文</span>
+      <span class="pt-stats-item"><b>1,867</b><span>字</span></span>
+      <span class="pt-stats-item"><b>5</b><span>分钟</span></span>
+      <span class="pt-stats-item"><b id="pt-uv">—</b><span>人读过</span></span>
     </div>
   </header>
   

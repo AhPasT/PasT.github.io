@@ -1475,34 +1475,37 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   text-decoration-color: rgba(140,60,50,.62);
 }
 
-/* 文章信息条：字数 / 阅读时长 / 读过的人 */
+/* 文章题注行：本文 · 字数 · 时长 · 读过的人（一行，无框线） */
 .pt-stats{
-  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;
-  margin:22px 0 34px;padding:11px 0;
-  border-top:1px solid var(--pt-rule);
-  border-bottom:1px solid var(--pt-rule);
+  display:flex;align-items:center;flex-wrap:wrap;
+  margin:16px 0 30px;
+  font-size:11px;letter-spacing:.06em;color:var(--pt-ink-3);
 }
-.pt-stats-c{
-  display:flex;align-items:baseline;gap:.46em;
-  padding:0 18px;border-left:1px solid var(--pt-rule);line-height:1;
+.pt-stats-lead{
+  position:relative;padding-left:13px;margin-right:16px;
+  font-size:10px;letter-spacing:.26em;color:var(--pt-accent);
+  white-space:nowrap;
 }
-.pt-stats-c:first-child{border-left:0;padding-left:0;}
-.pt-stats-c:last-child{padding-right:0;}
-.pt-stats-c b{
+.pt-stats-lead::before{
+  content:'';position:absolute;left:0;top:50%;
+  width:4px;height:4px;margin-top:-2px;background:var(--pt-accent);
+}
+.pt-stats-item{display:inline-flex;align-items:baseline;gap:.4em;white-space:nowrap;}
+.pt-stats-item + .pt-stats-item{position:relative;padding-left:15px;}
+.pt-stats-item + .pt-stats-item::before{
+  content:'';position:absolute;left:0;top:50%;
+  width:1px;height:9px;margin-top:-4.5px;background:var(--pt-rule);
+}
+.pt-stats-item b{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:15px;font-weight:600;color:var(--pt-ink);
-  font-variant-numeric:tabular-nums;letter-spacing:.04em;
+  font-size:12px;font-weight:600;color:var(--pt-ink);
+  font-variant-numeric:tabular-nums;letter-spacing:.03em;
 }
-.pt-stats-c i{font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--pt-ink-3);}
-.pt-stats-c b#pt-uv{color:var(--pt-ink-2);transition:color .3s;}
+.pt-stats-item span{font-size:10px;letter-spacing:.14em;color:var(--pt-ink-3);}
+#pt-uv{min-width:1.2em;display:inline-block;text-align:right;}
 @media (max-width:640px){
-  .pt-stats{margin:18px 0 26px;padding:10px 0;}
-  .pt-stats-c{padding:0 11px;gap:.4em;}
-  .pt-stats-c b{font-size:13px;}
-  .pt-stats-c i{font-size:9.5px;letter-spacing:.12em;}
+  .pt-stats{margin:14px 0 26px;font-size:10.5px;}
+  .pt-stats-lead{margin-right:12px;letter-spacing:.22em;}
+  .pt-stats-item + .pt-stats-item{padding-left:12px;}
+  .pt-stats-item b{font-size:11.5px;}
 }
-
-/* 信息条：三等分，左中右对齐，分隔线落在三等分处 */
-.pt-stats-c{flex:1 1 0;min-width:0;}
-.pt-stats-c:nth-child(2){justify-content:center;}
-.pt-stats-c:nth-child(3){justify-content:flex-end;}
