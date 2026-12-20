@@ -1475,10 +1475,17 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   text-decoration-color: rgba(140,60,50,.62);
 }
 
-/* 文章小字：日期之后一行，字数 · 时长 · 阅读量 */
+/* 文章小字：作者 / 日期 / 字数·时长·阅读，强制同一行 */
+body.pt-post .post .meta{
+  display:flex!important; flex-wrap:nowrap!important; align-items:baseline!important;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+body.pt-post .post .meta > *{flex:0 0 auto;}
+body.pt-post .post .meta .postdate,
+body.pt-post .post .meta .author,
+body.pt-post .post .meta .pt-mstats{white-space:nowrap!important;}
 .post .meta .pt-mstats{
-  white-space:nowrap;
-  margin-left:4px;
+  margin-left:6px;
   color:var(--pt-ink-3)!important;
   letter-spacing:.1em;
 }
@@ -1495,7 +1502,14 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   margin:0 .5em;
   opacity:.42;
 }
-@media (max-width:640px){
-  .post .meta .pt-mstats{letter-spacing:.06em;}
-  .post .meta .pt-mstats i{margin:0 .34em;}
+@media (max-width:560px){
+  body.pt-post .post .meta{letter-spacing:.08em!important;}
+  .post .meta .pt-mstats{margin-left:4px;letter-spacing:.04em;}
+  .post .meta .pt-mstats b{letter-spacing:.02em!important;}
+  .post .meta .pt-mstats i{margin:0 .3em;}
+}
+@media (max-width:380px){
+  body.pt-post .post .meta *{font-size:10px!important;}
+  .post .meta .pt-mstats{margin-left:3px;letter-spacing:0;}
+  .post .meta .pt-mstats i{margin:0 .24em;}
 }
