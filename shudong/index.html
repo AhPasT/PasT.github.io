@@ -149,13 +149,13 @@ body::before{
       <span class="who" id="who">无名之人</span>
       <button class="out" id="out">离开</button>
     </div>
-    <div id="pt-chat-log" data-lazy="1"></div>
+    <div id="pt-chat-log"><div data-ptc data-mode="chat" data-path="/shudong" data-nofoot></div></div>
     <div class="foot">这里的话只留在这里，编辑也在看。</div>
   </section>
 
 </div>
 
-<script src="/js/pt-comments.js?v=23"></script>
+<script src="/js/pt-cmt.js?v=1"></script>
 <script>
 (function(){
   var PASS = '0394';
@@ -176,9 +176,7 @@ body::before{
     gate.style.display = 'none';
     room.classList.add('on');
     var box = document.getElementById('pt-chat-log');
-    box.removeAttribute('data-lazy');
-    if (window.ptComments) window.ptComments.start();
-    var ta = box.querySelector('.veditor');
+    var ta = box.querySelector('.ptc-body');
     if (ta) try { ta.focus({ preventScroll: true }); } catch (e) {}
     window.scrollTo(0, 0);
   }
@@ -214,6 +212,7 @@ body::before{
 </script>
 </body>
 </html>
+
 
 
 

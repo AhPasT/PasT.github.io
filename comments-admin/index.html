@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>评论管理 · PasT.</title>
+<style>
+  :root{--ink:#2b2723;--soft:#8b8177;--line:rgba(0,0,0,.12);--red:#b4442c;--paper:#faf8f4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Songti SC",serif}
+  header{display:flex;align-items:baseline;gap:14px;padding:26px 28px 16px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:18px;font-weight:500;letter-spacing:.16em}
+  .sub{font:11px/1 "SF Mono",Menlo,monospace;color:var(--soft);letter-spacing:.1em}
+  main{padding:20px 28px 60px;max-width:1080px}
+  .gate{max-width:320px;margin:12vh auto;text-align:center}
+  .gate input{width:100%;padding:11px 12px;border:1px solid var(--line);background:#fff;font:inherit;letter-spacing:.3em;text-align:center}
+  .gate button{margin-top:12px;width:100%;padding:10px;border:1px solid var(--ink);background:none;font:inherit;letter-spacing:.2em;cursor:pointer}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+  .bar input[type=search],.bar input[type=text]{flex:1;min-width:160px;padding:8px 10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px}
+  .bar button{padding:8px 14px;border:1px solid var(--line);background:none;font:inherit;font-size:13px;cursor:pointer}
+  .bar button:hover{border-color:var(--red);color:var(--red)}
+  .stats{display:flex;gap:22px;margin-bottom:16px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+  .stats b{color:var(--ink);font-weight:500}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:500;font-size:12px;letter-spacing:.1em;color:var(--soft)}
+  td.path{font:11.5px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);max-width:200px;word-break:break-all}
+  td.body{max-width:520px;word-break:break-word}
+  td.act{white-space:nowrap;text-align:right}
+  .mini{font-size:12px;padding:4px 9px;border:1px solid var(--line);background:none;cursor:pointer;margin-left:6px}
+  .mini.del:hover{border-color:var(--red);color:var(--red)}
+  tr.hidden td.body{opacity:.45;text-decoration:line-through}
+  .pager{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:13px;color:var(--soft)}
+  .note{font-size:12.5px;color:var(--soft);margin-top:26px;line-height:1.9}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:8px 16px;border-radius:2px;opacity:0;transition:.2s;pointer-events:none}
+  .toast.on{opacity:1}
+  @media (max-width:700px){main{padding:16px}header{padding:18px 16px 12px}td.path{max-width:90px}td.body{max-width:180px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>评论管理</h1>
+  <span class="sub">PAST. / COMMENTS</span>
+</header>
+
+<div id="gate" class="gate" hidden>
+  <input id="pass" type="password" inputmode="numeric" placeholder="密码" autocomplete="off">
+  <button id="go">进入</button>
+</div>
+
+<main id="app" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="搜内容或昵称">
+    <input id="p" type="text" placeholder="按路径过滤，如 /2024/01/01/PasT/">
+    <button id="find">查</button>
+    <button id="export">导出 JSON</button>
+    <button id="logout">退出</button>
+  </div>
+  <table>
+    <thead><tr><th style="width:150px">时间</th><th style="width:110px">昵称</th><th>内容</th><th class="path">路径</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pager"><button id="prev">上一页</button><span id="pageinfo"></span><button id="next">下一页</button></div>
+  <p class="note">注意：这里的删除是真的删库（D1），不是前端隐藏。隐藏只是让它在页面上不显示。</p>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var API='/c';
+  var T=sessionStorage.getItem('ptc-admin')||'';
+  var page=1, total=0, size=50;
+
+  function $(s){ return document.querySelector(s); }
+  function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1600); }
+  function fmt(ts){ var d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+
+  function api(path, opt){
+    opt=opt||{};
+    opt.headers=Object.assign({'content-type':'application/json','authorization':'Bearer '+T}, opt.headers||{});
+    return fetch(API+path, opt).then(function(r){ return r.json(); });
+  }
+
+  function show(){
+    $('#gate').hidden = !!T;
+    $('#app').hidden = !T;
+    if(T){ loadStats(); load(1); }
+  }
+
+  function loadStats(){
+    api('/admin/stats').then(function(d){
+      if(!d.ok){ return; }
+      $('#stats').innerHTML='<span>总计 <b>'+d.total+'</b></span><span>隐藏 <b>'+d.hidden+'</b></span><span>近 24 小时 <b>'+d.today+'</b></span>'+
+        d.pages.slice(0,4).map(function(p){ return '<span>'+p.path+' <b>'+p.c+'</b></span>'; }).join('');
+    });
+  }
+
+  function load(p){
+    page=p||1;
+    var q=encodeURIComponent($('#q').value.trim());
+    var pt=encodeURIComponent($('#p').value.trim());
+    api('/admin/list?page='+page+'&q='+q+'&path='+pt).then(function(d){
+      if(!d.ok){ toast(d.err||'读取失败'); return; }
+      total=d.total;
+      var rows=$('#rows'); rows.innerHTML='';
+      d.items.forEach(function(it){
+        var tr=document.createElement('tr');
+        if(it.hidden) tr.className='hidden';
+        tr.innerHTML='<td>'+fmt(it.created_at)+'</td><td>'+esc(it.nick)+'</td><td class="body">'+esc(it.body)+'</td><td class="path">'+esc(it.path)+'</td><td class="act"></td>';
+        var act=tr.lastChild;
+        var hide=document.createElement('button'); hide.className='mini'; hide.textContent=it.hidden?'显示':'隐藏';
+        hide.onclick=function(){ api('/admin/hide',{method:'POST',body:JSON.stringify({id:it.id,hidden:!it.hidden})}).then(function(r){ if(r.ok){ load(page); loadStats(); toast(it.hidden?'已显示':'已隐藏'); } else toast(r.err); }); };
+        var del=document.createElement('button'); del.className='mini del'; del.textContent='删除';
+        del.onclick=function(){ if(!confirm('真的删掉这条？删了就没了')) return; api('/admin/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){ if(r.ok){ toast('已删除'); load(page); loadStats(); } else toast(r.err); }); };
+        act.appendChild(hide); act.appendChild(del);
+        rows.appendChild(tr);
+      });
+      var pages=Math.max(1,Math.ceil(total/size));
+      $('#pageinfo').textContent='第 '+page+' / '+pages+' 页，共 '+total+' 条';
+    });
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  $('#go').onclick=function(){
+    var pass=$('#pass').value.trim();
+    fetch(API+'/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pass:pass})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d.ok){ toast(d.err||'密码不对'); return; }
+        T=d.token; sessionStorage.setItem('ptc-admin',T); show();
+      });
+  };
+  $('#pass').addEventListener('keydown',function(e){ if(e.key==='Enter') $('#go').click(); });
+
+  $('#find').onclick=function(){ load(1); };
+  $('#q').addEventListener('keydown',function(e){ if(e.key==='Enter') load(1); });
+  $('#p').addEventListener('keydown',function(e){ if(e.key==='Enter') load(1); });
+  $('#prev').onclick=function(){ if(page>1) load(page-1); };
+  $('#next').onclick=function(){ if(page*size<total) load(page+1); };
+  $('#logout').onclick=function(){ sessionStorage.removeItem('ptc-admin'); T=''; show(); };
+  $('#export').onclick=function(){
+    api('/admin/export').then(function(d){
+      if(!d.ok){ toast(d.err); return; }
+      var blob=new Blob([JSON.stringify(d.items,null,2)],{type:'application/json'});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+      a.download='comments-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+    });
+  };
+
+  show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* PasT. 评论 / 树洞 —— 纸本编辑部风格（自建接口版） */
+
+[data-ptc] { --ptc-ink: #2b2723; --ptc-soft: #8b8177; --ptc-line: rgba(0, 0, 0, .1); --ptc-red: #b4442c; --ptc-paper: rgba(0, 0, 0, .015); }
+
+[data-ptc] { display: block; margin: 34px 0 8px; }
+[data-ptc], [data-ptc] * { box-sizing: border-box; }
+
+.ptc-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--ptc-line); }
+.ptc-title { font-size: 15px; letter-spacing: .18em; color: var(--ptc-ink); }
+.ptc-num { font: 11px/1 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .1em; color: var(--ptc-soft); }
+
+.ptc-list { margin-top: 4px; }
+.ptc-item { padding: 20px 0 18px; border-bottom: 1px solid var(--ptc-line); }
+.ptc-item:last-child { border-bottom: 0; }
+
+.ptc-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.ptc-who { font-size: 13.5px; color: var(--ptc-ink); letter-spacing: .02em; }
+.ptc-time { font: 11px/1 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .08em; color: var(--ptc-soft); margin-right: auto; }
+.ptc-reply { font-size: 11.5px; color: var(--ptc-soft); background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: .06em; }
+.ptc-reply:hover { color: var(--ptc-red); }
+
+.ptc-text { font-size: 15px; line-height: 1.95; color: var(--ptc-ink); word-break: break-word; }
+.ptc-text p { margin: 0 0 .6em; }
+.ptc-text p:last-child { margin-bottom: 0; }
+.ptc-text code { font: 12.5px/1.6 'SF Mono', Menlo, Consolas, monospace; background: var(--ptc-paper); padding: 1px 5px; }
+
+.ptc-empty { padding: 20px 0 6px; font-size: 14px; line-height: 1.9; color: var(--ptc-soft); }
+.ptc-tip { font-size: 12.5px; line-height: 1.8; color: var(--ptc-soft); padding-top: 8px; }
+
+.ptc-form { margin-top: 26px; border: 1px solid var(--ptc-line); background: var(--ptc-paper); }
+.ptc-nick { display: block; width: 100%; border: 0; border-bottom: 1px dashed var(--ptc-line); background: none; font-size: 13px; color: var(--ptc-ink); padding: 12px 16px; letter-spacing: .04em; }
+.ptc-nick::placeholder { color: var(--ptc-soft); }
+.ptc-body { display: block; width: 100%; border: 0; background: none; resize: none; max-height: 320px; font: inherit; font-size: 15px; line-height: 1.95; color: var(--ptc-ink); padding: 14px 16px 8px; min-height: 84px; max-width: 100%; }
+.ptc-body::placeholder { color: var(--ptc-soft); }
+.ptc-nick:focus, .ptc-body:focus { outline: none; }
+.ptc-bar { display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 16px 12px; }
+.ptc-hint { font-size: 12px; color: var(--ptc-red); margin-right: auto; }
+.ptc-send { font: inherit; font-size: 13px; letter-spacing: .12em; color: var(--ptc-ink); background: none; border: 1px solid var(--ptc-line); padding: 7px 20px; cursor: pointer; }
+.ptc-send:hover { border-color: var(--ptc-red); color: var(--ptc-red); }
+.ptc-send:disabled { opacity: .45; cursor: default; }
+.ptc-hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+
+/* 树洞：聊天式 */
+[data-ptc][data-mode="chat"] { margin: 0; }
+[data-ptc][data-mode="chat"] .ptc-item { border-bottom: 0; padding: 0 0 22px; }
+[data-ptc][data-mode="chat"] .ptc-meta { display: inline-flex; gap: 10px; margin-bottom: 6px; }
+[data-ptc][data-mode="chat"] .ptc-who { font-size: 12px; color: #9a9188; }
+[data-ptc][data-mode="chat"] .ptc-time { color: #6f675f; margin-right: 0; }
+[data-ptc][data-mode="chat"] .ptc-reply { display: none; }
+[data-ptc][data-mode="chat"] .ptc-text { font-size: 15.5px; line-height: 1.95; color: #e8e2d9; padding-left: 14px; border-left: 1px solid rgba(180, 68, 44, .45); }
+[data-ptc][data-mode="chat"] .ptc-form { margin: 6px 0 0; border: 0; background: none; }
+[data-ptc][data-mode="chat"] .ptc-nick { display: none; }
+[data-ptc][data-mode="chat"] .ptc-body { border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); border-radius: 2px; color: #e8e2d9; padding: 14px 16px; min-height: 74px; }
+[data-ptc][data-mode="chat"] .ptc-bar { padding: 10px 0 0; }
+[data-ptc][data-mode="chat"] .ptc-send { color: #e8e2d9; border-color: rgba(180, 68, 44, .6); }
+[data-ptc][data-mode="chat"] .ptc-empty { color: #7d7369; }
+
+/* 深色站 */
+html[data-theme="dark"] [data-ptc] { --ptc-ink: #e6e0d6; --ptc-soft: #8d8378; --ptc-line: rgba(255, 255, 255, .11); --ptc-paper: rgba(255, 255, 255, .03); }
+
+@media (max-width: 700px) {
+  [data-ptc] { margin-top: 26px; }
+  .ptc-item { padding: 18px 0 16px; }
+  .ptc-text { font-size: 15px; }
+  .ptc-bar { padding-bottom: 10px; }
+}
+

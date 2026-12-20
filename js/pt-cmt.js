@@ -1,0 +1,206 @@
+/* PasT. 评论 / 树洞 —— 自建接口（Worker + D1），不再依赖第三方 */
+(function () {
+  var API = '/c';
+  var MO = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat('zh-CN', { numeric: 'auto' }) : null;
+
+  function rel(ts) {
+    var d = Math.round((ts - Date.now()) / 1000);
+    var a = Math.abs(d);
+    if (a < 60) return '刚刚';
+    if (a < 3600) return MO ? MO.format(Math.round(d / 60), 'minute') : Math.round(a / 60) + ' 分钟前';
+    if (a < 86400) return MO ? MO.format(Math.round(d / 3600), 'hour') : Math.round(a / 3600) + ' 小时前';
+    if (a < 2592000) return MO ? MO.format(Math.round(d / 86400), 'day') : Math.round(a / 86400) + ' 天前';
+    var dt = new Date(ts);
+    return (dt.getMonth() + 1) + ' 月 ' + dt.getDate() + ' 日';
+  }
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function pathOf(root) {
+    var p = root.getAttribute('data-path');
+    if (p) return p;
+    return location.pathname.replace(/index\.html$/, '');
+  }
+
+  function mount(root) {
+    var mode = root.getAttribute('data-mode') || 'post';
+    var path = pathOf(root);
+    var state = { items: [], last: 0, busy: false };
+
+    /* 聊天区外面还有一层滚动容器，滚要滚那一层 */
+    function scrollBox() {
+      var p = root.parentElement;
+      while (p && p !== document.body) {
+        var cs = getComputedStyle(p);
+        if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 4) return p;
+        p = p.parentElement;
+      }
+      return root;
+    }
+    function nearBottom() {
+      var b = scrollBox();
+      return b.scrollHeight - b.scrollTop - b.clientHeight < 160;
+    }
+    function toBottom() {
+      var b = scrollBox();
+      b.scrollTop = b.scrollHeight;
+    }
+
+    var head = el('div', 'ptc-head');
+    var title = el('span', 'ptc-title', mode === 'chat' ? '' : '评论');
+    var num = el('span', 'ptc-num', '');
+    head.appendChild(title); head.appendChild(num);
+
+    var list = el('div', 'ptc-list');
+    var empty = el('div', 'ptc-empty', mode === 'chat' ? '还没人开口。' : '还没有人说话。');
+    var tip = el('div', 'ptc-tip', '');
+
+    var form = el('form', 'ptc-form');
+    var who = el('input', 'ptc-nick');
+    who.type = 'text'; who.maxLength = 20; who.placeholder = '匿名读者'; who.autocomplete = 'off';
+    who.setAttribute('aria-label', '昵称');
+    var body = el('textarea', 'ptc-body');
+    body.rows = mode === 'chat' ? 2 : 4;
+    body.placeholder = mode === 'chat' ? '说一句，不用署名' : '说点什么…';
+    body.maxLength = 1200;
+    var bar = el('div', 'ptc-bar');
+    var hint = el('span', 'ptc-hint', '');
+    var btn = el('button', 'ptc-send', mode === 'chat' ? '说' : '说一句');
+    btn.type = 'submit';
+    bar.appendChild(hint); bar.appendChild(btn);
+    var hp = el('input', 'ptc-hp'); hp.type = 'text'; hp.tabIndex = -1; hp.autocomplete = 'off';
+
+    if (mode !== 'chat') form.appendChild(head);
+    form.appendChild(who);
+    form.appendChild(body);
+    form.appendChild(bar);
+    form.appendChild(hp);
+    if (mode !== 'chat') root.appendChild(head);
+    root.appendChild(form);
+
+    if (mode === 'chat') {
+      root.appendChild(list);
+      if (!root.hasAttribute('data-nofoot')) root.appendChild(empty);
+    } else {
+      root.appendChild(list);
+      root.appendChild(empty);
+      root.appendChild(tip);
+    }
+
+    function renderItem(it) {
+      var card = el('article', 'ptc-item');
+      card.setAttribute('data-id', it.id);
+      var h = el('div', 'ptc-meta');
+      h.appendChild(el('span', 'ptc-who', it.nick || '匿名读者'));
+      var t = el('time', 'ptc-time', rel(it.created_at));
+      t.dateTime = new Date(it.created_at).toISOString();
+      h.appendChild(t);
+      var say = el('button', 'ptc-reply', '回应');
+      say.type = 'button';
+      say.addEventListener('click', function () {
+        body.value = '@' + (it.nick || '匿名读者') + ' ';
+        body.focus();
+        try { body.setSelectionRange(body.value.length, body.value.length); } catch (e) {}
+      });
+      h.appendChild(say);
+      card.appendChild(h);
+      var txt = el('div', 'ptc-text');
+      txt.innerHTML = it.body;
+      card.appendChild(txt);
+      return card;
+    }
+
+    function paint(items, count) {
+      state.items = items.slice();
+      var stick = mode === 'chat' ? nearBottom() : false;
+      list.innerHTML = '';
+      if (mode === 'chat') {
+        items.slice().reverse().forEach(function (it) { list.appendChild(renderItem(it)); });
+      } else {
+        items.forEach(function (it) { list.appendChild(renderItem(it)); });
+      }
+      var n = typeof count === 'number' ? count : items.length;
+      num.textContent = n ? n + (mode === 'chat' ? '' : ' 条') : '';
+      empty.style.display = items.length ? 'none' : 'block';
+      if (mode === 'chat' && stick) setTimeout(toBottom, 30);
+    }
+
+    function load(quiet) {
+      if (!quiet) { empty.textContent = '正在把话取回来…'; empty.style.display = 'block'; }
+      return fetch(API + '/list?path=' + encodeURIComponent(path) + '&limit=50', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) throw new Error(d.err || '读取失败');
+          paint(d.items || [], d.count);
+          state.last = Date.now();
+        })
+        .catch(function (e) {
+          empty.style.display = 'block';
+          empty.textContent = '话没取回来（' + (e.message || '网络') + '），点这里再试一次';
+          empty.onclick = function () { empty.onclick = null; load(); };
+        });
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (state.busy) return;
+      var text = (body.value || '').trim();
+      if (!text) { hint.textContent = '写一句再发'; body.focus(); return; }
+      state.busy = true; btn.disabled = true; hint.textContent = '正在送出去…';
+      fetch(API + '/add', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ path: path, nick: (who.value || '').trim(), body: text, hp: hp.value })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        state.busy = false; btn.disabled = false;
+        if (!d.ok) { hint.textContent = d.err || '没发出去'; return; }
+        body.value = ''; hint.textContent = '';
+        var item = d.item;
+        if (mode === 'chat') {
+          state.items.push(item);
+          paint(state.items, d.count);
+          toBottom();
+        } else {
+          var card = renderItem(item);
+          list.insertBefore(card, list.firstChild);
+          state.items.unshift(item);
+          empty.style.display = 'none';
+          num.textContent = d.count + ' 条';
+          if (location.hash !== '#ptc') history.replaceState(null, '', location.pathname + location.search + '#ptc');
+        }
+      }).catch(function (e) {
+        state.busy = false; btn.disabled = false;
+        hint.textContent = '没发出去（' + (e.message || '网络') + '）';
+      });
+    });
+
+    load();
+
+    if (mode === 'chat') {
+      setInterval(function () {
+        if (document.hidden) return;
+        fetch(API + '/count?path=' + encodeURIComponent(path), { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (d.ok && d.count !== state.items.length) load(true); })
+          .catch(function () {});
+      }, 12000);
+    }
+  }
+
+  function boot() {
+    var roots = document.querySelectorAll('[data-ptc]');
+    for (var i = 0; i < roots.length; i++) {
+      if (!roots[i].__ptc) { roots[i].__ptc = true; mount(roots[i]); }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) boot(); });
+})();
+
