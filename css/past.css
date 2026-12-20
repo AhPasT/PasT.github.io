@@ -1400,3 +1400,8 @@ body.pt-post #valine-comment{margin-top:14px!important}
 #pt-chat-log .pt-cmt-none{padding:14px 0;color:#7d7369}
 .pt-sent .vhead{margin-bottom:4px}
 .pt-sent .vcontent{margin-top:2px}
+
+/* ---- ⑫ 评论区在脚本到位前不留白（v20） ---- */
+#valine-comment{min-height:96px}
+#valine-comment:empty::after{content:"评论正在加载…";display:block;padding:22px 0 8px;font-size:14px;line-height:1.9;color:#8b8177;letter-spacing:.02em}
+html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}

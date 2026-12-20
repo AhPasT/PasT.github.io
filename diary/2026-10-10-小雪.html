@@ -76,7 +76,9 @@
   </script>
   <!-- PasT. redesign : tokens + skin -->
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="/css/past.css?v=19">
+  <link rel="stylesheet" href="/css/past.css?v=20">
+  <link rel="preload" as="script" href="/js/av-min.js">
+  <link rel="preload" as="script" href="/js/valine.min.js">
   <!-- 首屏字标加载：仅整页新进入时启用（站内跳转 / 减弱动效 / ?still=1 跳过） -->
   <script>
   (function(){
@@ -107,6 +109,7 @@
   </style></noscript>
   <meta name="generator" content="Hexo 7.0.0"><script defer src="/t/track.js"></script>
 </head>
+
 
 
 
@@ -261,9 +264,10 @@
     <script src="/js/past.js?v=3" data-pt-skin="1" defer></script>
     <script src="/js/past-continuity.js?v=9" defer></script>
 <script src="/js/pt-secret.js?v=1" defer></script>
-<script src="/js/pt-comments.js?v=22" defer></script>
+<script src="/js/pt-comments.js?v=23" defer></script>
 </body>
 </html>
+
 
 
 
