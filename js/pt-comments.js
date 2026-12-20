@@ -61,6 +61,12 @@
       });
     }
 
+    /* 输入框赋值后要补一次事件，否则 Valine 内部状态还是空的 */
+    function fire(el) {
+      if (!el) return;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     /* 提交前补位：昵称空就记「匿名」，邮箱空就填占位地址，
        免得人只写一句话却被必填校验拦下来 */
     function padForm(root, name, mail) {
@@ -70,8 +76,8 @@
         if (!b) return;
         var n = root.querySelector('.vnick');
         var m = root.querySelector('.vmail');
-        if (n && !n.value.trim()) n.value = name;
-        if (m && !m.value.trim()) m.value = mail;
+        if (n && !n.value.trim()) { n.value = name; fire(n); }
+        if (m && !m.value.trim()) { m.value = mail; fire(m); }
       }, true);
     }
     padForm(post, '匿名', 'reader@ahpast.top');
@@ -93,9 +99,9 @@
       /* 不用署名：昵称预填一个「无名」，邮箱藏在输入框里占位，
          这样 Valine 的必填校验能过，人只看得见一个输入框 */
       var nick = chat.querySelector('.vnick');
-      if (nick) { nick.value = '无名'; nick.placeholder = '怎么称呼（可留空）'; }
+      if (nick) { nick.value = '无名'; nick.placeholder = '怎么称呼（可留空）'; fire(nick); }
       var mail = chat.querySelector('.vmail');
-      if (mail) { mail.value = 'shudong@ahpast.top'; }
+      if (mail) { mail.value = 'shudong@ahpast.top'; fire(mail); }
       padForm(chat, '无名', 'shudong@ahpast.top');
       var log = chat;
       var stick = function () { try { log.scrollTop = log.scrollHeight; } catch (e) {} };
