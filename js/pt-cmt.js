@@ -71,9 +71,16 @@
     var who = el('input', 'ptc-nick');
     who.type = 'text'; who.maxLength = 20; who.placeholder = '怎么称呼'; who.autocomplete = 'off';
     who.setAttribute('aria-label', '昵称');
+    if (mode === 'chat') {
+      who.placeholder = '留个称呼，忘了也行';
+      try { var saved = localStorage.getItem('pt-nick'); if (saved) who.value = saved; } catch (e) {}
+      who.addEventListener('input', function () {
+        try { localStorage.setItem('pt-nick', (who.value || '').trim()); } catch (e) {}
+      });
+    }
     var body = el('textarea', 'ptc-body');
     body.rows = mode === 'chat' ? 2 : 3;
-    body.placeholder = mode === 'chat' ? '说一句。这里不留名。' : '说点什么。可以短。';
+    body.placeholder = mode === 'chat' ? '说一句。称呼可填可不填。' : '说点什么。可以短。';
     body.maxLength = 1200;
     var bar = el('div', 'ptc-bar');
     var hint = el('span', 'ptc-hint', '');

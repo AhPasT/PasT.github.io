@@ -50,7 +50,13 @@
 [data-ptc][data-mode="chat"] .ptc-reply { display: none; }
 [data-ptc][data-mode="chat"] .ptc-text { font-size: 15.5px; line-height: 1.95; color: #e8e2d9; padding-left: 14px; border-left: 1px solid rgba(180, 68, 44, .45); }
 [data-ptc][data-mode="chat"] .ptc-form { margin: 6px 0 0; border: 0; background: none; }
-[data-ptc][data-mode="chat"] .ptc-nick { display: none; }
+[data-ptc][data-mode="chat"] .ptc-nick {
+  display: block; margin: 0 0 8px; padding: 0 12px; height: 30px; line-height: 30px;
+  border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02);
+  color: #cfc7bb; font-size: 12px; letter-spacing: .06em; border-radius: 2px;
+}
+[data-ptc][data-mode="chat"] .ptc-nick::placeholder { color: #6f675f; letter-spacing: .06em; }
+[data-ptc][data-mode="chat"] .ptc-nick:focus { border-color: rgba(180,68,44,.5); color: #e8e2d9; }
 [data-ptc][data-mode="chat"] .ptc-body { border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); border-radius: 2px; color: #e8e2d9; padding: 14px 16px; min-height: 74px; }
 [data-ptc][data-mode="chat"] .ptc-bar { padding: 10px 0 0; }
 [data-ptc][data-mode="chat"] .ptc-send { color: #e8e2d9; border-color: rgba(180, 68, 44, .6); }
