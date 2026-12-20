@@ -47,7 +47,8 @@
   tbody.v tr{cursor:pointer}
   tbody.v tr:hover td{background:rgba(0,0,0,.02)}
   .tm{font:12px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);white-space:nowrap}
-  .tm .d{display:block}
+  .tm .d{display:inline;margin-right:6px}
+  .tm{width:132px}
   .mwd{display:none}
   .mloc{display:none}
   .ttl{font-size:14.5px;line-height:1.5;word-break:break-word}
@@ -231,6 +232,8 @@
   function pad(n){return String(n).padStart(2,'0');}
   function fmt(ts){var d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
   function clean(t){return String(t||'').replace(/^PasT\.\s*[·|]\s*/,'').trim();}
+  var NAMES={'/':'首页','/archives/':'归档','/diary/':'日记','/shudong/':'树洞','/categories/':'分类','/tags/':'标签','/about/':'关于','/links/':'友链','/search/':'搜索','/admin':'控制台'};
+  function nice(path){var d=dec(path);return NAMES[d]||d;}
   function api(path,opt){
     opt=opt||{};
     opt.headers=Object.assign({'content-type':'application/json','authorization':'Bearer '+T},opt.headers||{});
@@ -306,7 +309,7 @@
           '<td class="tm">'+(showDay?'<span class="d">'+day+'</span>':'')+'<span class="c">'+clock+'</span>'+(it.dwell?'<span class="mwd">· '+it.dwell+' 秒</span>':'')+'</td>'+
           '<td>'+(rawT?'<div class="ttl">'+esc(rawT)+'</div>':'')+'<div class="pg">'+esc(dec(it.path))+'</div></td>'+
           '<td class="dwcell'+(it.dwell?'':' nowd')+'"><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'—')+'</div>'+
-            (it.dwell?'<div class="dwbar"><i style="width:'+Math.max(4,Math.round(it.dwell/maxD*100))+'%"></i></div>':'')+'</td>'+
+            ''+'</td>'+
           '<td class="eq"><div class="mod">'+esc(it.model||it.device||'—')+'</div><div class="dev">'+esc(it.os||'')+(it.browser?' · '+esc(it.browser):'')+'</div><span class="mloc">'+esc(loc)+'</span></td>'+
           '<td class="loc" style="font-size:13px">'+esc(loc)+'</td>'+
           '<td class="act"><button class="del">删</button></td>';
