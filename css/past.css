@@ -1330,7 +1330,7 @@ body.pt-post #valine-comment{margin:24px 0 0!important;}
 }
 #pt-thanks::after{
   content:"";display:inline-block;width:3px;height:3px;border-radius:50%;
-  background:#b4442c;margin-left:5px;vertical-align:1.05em;opacity:.3;
+  background:#b4442c;margin-left:4px;vertical-align:0.72em;opacity:.42;
   animation:pt-dot 3.6s ease-in-out infinite;
 }
 #pt-thanks:hover{
