@@ -73,7 +73,6 @@
 
   var cur = null;
   var foreign = null;
-  var sitePos = 0;
   var mem = {};
   var loud = false;
   var userPaused = false;
@@ -82,6 +81,13 @@
   function saveMem() {
     try { sessionStorage.setItem('pt-audio-mem', JSON.stringify(mem)); } catch (e) {}
   }
+
+  setInterval(function () {
+    if (cur && cur.src === HOME_TRACK.src && !audio.paused && !audio.ended) {
+      sitePos = audio.currentTime;
+      try { sessionStorage.setItem('pt-audio-pos', String(sitePos)); } catch (e) {}
+    }
+  }, 2000);
 
   function fade(to, ms, done) {
     var from = audio.volume, steps = Math.max(1, Math.round(ms / 40)), n = 0;
@@ -96,6 +102,11 @@
      交互发生后才从 0 秒起播并淡入。此前用「静音先播」绕自动播放限制，
      结果点击时歌已经走到中段，正是要修掉的东西。 */
   var unlocked = false;
+  var sitePos = 0;
+  try {
+    unlocked = sessionStorage.getItem('pt-audio-ok') === '1';
+    sitePos = parseFloat(sessionStorage.getItem('pt-audio-pos') || '0') || 0;
+  } catch (e2) {}
 
   function armAudible() {
     if (unlocked) return;
@@ -107,12 +118,14 @@
       if (unlocked) return;
       unlocked = true;
       loud = true;
+      try { sessionStorage.setItem('pt-audio-ok', '1'); } catch (e2) {}
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('keydown', unlock);
       window.removeEventListener('touchstart', unlock);
       if (!cur || !audio.src) return;
       audio.muted = false;
-      try { audio.currentTime = 0; } catch (e) {}
+      var from = (cur.src === HOME_TRACK.src && sitePos > 1) ? sitePos : 0;
+      try { audio.currentTime = from; } catch (e) {}
       audio.volume = 0;
       var q = audio.play();
       if (q && q.then) {
@@ -142,8 +155,8 @@
       audio.loop = target.loop;
       audio.volume = 0;
       audio.muted = false;
-      /* 每首都从 0 开始：不继承上一首的进度，也不继承本页上次的监听位置 */
-      try { audio.currentTime = 0; } catch (e) {}
+      var at = (opts.startAt != null && opts.startAt > 1) ? opts.startAt : 0;
+      try { audio.currentTime = at; } catch (e) {}
       if (unlocked) {
         var p = audio.play();
         if (p && p.catch) p.catch(function () { unlocked = false; try { audio.pause(); audio.currentTime = 0; } catch (e) {} armAudible(); });
@@ -228,7 +241,7 @@
     var own = pageTrack();
     if (own) { setTrack(own); return; }
     if (cur && cur.src !== HOME_TRACK.src) {
-      setTrack(HOME_TRACK, { force: true });
+      setTrack(HOME_TRACK, { force: true, startAt: sitePos });
       return;
     }
     if (!cur) { if (isHome()) setTrack(HOME_TRACK); return; }

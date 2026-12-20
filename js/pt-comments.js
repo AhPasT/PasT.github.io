@@ -57,7 +57,8 @@
         avatar: 'monsterid',
         visitor: true,
         recordIP: false,
-        pageSize: 20
+        pageSize: 20,
+        requiredFields: ['nick']
       });
     }
 
@@ -70,20 +71,15 @@
         appKey: APP_KEY,
         path: '/shudong',
         placeholder: '说一句，不用署名',
-        avatar: 'hide',
+        avatar: 'mp',
         pageSize: 300,
         recordIP: false,
-        requiredFields: [],
-        meta: [],
-        emoji: false,
-        highlight: false,
-        enableQQ: false
+        requiredFields: ['nick'],
+        visitor: false
       });
       document.documentElement.classList.add('pt-chat-ready');
       var nick = chat.querySelector('.vnick');
       if (nick) { nick.placeholder = '怎么称呼（可留空）'; }
-      var sub = chat.querySelector('.vsubmit');
-      if (sub) { sub.textContent = '说'; }
       var log = chat;
       var stick = function () { try { log.scrollTop = log.scrollHeight; } catch (e) {} };
       setTimeout(stick, 600);

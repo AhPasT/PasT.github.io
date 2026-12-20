@@ -1323,3 +1323,31 @@ body.pt-post #valine-comment{margin:24px 0 0!important;}
 #pt-secret.shake .ps-box{animation:ps-sh .3s;}
 @keyframes ps-sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #pt-thanks{cursor:default;}
+
+/* ══ 栏体关系收口（v12）：右侧目录、移动端工具条、页脚让位 ══ */
+
+/* ① 右侧目录：贴到吸顶栏下沿，超长自己滚，不再一柱顶到天 */
+@media (min-width:1280px){
+  body.pt-skin .pt-toc{top:76px!important;max-height:calc(100vh - 140px);overflow-y:auto;padding-right:8px;}
+  body.pt-skin .pt-toc::-webkit-scrollbar{width:3px;}
+  body.pt-skin .pt-toc::-webkit-scrollbar-thumb{background:var(--pt-rule);border-radius:2px;}
+  .pt-toc .t{margin-bottom:10px!important;}
+  .pt-toc a{padding:5px 0 4px 12px!important;}
+}
+
+/* ② 移动端工具条（TOC / Share / Menu）：77px 压成一行薄条，展开面板限高自滚 */
+@media (max-width:980px){
+  #footer-post{background:var(--pt-paper-2)!important;border-top:1px solid var(--pt-rule)!important;}
+  #footer-post #actions-footer a.icon{
+    padding:8px 4px!important;font-size:9.5px!important;letter-spacing:.1em!important;gap:5px!important;
+  }
+  #footer-post #actions-footer a.icon i{font-size:10px!important;}
+  #footer-post #toc-footer,#footer-post #nav-footer,#footer-post #share-footer{max-height:44vh!important;}
+  #footer-post #toc-footer a{font-size:12px!important;line-height:1.8!important;}
+}
+
+/* ③ 固定条占位：正文与页脚的下边距刚好等于条高，滚到底页脚整行露出 */
+@media (max-width:980px){
+  body.pt-post{padding-bottom:56px!important;}
+  body.pt-post #footer{padding-bottom:18px!important;margin-top:16px!important;}
+}

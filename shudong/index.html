@@ -59,14 +59,16 @@ body::before{
 /* 聊天列表：旧的在上、新的在下；输入区吸底。
    Valine 的容器是 .vpanel＞（.vwrap 输入 / .vcards 列表 / .vempty 空态），
    所以顺序靠 order 调，列表靠 column-reverse 翻成时间正序。 */
-#pt-chat-log{flex:1;overflow-y:auto;padding:20px 22px 6px;display:block}
-#pt-chat-log .vpanel{display:flex;flex-direction:column;min-height:calc(100vh - 150px)}
-#pt-chat-log .vcards{order:1;display:flex;flex-direction:column-reverse;gap:20px;margin-top:auto;padding:6px 0 10px}
-#pt-chat-log .vwrap{
-  order:2;position:sticky;bottom:0;z-index:10;margin:0!important;border:0!important;
-  padding:12px 0 6px!important;background:linear-gradient(to top,var(--paper) 74%,rgba(18,17,16,.86));
+#pt-chat-log{flex:1;overflow-y:auto;padding:18px 22px 4px;display:flex;flex-direction:column}
+#pt-chat-log > .vpanel{
+  order:3;position:sticky;bottom:0;z-index:10;margin:0;
+  padding:10px 0 6px;background:linear-gradient(to top,var(--paper) 76%,rgba(18,17,16,.87));
 }
-#pt-chat-log .vwrap .vheader{border:0!important;padding:0!important;display:flex;gap:8px;margin-bottom:8px}
+#pt-chat-log > .vcards{order:1;display:flex;flex-direction:column-reverse;gap:20px;margin-top:auto;padding:4px 0 12px}
+#pt-chat-log > .vempty{order:1;margin:auto;font-size:0;text-align:center}
+#pt-chat-log > .vcount,#pt-chat-log > .vpower,#pt-chat-log > .vmark,
+#pt-chat-log > .vload-top,#pt-chat-log > .vload-bottom,#pt-chat-log > .vpage{display:none!important}
+#pt-chat-log .vwrap{margin:0!important;border:0!important;padding:0!important;background:none!important}#pt-chat-log .vwrap .vheader{border:0!important;padding:0!important;display:flex;gap:8px;margin-bottom:8px}
 #pt-chat-log .vheader .vinput{
   border:0!important;background:var(--paper-2);height:32px;padding:0 10px!important;
   font-size:12px;color:var(--ink);flex:1;min-width:0;
@@ -143,7 +145,7 @@ body::before{
 
 </div>
 
-<script src="/js/pt-comments.js?v=2"></script>
+<script src="/js/pt-comments.js?v=3"></script>
 <script>
 (function(){
   var PASS = '0394';
