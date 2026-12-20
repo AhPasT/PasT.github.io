@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>树洞</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+:root{
+  --paper:#121110; --paper-2:#191715; --ink:#e7e1d5; --ink-2:#a8a195; --ink-3:#6f6a61;
+  --rule:rgba(231,225,213,.11); --accent:#b4442c;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC",-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.035) .5px,transparent .5px);background-size:3px 3px;
+}
+.wrap{position:relative;width:100%;max-width:680px;min-height:100%;display:flex;flex-direction:column}
+
+/* ===== 闸 ===== */
+.gate{margin:auto;padding:8vh 28px 12vh;width:100%;max-width:420px}
+.gate h1{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.18em;margin:0 0 14px}
+.gate .sub{color:var(--ink-3);font-size:12.5px;letter-spacing:.06em;margin:0 0 40px}
+.dots{display:flex;gap:16px;margin:0 0 10px}
+.dots i{width:11px;height:11px;border-radius:50%;border:1px solid var(--ink-3);transition:.18s}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.gate .hint{height:20px;font-size:12px;color:var(--accent);opacity:0;transition:.2s;letter-spacing:.04em}
+.gate .hint.show{opacity:1}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:34px}
+.pad button{appearance:none;border:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:19px;padding:18px 0;cursor:pointer;transition:background .15s}
+.pad button:hover{background:var(--paper-2)}
+.pad button.fn{font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--ink-2)}
+.shake{animation:sh .3s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ===== 房间 ===== */
+.room{display:none;flex:1;flex-direction:column;min-height:100%}
+.room.on{display:flex}
+.head{
+  position:sticky;top:0;z-index:20;background:rgba(18,17,16,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule);padding:14px 22px;display:flex;align-items:baseline;gap:12px;
+}
+.head .name{font-family:var(--serif);font-size:16px;letter-spacing:.16em}
+.head .who{font-size:11px;color:var(--ink-3);letter-spacing:.04em;margin-left:auto}
+.head .out{font-size:11px;color:var(--ink-3);text-decoration:none;letter-spacing:.06em;border-bottom:1px solid var(--rule);padding-bottom:1px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:var(--sans)}
+.foot{padding:10px 22px 26px;font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;text-align:center}
+
+/* 聊天列表：旧的在上，新的在下；输入区吸底 */
+#pt-chat-log{
+  flex:1;display:flex;flex-direction:column;padding:24px 22px 8px;overflow-y:auto;
+  min-height:60vh;
+}
+#pt-chat-log .vlist{order:1;display:flex;flex-direction:column-reverse;gap:18px;margin:0 0 8px}
+#pt-chat-log .vwrap{order:2;position:sticky;bottom:0;z-index:10;margin:0!important;border:0!important;
+  padding:12px 0 4px!important;background:linear-gradient(to top,var(--paper) 72%,rgba(18,17,16,.85));}
+#pt-chat-log .vwrap .vheader{border:0!important;padding:0!important;display:flex;gap:8px;margin-bottom:8px}
+#pt-chat-log .vheader .vinput{border:0!important;background:var(--paper-2);height:32px;padding:0 10px!important;font-size:12px;color:var(--ink)}
+#pt-chat-log .vheader .vinput::placeholder{color:var(--ink-3)}
+#pt-chat-log .vedit{border:0!important}
+#pt-chat-log .veditor{background:var(--paper-2)!important;border:0!important;padding:11px 12px!important;
+  min-height:46px!important;height:auto!important;font-size:14px!important;line-height:1.7;color:var(--ink)!important;}
+#pt-chat-log .vedit .vctrl{margin:0!important;padding:6px 0 0!important;font-size:12px}
+#pt-chat-log .vedit .vctrl span{color:var(--ink-3)!important}
+#pt-chat-log .vedit .vbtn{background:transparent!important;border:1px solid rgba(180,68,44,.5)!important;
+  color:var(--accent)!important;height:32px;line-height:30px;font-size:12px;letter-spacing:.1em;border-radius:2px;padding:0 18px}
+#pt-chat-log .vcard{border:0!important;padding:0!important;margin:0!important;max-width:86%}
+#pt-chat-log .vcard .vhead{padding:0!important;margin:0 0 5px!important;font-size:10.5px;line-height:1.4}
+#pt-chat-log .vcard .vhead .vnick{font-size:10.5px;color:var(--ink-3);font-weight:400;letter-spacing:.06em;margin:0}
+#pt-chat-log .vcard .vhead .vtime{margin:0 0 0 8px;font-size:10.5px;color:#57534b;letter-spacing:.02em}
+#pt-chat-log .vcard .vhead .vsys,#pt-chat-log .vcard .vhead .vtag{display:none!important}
+#pt-chat-log .vcard .vavatar{display:none!important}
+#pt-chat-log .vcard .vcontent{font-size:14.5px!important;line-height:1.85;color:var(--ink)!important;
+  border-left:1px solid rgba(180,68,44,.45);padding-left:12px!important;margin:0!important;}
+#pt-chat-log .vcard .vcontent p{margin:0!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important}
+#pt-chat-log .vcard .vcontent a{color:var(--accent);border-bottom:1px solid rgba(180,68,44,.4);text-decoration:none}
+#pt-chat-log .vcard .vquote{border-left:1px solid var(--rule);padding-left:10px;margin:6px 0;color:var(--ink-3);font-size:12.5px}
+#pt-chat-log .vcard .vreply{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+#pt-chat-log .vempty,#pt-chat-log .vpage,#pt-chat-log .vmark,#pt-chat-log .vloading{display:none!important}
+#pt-chat-log .vlist:empty::after{content:"还没有人开口。";display:block;color:var(--ink-3);font-size:13px;letter-spacing:.06em;text-align:center;padding:40px 0}
+#pt-chat-log .vloading{display:block!important}
+@media (max-width:480px){
+  #pt-chat-log{padding:20px 18px 6px}
+  .gate{padding:10vh 22px 12vh}
+  #pt-chat-log .vcard{max-width:92%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 闸 ===== -->
+  <section class="gate" id="gate">
+    <h1>树洞</h1>
+    <p class="sub">此处不上首页，不进归档，也不叫得出名字。</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="hint" id="hint">不是这个。</div>
+    <div class="pad" id="pad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="fn" data-k="back">退格</button><button data-k="0">0</button><button class="fn" data-k="ok">进入</button>
+    </div>
+  </section>
+
+  <!-- ===== 房间 ===== -->
+  <section class="room" id="room">
+    <div class="head">
+      <span class="name">树洞</span>
+      <span class="who" id="who">无名之人</span>
+      <button class="out" id="out">离开</button>
+    </div>
+    <div id="pt-chat-log" data-lazy="1"></div>
+    <div class="foot">这里的话只留在这里，编辑也在看。</div>
+  </section>
+
+</div>
+
+<script src="/js/pt-comments.js?v=1"></script>
+<script>
+(function(){
+  var PASS = '0394';
+  var buf = '';
+  var gate = document.getElementById('gate');
+  var room = document.getElementById('room');
+  var dots = [].slice.call(document.querySelectorAll('#dots i'));
+  var hint = document.getElementById('hint');
+  var pad = document.getElementById('pad');
+
+  function paint(){ dots.forEach(function(d,i){ d.classList.toggle('on', i < buf.length); }); }
+  function wrong(){
+    gate.classList.add('shake'); hint.classList.add('show');
+    setTimeout(function(){ gate.classList.remove('shake'); },320);
+    setTimeout(function(){ hint.classList.remove('show'); buf=''; paint(); },900);
+  }
+  function open(){
+    gate.style.display = 'none';
+    room.classList.add('on');
+    var box = document.getElementById('pt-chat-log');
+    box.removeAttribute('data-lazy');
+    if (window.ptComments) window.ptComments.start();
+    var ta = box.querySelector('.veditor');
+    if (ta) try { ta.focus({ preventScroll: true }); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  pad.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var k = b.getAttribute('data-k');
+    if(k === 'back'){ buf = buf.slice(0,-1); paint(); return; }
+    if(k === 'ok'){ buf === PASS ? open() : wrong(); return; }
+    if(buf.length >= 4) return;
+    buf += k; paint();
+    if(buf.length === 4){ setTimeout(function(){ buf === PASS ? open() : wrong(); }, 140); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(room.classList.contains('on')) return;
+    if(/^\d$/.test(e.key)){ var b = pad.querySelector('[data-k="'+e.key+'"]'); if(b) b.click(); }
+    else if(e.key === 'Backspace'){ buf = buf.slice(0,-1); paint(); }
+    else if(e.key === 'Enter'){ buf === PASS ? open() : wrong(); }
+  });
+  document.getElementById('out').addEventListener('click', function(){
+    room.classList.remove('on'); gate.style.display = ''; buf=''; paint();
+  });
+
+  /* 从首页密码层过来的人不必再输一遍：一次性标记，用完即删 */
+  try {
+    if (sessionStorage.getItem('pt-shudong-ok') === '1') {
+      sessionStorage.removeItem('pt-shudong-ok');
+      open();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

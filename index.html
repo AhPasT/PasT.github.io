@@ -68,7 +68,7 @@
   </script>
   <!-- PasT. redesign : tokens + skin -->
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="/css/past.css?v=10">
+  <link rel="stylesheet" href="/css/past.css?v=11">
   <!-- 首屏字标加载：仅整页新进入时启用（站内跳转 / 减弱动效 / ?still=1 跳过） -->
   <script>
   (function(){
@@ -253,7 +253,7 @@
           <section id="about">
   <div class="pt-intro">
     <p>欢迎来到 PasT.。福建师范大学法学在读，寄居福州。此间是我的一方自留地，所见所感、所想所悟，尽数记于此地。</p>
-    <p>旧念消散，新思生长。若想了解此站由来，可阅序作<a href="/xu/">《三年一序》</a>。人身难得，中土难生；因缘际会，感谢相逢！</p>
+    <p>旧念消散，新思生长。若想了解此站由来，可阅序作<a href="/xu/">《三年一序》</a>。人身难得，中土难生；因缘际会，<span id="pt-thanks">感谢相逢</span>！</p>
   </div>
   <p style="display: inline">
     
@@ -506,6 +506,21 @@
 
 <!-- 站点背景音乐已并入 past-continuity.js，单实例跨页连续播放 -->
 
+<!-- 私密入口：首页「感谢相逢」连点三次，弹出密码层 -->
+<div id="pt-secret" aria-hidden="true">
+  <div class="ps-box">
+    <p class="ps-t">此处另有一门</p>
+    <p class="ps-s">四位数字</p>
+    <div class="ps-dots" id="ps-dots"><i></i><i></i><i></i><i></i></div>
+    <div class="ps-pad" id="ps-pad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="fn" data-k="back">退格</button><button data-k="0">0</button><button class="fn" data-k="ok">进入</button>
+    </div>
+    <button class="ps-close" id="ps-close">算了</button>
+  </div>
+</div>
       </div>
       
       <footer id="footer">
@@ -544,6 +559,8 @@
     
     <script src="/js/past.js?v=3" data-pt-skin="1" defer></script>
     <script src="/js/past-continuity.js?v=8" defer></script>
+<script src="/js/pt-secret.js?v=1" defer></script>
+<script src="/js/pt-comments.js?v=1" defer></script>
 </body>
 </html>
 
