@@ -47,12 +47,9 @@
 }
 [data-ptc][data-mode="chat"] .ptc-list {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
-  margin: 0; padding: 22px 22px 30px;
+  margin: 0; padding: 22px 22px 26px;
   overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  /* 底部 34px 渐隐，消息不会在输入区上沿被硬切一刀 */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent 100%);
 }
 [data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar { width: 4px; }
 [data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); }
@@ -75,6 +72,12 @@
   padding: 12px 22px calc(12px + env(safe-area-inset-bottom, 0px));
   position: relative; z-index: 2;
   box-shadow: 0 -18px 26px -20px rgba(0,0,0,.85);
+}
+/* 输入区上沿：18px 渐隐，消息化进面板而不是被切一刀 */
+[data-ptc][data-mode="chat"] .ptc-form::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -20px; height: 20px;
+  background: linear-gradient(to top, #121110 12%, rgba(18,17,16,0));
+  pointer-events: none;
 }
 [data-ptc][data-mode="chat"] .ptc-nick {
   display: block; width: min(230px, 62%); margin: 0 0 10px; padding: 0 2px; height: 26px; line-height: 26px;
