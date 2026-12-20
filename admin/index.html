@@ -27,11 +27,10 @@
   .sum .sep{color:var(--line);margin:0 9px}
   .sum .alt{font-size:12.5px;color:var(--soft)}
 
-  .trend{display:flex;align-items:flex-end;gap:3px;height:34px;border-bottom:1px solid var(--line);margin-bottom:5px}
-  .trend i{flex:1;min-height:2px;background:#ddd5c7}
-  .trend i.hi{background:var(--red);opacity:.75}
-  .trendx{display:flex;gap:3px;font:9.5px/1 "SF Mono",Menlo,monospace;color:var(--soft);margin-bottom:22px}
-  .trendx span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+  .spk{display:flex;align-items:flex-end;gap:2px;height:26px;width:190px;max-width:100%}
+  .spk i{flex:1;min-height:2px;background:#ded7c9}
+  .spk i.hi{background:var(--red);opacity:.8}
+  .spkcap{font:9.5px/1 "SF Mono",Menlo,monospace;color:var(--soft);letter-spacing:.04em;margin-top:6px;text-align:right}
 
   .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
   .bar input[type=search],.bar input[type=text]{flex:1;min-width:130px;padding:8px 10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px}
@@ -96,7 +95,7 @@
     main{padding:16px 18px 80px}
     .sum{display:block;padding-bottom:14px}
     .sum b{font-size:19px}
-    .sum .alt{display:block;margin-top:6px}
+    .sum .alt{display:block;margin-top:6px}`n    .sum>div:last-child{margin-top:14px;width:100%}`n    .spk{width:100%}
     .cols{grid-template-columns:1fr 1fr;gap:20px}
     table,tbody,tr,td{display:block}
     thead{display:none}
@@ -130,9 +129,10 @@
 </div>
 
 <main id="app-vis" hidden>
-  <div class="sum" id="vsum"></div>
-  <div class="trend" id="spark"></div>
-  <div class="trendx" id="trendx"></div>
+  <div class="sum">
+    <div id="vmain"></div>
+    <div><div class="spk" id="spark"></div><div class="spkcap" id="spkcap"></div></div>
+  </div>
 
   <div class="bar">
     <div class="seg" id="segdays">
@@ -246,7 +246,7 @@
   function loadVStats(){
     api('/admin/visit-stats').then(function(d){
       if(!d.ok){toast(d.err||'读不到统计');return;}
-      $('#vsum').innerHTML=
+      $('#vmain').innerHTML=
         '<div><b>'+d.pvToday+'</b><span class="k">次浏览</span><span class="sep">/</span>'+
         '<b>'+d.uvToday+'</b><span class="k">位访客</span><span class="sep">/</span>'+
         '<b>'+(d.avgToday||0)+'</b><span class="k">秒平均停留</span></div>'+
@@ -254,13 +254,10 @@
 
       var days=d.days||[];
       var max=Math.max.apply(null,days.map(function(x){return x.c;}).concat([1]));
-      $('#spark').innerHTML=days.map(function(x){
-        return '<i class="'+(x.c===max&&max>2?'hi':'')+'" style="height:'+Math.max(2,Math.round(x.c/max*32))+'px" title="'+x.d+'：'+x.c+' 次 / '+x.u+' 人"></i>';
+      $('#spark').innerHTML=days.map(function(x,i){
+        return '<i class="'+(i===days.length-1&&x.c>0?'hi':'')+'" style="height:'+Math.max(2,Math.round(x.c/max*26))+'px" title="'+x.d+'：'+x.c+' 次 / '+x.u+' 人"></i>';
       }).join('');
-      $('#trendx').innerHTML=days.map(function(x,i){
-        var lab=(i===0||i===days.length-1)?String(x.d||'').slice(5):'';
-        return '<span>'+lab+'</span>';
-      }).join('');
+      $('#spkcap').textContent='近十四日 '+((days[days.length-1]||{}).d||'').slice(5);
 
       rank($('#r-device'),d.device);
       rank($('#r-os'),d.os.slice(0,7));
@@ -279,12 +276,17 @@
       vtotal=d.total;
       var rows=$('#vrows');rows.innerHTML='';
       var maxD=Math.max.apply(null,d.items.map(function(x){return x.dwell||0;}).concat([1]));
+      var prevDay='';
       d.items.forEach(function(it){
         var loc=it.city||it.region||it.country||'—';
         var rawT=clean(it.title);
+        var dd=new Date(it.ts);
+        var day=dd.getFullYear()+'-'+pad(dd.getMonth()+1)+'-'+pad(dd.getDate());
+        var showDay=day!==prevDay; prevDay=day;
+        var clock=pad(dd.getHours())+':'+pad(dd.getMinutes());
         var tr=document.createElement('tr');
         tr.innerHTML=
-          '<td class="tm">'+fmt(it.ts)+'</td>'+
+          '<td class="tm">'+(showDay?day+'<br>':'')+clock+'</td>'+
           '<td>'+(rawT?'<div class="ttl">'+esc(rawT)+'</div>':'')+'<div class="pg">'+esc(dec(it.path))+'</div></td>'+
           '<td><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'<span style="color:var(--soft)">—</span>')+'</div>'+
             (it.dwell?'<div class="dwbar"><i style="width:'+Math.max(4,Math.round(it.dwell/maxD*100))+'%"></i></div>':'')+'</td>'+
