@@ -52,6 +52,7 @@
   .mwd{display:none}
   .mloc{display:none}
   .ttl{font-size:14.5px;line-height:1.5;word-break:break-word}
+  .mid{font:12px/1.5 "SF Mono",Menlo,monospace;color:#6f665c;word-break:break-all}
   .pg{font:11px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);word-break:break-all;margin-top:2px}
   .dw{font:15px/1.3 "SF Mono",Menlo,monospace;white-space:nowrap}
   .dw small{font-size:10px;color:var(--soft);margin-left:1px}
@@ -312,7 +313,7 @@
         var tr=document.createElement('tr');
         tr.innerHTML=
           '<td class="tm">'+(showDay?'<span class="d">'+day+'</span>':'')+'<span class="c">'+clock+'</span>'+(it.dwell?'<span class="mwd">· '+it.dwell+' 秒</span>':'')+'</td>'+
-          '<td><div class="ttl"'+(rawT?'':' style="font-size:14.5px;color:#4a443c"')+'>'+esc(label)+'</div>'+
+          '<td><div class="'+(rawT||colName?'ttl':'mid')+'">'+esc(label)+'</div>'+
             (showPath?'<div class="pg">'+esc(dec(it.path))+'</div>':'')+'</td>'+
           '<td class="dwcell'+(it.dwell?'':' nowd')+'"><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'—')+'</div>'+
             ''+'</td>'+
