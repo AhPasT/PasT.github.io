@@ -1457,3 +1457,14 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   .pt-void{padding:1em 1em .9em;font-size:.9em;}
   .pt-void code{white-space:normal;word-break:break-all;}
 }
+
+/* 划掉块：标签与伪标题（不进目录） */
+.pt-void-tag{
+  display:block;margin:0 0 .7em;font-family:ui-monospace,Menlo,monospace;
+  font-size:.72em;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(140,60,50,.72);
+}
+.pt-void-h{
+  font-weight:600;font-size:1.02em;letter-spacing:.02em;
+  margin:1.15em 0 .5em;color:#5c574e;
+}
