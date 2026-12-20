@@ -122,6 +122,12 @@
         pageSize: 20
       });
       guard(post, '匿名读者', 'reader@ahpast.top');
+      /* 树洞那套「无名氏／shudong@」会缓存到这个浏览器，文章页要换回读者身份 */
+      (function () {
+        var n = post.querySelector('.vnick'), m = post.querySelector('.vmail');
+        if (n && /^(无名氏?|匿名)$/.test((n.value || '').trim())) { n.value = '匿名读者'; fire(n); }
+        if (m && /^shudong@/.test((m.value || '').trim())) { m.value = 'reader@ahpast.top'; fire(m); }
+      })();
       new MutationObserver(function () { sweep(post); }).observe(post, { childList: true, subtree: true });
       setTimeout(function () { sweep(post); }, 1200);
     }

@@ -1370,3 +1370,11 @@ body.pt-post #valine-comment .vctrl .vpreview-btn{opacity:.55;}
   body.pt-post{padding-bottom:74px!important;}
   body.pt-post #footer{margin-bottom:0!important;}
 }
+
+/* ⑦ 文章页评论区收口：去掉网址栏，输入行贴齐正文，计数留白收一半 */
+body.pt-post #valine-comment .vheader .vlink{display:none!important}
+body.pt-post #valine-comment .vheader{gap:14px;margin-bottom:8px}
+body.pt-post #valine-comment .vedit{border-top:1px solid var(--pt-rule-soft);padding-top:6px!important}
+body.pt-post #valine-comment .vcount{margin:20px 0 0!important;font-size:12.5px;letter-spacing:.08em}
+body.pt-post #valine-comment .vcards .vcard{padding-top:16px!important;border:0!important}
+body.pt-post #valine-comment .vcards .vcard .vhead .vnick{font-size:13px}
