@@ -1472,5 +1472,5 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
 .pt-void .pt-void-h{
   text-decoration-line: line-through;
   text-decoration-thickness: 2px;
-  text-decoration-color: rgba(140,60,50,.42);
+  text-decoration-color: rgba(140,60,50,.62);
 }
