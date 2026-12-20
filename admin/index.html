@@ -176,8 +176,8 @@
   .cf .bars i{flex:1;background:#e2dbcf;min-height:2px;border-radius:1px;position:relative;cursor:default}
   .cf .bars i.b{background:#8f857a}
   .cf .bars i.t{background:var(--red)}
-  .cf .lab{display:flex;gap:5px;margin-top:6px;max-width:760px}
-  .cf .lab span{flex:1;text-align:center;font:9.5px/1 "SF Mono",Menlo,monospace;color:#b6ab9b;overflow:hidden;white-space:nowrap}
+  .cf .lab{display:flex;justify-content:space-between;margin-top:6px;max-width:760px}
+  .cf .lab span{font:9.5px/1 "SF Mono",Menlo,monospace;color:#b6ab9b;white-space:nowrap}
   .cf table{width:100%;max-width:560px;border-collapse:collapse;margin-top:18px;font-size:12px}
   .cf table th{font:400 10.5px/1.4 -apple-system,sans-serif;color:#a79d8f;text-align:right;padding:0 0 6px;border-bottom:1px solid var(--line)}
   .cf table th:first-child{text-align:left}
@@ -366,10 +366,9 @@
         var cls = i===days.length-1 ? 't' : (i===days.length-2 ? 'b' : '');
         return '<i class="'+cls+'" style="height:'+h+'px" title="'+x.d+'：'+x.pv+' 次浏览 / '+x.req+' 请求 / '+x.uv+' IP"></i>';
       }).join('');
-      $('#cflab').innerHTML = days.map(function(x,i){
-        var show = (i===0 || i===days.length-1 || i%4===0);
-        return '<span>'+(show?x.d.slice(5):'')+'</span>';
-      }).join('');
+      if(days.length){
+        $('#cflab').innerHTML = '<span>'+days[0].d.slice(5)+'</span><span>近 '+days.length+' 日</span><span>'+days[days.length-1].d.slice(5)+'</span>';
+      }
 
       var rows=days.slice(-7).reverse();
       $('#cfrows').innerHTML = rows.map(function(x,i){
