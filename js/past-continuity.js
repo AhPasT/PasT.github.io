@@ -75,6 +75,7 @@
   var sitePos = 0;
   var mem = {};
   var loud = false;
+  var userPaused = false;
   try { mem = JSON.parse(sessionStorage.getItem('pt-audio-mem') || '{}') || {}; } catch (e) { mem = {}; }
 
   function saveMem() {
@@ -220,7 +221,20 @@
       if (sitePos > 0.5) { try { audio.currentTime = sitePos; } catch (e) {} }
       return;
     }
-    if (!cur && isHome()) setTrack(HOME_TRACK);
+    if (!cur) { if (isHome()) setTrack(HOME_TRACK); return; }
+    resumeSite();
+  }
+
+  /* 从页内播放器交还后，接着把站点曲目放回原位（用户手动暂停过则不打扰） */
+  function resumeSite() {
+    if (userPaused || foreign) return;
+    if (!audio.src) return;
+    if (audio.paused) {
+      if (audio.muted) audio.muted = false;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    ui();
   }
 
   /* ---------------- 3. 顶栏进度线与线尾键 ---------------- */
@@ -280,8 +294,10 @@
       if (a.muted) a.muted = false;
       var p = a.play();
       if (p && p.catch) p.catch(function () {});
+      if (a === audio) userPaused = false;
     } else {
       a.pause();
+      if (a === audio) userPaused = true;
     }
     ui();
   }
@@ -402,6 +418,8 @@
     [].forEach.call(root.querySelectorAll('script'), function (old) {
       var s = document.createElement('script');
       if (old.src) {
+        /* 旧版首页 BGM 脚本已在 layout 里移除，若 CDN 缓存吐出旧页面还会带上它：一律拦掉 */
+        if (/\/js\/(home-bgm|past-continuity)\.js/.test(old.src)) { if (old.parentNode) old.parentNode.removeChild(old); return; }
         if (loadedScripts[old.src]) { if (old.parentNode) old.parentNode.removeChild(old); return; }
         loadedScripts[old.src] = 1;
         s.src = old.src;
@@ -442,7 +460,10 @@
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
     document.documentElement.classList.add('pt-nav');
-    fetch(url, { credentials: 'same-origin' })
+    /* 绕开 Cloudflare 边缘缓存：否则刚部署后换页可能拿到旧版 HTML */
+    var bust = url.split('#')[0];
+    bust += (bust.indexOf('?') > -1 ? '&' : '?') + '_pt=' + Date.now();
+    fetch(bust, { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (html) {
         if (mine !== seq) return;
