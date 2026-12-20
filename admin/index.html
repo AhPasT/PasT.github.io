@@ -27,7 +27,7 @@
   .sum .sep{color:var(--line);margin:0 9px}
   .sum .alt{font-size:12.5px;color:var(--soft)}
 
-  .spk{display:flex;align-items:flex-end;gap:2px;height:26px;width:190px;max-width:100%}
+  .spk{display:flex;align-items:flex-end;gap:2px;height:26px;width:180px;max-width:100%;border-bottom:1px solid var(--line);padding-bottom:0}
   .spk i{flex:1;min-height:2px;background:#ded7c9}
   .spk i.hi{background:var(--red);opacity:.8}
   .spkcap{font:9.5px/1 "SF Mono",Menlo,monospace;color:var(--soft);letter-spacing:.04em;margin-top:6px;text-align:right}
@@ -51,8 +51,8 @@
   .pg{font:11px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);word-break:break-all;margin-top:2px}
   .dw{font:15px/1.3 "SF Mono",Menlo,monospace;white-space:nowrap}
   .dw small{font-size:10px;color:var(--soft);margin-left:1px}
-  .dwbar{height:2px;background:#e8e1d4;margin-top:6px;width:72px}
-  .dwbar i{display:block;height:2px;background:var(--red);opacity:.5}
+  .dwbar{height:1px;background:#e4dccd;margin-top:7px;width:44px}
+  .dwbar i{display:block;height:1px;background:var(--red);opacity:.6}
   .mod{font:12.5px/1.5 "SF Mono",Menlo,monospace}
   .dev{font-size:11px;color:var(--soft);margin-top:1px}
   .del{border:1px solid var(--line);background:none;font:12px/1 inherit;padding:4px 7px;cursor:pointer;color:var(--soft);font-family:inherit}
@@ -92,26 +92,39 @@
   @media (max-width:720px){
     header{padding:18px 18px 0}
     .tabs{padding:12px 18px 0}
-    main{padding:16px 18px 80px}
-    .sum{display:block;padding-bottom:14px}
+    main{padding:14px 18px 80px}
+    .sum{display:block;padding-bottom:12px}
     .sum b{font-size:19px}
-    .sum .alt{display:block;margin-top:6px}`n    .sum>div:last-child{margin-top:14px;width:100%}`n    .spk{width:100%}
-    .cols{grid-template-columns:1fr 1fr;gap:20px}
+    .sum .k{font-size:12.5px}
+    .sum .alt{display:block;margin-top:4px}
+    .sum>div:last-child{margin-top:12px}
+    .spk{width:150px}
+    .spkcap{text-align:left;margin-top:5px}
+    .bar{gap:7px;margin-bottom:10px}
+    .bar input[type=search]{min-width:100%;order:3}
+    .seg button{height:29px;padding:0 9px;font-size:12px}
+    .bar button{padding:6px 10px;font-size:12px}
+    .cols{grid-template-columns:1fr 1fr;gap:18px}
     table,tbody,tr,td{display:block}
     thead{display:none}
-    tbody.v tr{border-bottom:1px solid var(--line);padding:14px 34px 13px 0;position:relative}
+    tbody.v tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 30px 12px 0;position:relative}
     tbody.v td{border:0;padding:0}
-    td.act{position:absolute;right:0;top:14px;width:auto}
-    .tm{font-size:11.5px;margin-bottom:3px}
-    .ttl{font-size:14.5px;line-height:1.45}
-    .pg{font-size:10.5px;margin-top:3px}
-    td:has(.dw){margin-top:5px}
-    .dw{display:inline-block;font-size:13.5px}
-    .dwbar{width:56px;display:inline-block;vertical-align:middle;margin:0 0 0 8px}
-    td.eq{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:4px}
+    td.tm{width:100%;font-size:11px;color:var(--soft);margin-bottom:1px}
+    tbody.v td:nth-child(2){width:100%}
+    .ttl{font-size:14px;line-height:1.45}
+    .pg{font-size:10px;margin-top:2px;color:#a49a8c}
+    td.eq{font-size:11.5px;margin-top:5px}
+    td.eq .mod{font-size:11.5px}
     td.eq .mod:after{content:" ·";color:var(--soft)}
-    td.eq .dev{display:inline;margin:0;font-size:11.5px}
-    td.loc{display:inline;font-size:12px;color:var(--soft);margin-top:2px}
+    td.eq .dev{display:inline;margin:0;font-size:11px}
+    td.dwcell{margin-top:5px;margin-left:10px}
+    td.dwcell.nowd{display:none}
+    td.dwcell .dw{font-size:12px}
+    td.dwcell .dwbar{display:none}
+    td.loc{margin-top:5px;margin-left:10px;font-size:11.5px;color:var(--soft)}
+    td.act{position:absolute;right:0;top:11px;width:auto}
+    td.act .del{padding:2px 5px;font-size:11px;line-height:1.3}
+    .pager{font-size:12px}
   }
 </style>
 </head>
@@ -288,7 +301,7 @@
         tr.innerHTML=
           '<td class="tm">'+(showDay?day+'<br>':'')+clock+'</td>'+
           '<td>'+(rawT?'<div class="ttl">'+esc(rawT)+'</div>':'')+'<div class="pg">'+esc(dec(it.path))+'</div></td>'+
-          '<td><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'<span style="color:var(--soft)">—</span>')+'</div>'+
+          '<td class="dwcell'+(it.dwell?'':' nowd')+'"><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'—')+'</div>'+
             (it.dwell?'<div class="dwbar"><i style="width:'+Math.max(4,Math.round(it.dwell/maxD*100))+'%"></i></div>':'')+'</td>'+
           '<td class="eq"><div class="mod">'+esc(it.model||it.device||'—')+'</div><div class="dev">'+esc(it.os||'')+(it.browser?' · '+esc(it.browser):'')+'</div></td>'+
           '<td class="loc" style="font-size:13px">'+esc(loc)+'</td>'+
