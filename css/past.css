@@ -1212,3 +1212,13 @@ body.pt-skin .pt-intro a:hover{color:var(--pt-accent);border-bottom-color:var(--
   body.pt-skin .pt-intro p{font-size:16px;line-height:1.95;text-align:left;}
   body.pt-skin .pt-intro .pt-think{font-size:17.5px;}
 }
+/* ---------- 首页收尾：最后一段到页脚之间不再空出两格大留白 ---------- */
+body.pt-skin.pt-home .content.index{padding-bottom:0!important;min-height:0!important;}
+body.pt-skin.pt-home #pt-diary{margin-bottom:6px!important;}
+body.pt-skin.pt-home #writing{margin-bottom:34px!important;}
+body.pt-skin.pt-home #footer{padding-top:16px!important;}
+@media (max-width:720px){
+  body.pt-skin.pt-home .content.index{padding-bottom:0!important;min-height:0!important;}
+  body.pt-skin.pt-home #writing{margin-bottom:26px!important;}
+  body.pt-skin.pt-home #footer{padding-top:14px!important;padding-bottom:28px!important;}
+}

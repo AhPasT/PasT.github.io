@@ -344,7 +344,8 @@
     var rows = doc.querySelectorAll('.post-list .post-item');
     for (var i = 0; i < rows.length; i++) {
       if (rows[i].querySelector('.k')) continue;
-      var k = doc.createElement('span'); k.className = 'k'; k.textContent = 'Writing';
+      var k = doc.createElement('span'); k.className = 'k';
+      k.textContent = (rows[i].getAttribute('data-cat') || '').trim() || 'Writing';
       var ar = doc.createElement('span'); ar.className = 'ar'; ar.textContent = '\u2192';
       var host = rows[i].querySelector('.post-item-main') || rows[i];
       host.appendChild(k); host.appendChild(ar);
