@@ -62,35 +62,30 @@
 
     var form = el('form', 'ptc-form');
     var who = el('input', 'ptc-nick');
-    who.type = 'text'; who.maxLength = 20; who.placeholder = '匿名读者'; who.autocomplete = 'off';
+    who.type = 'text'; who.maxLength = 20; who.placeholder = '怎么称呼'; who.autocomplete = 'off';
     who.setAttribute('aria-label', '昵称');
     var body = el('textarea', 'ptc-body');
-    body.rows = mode === 'chat' ? 2 : 4;
-    body.placeholder = mode === 'chat' ? '说一句，不用署名' : '说点什么…';
+    body.rows = mode === 'chat' ? 2 : 3;
+    body.placeholder = mode === 'chat' ? '说一句。这里不留名。' : '说点什么。可以短。';
     body.maxLength = 1200;
     var bar = el('div', 'ptc-bar');
     var hint = el('span', 'ptc-hint', '');
-    var btn = el('button', 'ptc-send', mode === 'chat' ? '说' : '说一句');
+    var btn = el('button', 'ptc-send', '发 出');
     btn.type = 'submit';
     bar.appendChild(hint); bar.appendChild(btn);
     var hp = el('input', 'ptc-hp'); hp.type = 'text'; hp.tabIndex = -1; hp.autocomplete = 'off';
 
-    if (mode !== 'chat') form.appendChild(head);
     form.appendChild(who);
     form.appendChild(body);
     form.appendChild(bar);
     form.appendChild(hp);
-    if (mode !== 'chat') root.appendChild(head);
-    root.appendChild(form);
 
-    if (mode === 'chat') {
-      root.appendChild(list);
-      if (!root.hasAttribute('data-nofoot')) root.appendChild(empty);
-    } else {
-      root.appendChild(list);
-      root.appendChild(empty);
-      root.appendChild(tip);
-    }
+    /* 顺序：抬头 → 留言 → 空态 → 写的地方（跟预览一致） */
+    if (mode !== 'chat') root.appendChild(head);
+    root.appendChild(list);
+    root.appendChild(empty);
+    if (mode !== 'chat') root.appendChild(tip);
+    root.appendChild(form);
 
     function renderItem(it) {
       var card = el('article', 'ptc-item');
