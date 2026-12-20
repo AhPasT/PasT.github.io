@@ -111,7 +111,8 @@
         navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion', 'architecture']).then(function (h) {
           var patch = {};
           if (h.model) patch.md = h.model;
-          if (h.platformVersion) patch.osv = (navigator.userAgentData.platform || '') + ' ' + h.platformVersion;
+          var plat = navigator.userAgentData.platform || '';
+          if (h.platformVersion && /Android|Windows|macOS|Chrome OS|Linux/i.test(plat)) patch.osv = plat + ' ' + h.platformVersion;
           if (h.architecture) patch.md = (patch.md || '') + (patch.md ? ' · ' : '') + h.architecture;
           if (patch.md || patch.osv) {
             patch.id = id;
