@@ -102,30 +102,31 @@
     .spk{display:none}
     .spkcap{text-align:left;margin-top:0;font-size:10px}
     .bar{gap:7px;margin-bottom:12px}
-    .bar>button{order:2;padding:0 11px;height:29px;font-size:12px}
-    .bar input[type=search]{min-width:100%;order:3;height:36px;font-size:13.5px}
+    .bar>button{order:4;height:34px;padding:0 14px;font-size:12.5px}
+    .bar input[type=search]{order:3;flex:1 1 60%;min-width:0;height:34px;font-size:13px}
     .seg button{height:29px;padding:0 9px;font-size:12px}
     .cols{grid-template-columns:1fr 1fr;gap:18px}
     table,tbody{display:block}
     thead{display:none}
-    tbody.v tr{display:block;border-bottom:1px solid var(--line);padding:13px 36px 14px 0;position:relative}
+    tbody.v tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:13px 36px 14px 0;position:relative}
     tbody.v td{border:0;padding:0;display:inline}
-    td.tm{font-size:11px;color:var(--soft);white-space:nowrap;margin-right:10px}
+    td.tm{order:1;flex:0 0 auto;font-size:11px;color:var(--soft);white-space:nowrap}
     .tm .d{display:inline;margin-right:4px}
-    td.dwcell{font-size:11.5px;color:var(--soft)}
+    td.dwcell{order:2;flex:0 0 auto;font-size:11px;color:#9a9082}
+    td.dwcell::before{content:"·";margin:0 6px}
     td.dwcell.nowd{display:none}
-    td.dwcell .dw{font-size:11.5px}
-    td.dwcell .dw small{font-size:9.5px}
+    td.dwcell .dw{font-size:11px}
+    td.dwcell .dw small{font-size:9px}
     td.dwcell .dwbar{display:none}
-    tbody.v td:nth-child(2){display:block;margin-top:5px}
+    tbody.v td:nth-child(2){order:3;flex:0 0 100%;display:block;margin-top:4px}
     .ttl{font-size:14.5px;line-height:1.45}
     .pg{font-size:10px;margin-top:3px;color:#a79d8f}
-    td.eq{display:block;margin-top:6px;font-size:11.5px;color:#6f665c}
+    td.eq{order:4;flex:0 0 auto;margin-top:6px;font-size:11.5px;color:#6f665c}
     td.eq .mod{display:inline;font-size:11.5px}
     td.eq .mod:after{content:" ·";color:var(--soft);margin-right:4px}
     td.eq .dev{display:inline;margin:0;font-size:11px;color:var(--soft)}
-    td.loc{font-size:11.5px;color:var(--soft);margin-left:6px}
-    td.act{position:absolute;right:0;top:12px;width:auto;display:block}
+    td.loc{order:5;flex:0 0 auto;margin-top:6px;margin-left:8px;font-size:11.5px;color:var(--soft)}
+    td.act{order:9;position:absolute;right:0;top:12px;width:auto;display:block}
     td.act .del{padding:2px 5px;font-size:11px;line-height:1.3}
     .pager{font-size:12px}
   }
