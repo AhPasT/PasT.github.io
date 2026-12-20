@@ -77,9 +77,24 @@
   .rank em{font-style:normal;font:11.5px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);white-space:nowrap}
   .note{font-size:12px;color:var(--soft);margin-top:28px;line-height:1.9}
 
-  tbody td.body{max-width:460px;word-break:break-word}
-  tr.hidden td.body{opacity:.4;text-decoration:line-through}
-  .mini{font-size:12px;padding:4px 8px;border:1px solid var(--line);background:none;cursor:pointer;margin-left:5px;font-family:inherit;color:inherit}
+  /* 留言列表：桌面是表，手机是卡片 */
+  .cl{border-top:1px solid var(--line)}
+  .cl .hd,.cl .row{display:grid;grid-template-columns:124px 92px minmax(0,1fr) 128px 74px;gap:16px;align-items:start}
+  .cl .hd{padding:9px 0;font-size:11.5px;letter-spacing:.1em;color:var(--soft);border-bottom:1px solid var(--line)}
+  .cl .row{padding:13px 0 14px;border-bottom:1px solid var(--line)}
+  .cl .row:hover{background:rgba(0,0,0,.018)}
+  .cl .ct{font:11.5px/1.7 "SF Mono",Menlo,monospace;color:var(--soft);white-space:nowrap}
+  .cl .cn{font-size:14px;line-height:1.6;word-break:break-word}
+  .cl .cb{font-size:14px;line-height:1.7;word-break:break-word;white-space:pre-wrap}
+  .cl .cp{font:11px/1.7 "SF Mono",Menlo,monospace;color:#7d7368;word-break:break-all}
+  .cl .ca{display:flex;gap:6px;justify-content:flex-end}
+  .cl .row.is-hidden{background:rgba(0,0,0,.012)}
+  .cl .row.is-hidden .cb{color:#a89e91;text-decoration:line-through;text-decoration-color:#c9c0b2}
+  .cl .row.is-hidden .cn{color:var(--soft)}
+  .badge{display:inline-block;font:9.5px/1 "SF Mono",Menlo,monospace;letter-spacing:.1em;color:#9c6a3c;border:1px solid #ddcfbc;padding:3px 4px;margin-left:7px;vertical-align:1px}
+  .cl .empty{padding:30px 0;color:var(--soft);font-size:13.5px}
+  .mini{font-size:12px;padding:4px 8px;border:1px solid var(--line);background:none;cursor:pointer;font-family:inherit;color:var(--soft)}
+  .mini:hover{border-color:var(--red);color:var(--red)}
 
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:8px 16px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
   .toast.on{opacity:1}
@@ -131,6 +146,17 @@
     td.act{position:absolute;right:0;top:11px;width:auto}
     td.act .del{padding:2px 5px;font-size:11px;line-height:1.3}
     .pager{font-size:12px}
+
+    /* 留言卡片 */
+    .cl .hd{display:none}
+    .cl .row{display:block;position:relative;padding:14px 84px 15px 0;border-bottom:1px solid var(--line)}
+    .cl .ct{display:inline;font-size:11px}
+    .cl .cn{display:inline;margin-left:9px;font-size:13px}
+    .cl .cb{margin-top:7px;font-size:14.5px;line-height:1.65}
+    .cl .cp{margin-top:7px;font-size:10.5px;color:#a29889}
+    .cl .ca{position:absolute;right:0;top:11px;gap:0}
+    .cl .ca .mini{padding:3px 6px;font-size:11px;line-height:1.3;margin-left:5px}
+    .badge{font-size:9px;padding:2px 3px;vertical-align:0}
   }
 </style>
 </head>
@@ -195,19 +221,26 @@
 </main>
 
 <main id="app-cmt" hidden>
-  <div class="sum" id="stats"></div>
+  <div class="sum">
+    <div>
+      <b id="cm-total">0</b><span class="k">条留言</span><span class="sep">/</span>
+      <b id="cm-hid">0</b><span class="k">隐藏</span><span class="sep">/</span>
+      <b id="cm-today">0</b><span class="k">近 24 小时</span>
+    </div>
+    <div class="alt" id="cm-pages"></div>
+  </div>
   <div class="bar">
     <input id="q" type="search" placeholder="搜内容或昵称">
-    <input id="p" type="text" placeholder="按路径过滤">
+    <input id="p" type="text" placeholder="按页面过滤，如 /shudong/">
     <button id="export">导出</button>
     <button id="logout">退出</button>
   </div>
-  <table>
-    <thead><tr><th style="width:130px">时间</th><th style="width:92px">昵称</th><th>内容</th><th></th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
+  <div class="cl">
+    <div class="hd"><div>时间</div><div>昵称</div><div>留言</div><div>页面</div><div></div></div>
+    <div id="rows"></div>
+  </div>
   <div class="pager"><button id="prev">上一页</button><span id="pageinfo"></span><button id="next">下一页</button></div>
-  <p class="note">删除是真删库，隐藏只是页面上不显示。</p>
+  <p class="note">删除是真删库，隐藏只是站点上看不见，这里始终留着。</p>
 </main>
 
 <div class="modal" id="modal"><div class="sheet">
@@ -383,7 +416,12 @@
   function loadStats(){
     api('/admin/stats').then(function(d){
       if(!d.ok)return;
-      $('#stats').innerHTML='<div><b>'+d.total+'</b><span class="k">条留言</span><span class="sep">/</span><b>'+d.hidden+'</b><span class="k">隐藏</span><span class="sep">/</span><b>'+d.today+'</b><span class="k">近 24 小时</span></div>';
+      $('#cm-total').textContent=d.total;
+      $('#cm-hid').textContent=d.hidden;
+      $('#cm-today').textContent=d.today;
+      $('#cm-pages').textContent=(d.pages||[]).slice(0,5).map(function(x){
+        return nice(x.path)+' '+x.c;
+      }).join('　·　');
     });
   }
   function load(p){
@@ -394,18 +432,23 @@
       if(!d.ok){toast(d.err||'读取失败');return;}
       total=d.total;
       var rows=$('#rows');rows.innerHTML='';
+      if(!d.items.length){rows.innerHTML='<div class="empty">这个范围里没有留言。</div>';}
       d.items.forEach(function(it){
-        var tr=document.createElement('tr');
-        if(it.hidden)tr.className='hidden';
-        tr.innerHTML='<td class="tm">'+fmt(it.created_at)+'</td><td style="font-size:13px">'+esc(it.nick)+'</td>'+
-          '<td class="body">'+esc(it.body)+'<div class="pg">'+esc(dec(it.path))+'</div></td><td class="act"></td>';
-        var act=tr.lastChild;
+        var el=document.createElement('div');
+        el.className='row'+(it.hidden?' is-hidden':'');
+        el.innerHTML=
+          '<div class="ct">'+fmt(it.created_at)+'</div>'+
+          '<div class="cn">'+esc(it.nick||'匿名')+(it.hidden?'<span class="badge">已隐藏</span>':'')+'</div>'+
+          '<div class="cb">'+esc(it.body)+'</div>'+
+          '<div class="cp">'+esc(nice(it.path))+'</div>'+
+          '<div class="ca"></div>';
+        var act=el.lastChild;
         var hb=document.createElement('button');hb.className='mini';hb.textContent=it.hidden?'显示':'隐藏';
-        hb.onclick=function(e){e.stopPropagation();api('/admin/hide',{method:'POST',body:JSON.stringify({id:it.id,hidden:!it.hidden})}).then(function(r){if(r.ok){load(page);loadStats();}else toast(r.err);});};
+        hb.onclick=function(e){e.stopPropagation();api('/admin/hide',{method:'POST',body:JSON.stringify({id:it.id,hidden:!it.hidden})}).then(function(r){if(r.ok){toast(it.hidden?'已恢复显示':'已隐藏');load(page);loadStats();}else toast(r.err);});};
         var db=document.createElement('button');db.className='mini';db.style.color='var(--red)';db.textContent='删';
-        db.onclick=function(e){e.stopPropagation();if(!confirm('真删？'))return;api('/admin/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){if(r.ok){toast('已删');load(page);loadStats();}else toast(r.err);});};
+        db.onclick=function(e){e.stopPropagation();if(!confirm('删掉这条留言？删了找不回来。'))return;api('/admin/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){if(r.ok){toast('已删');load(page);loadStats();}else toast(r.err);});};
         act.appendChild(hb);act.appendChild(db);
-        rows.appendChild(tr);
+        rows.appendChild(el);
       });
       var pages=Math.max(1,Math.ceil(total/size));
       $('#pageinfo').textContent=page+' / '+pages+'　共 '+total+' 条';

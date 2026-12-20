@@ -24,6 +24,7 @@
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem(KEY, next); } catch (err) {}
+    doc.dispatchEvent(new Event('pt:theme'));
   }
   /* 换页会重跑本文件，事件只绑一次 */
   if (!doc.__ptThemeBound) { doc.__ptThemeBound = 1; doc.addEventListener('click', onTheme); }
@@ -47,11 +48,29 @@
     var dc = doc.querySelector('.post.diary-post > .content');
     var ownCss = !!doc.querySelector('link[href*="/css/diary-"]');
     if (dc && ownCss) {
-      /* 取正文实际字色（有的稿子把浅色写在段落上，不在容器上） */
-      var probe = dc.querySelector('p, li, .ws-line, .cmu-line, .tj-line') || dc;
-      var rgb = (getComputedStyle(probe).color.match(/[\d.]+/g) || [26, 25, 22]).map(Number);
-      var lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
-      doc.body.classList.add(lum > 150 ? 'pt-native-dark' : 'pt-native-light');
+      /* 本篇样式表是写在正文里的 <link>，脚本跑的时候它可能还在下载：
+         那一刻量到的还是主题字色，判反了就会“浅底浅字”，整页发灰看不见。
+         所以判定不能只做一次——样式表 load、窗口 load、两次兜底延时都要重判。 */
+      var tone = function () {
+        if (!dc.isConnected) return;
+        /* 取正文实际字色（有的稿子把浅色写在段落上，不在容器上） */
+        var probe = dc.querySelector('p, li, .ws-line, .cmu-line, .tj-line') || dc;
+        var rgb = (getComputedStyle(probe).color.match(/[\d.]+/g) || [26, 25, 22]).map(Number);
+        var lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+        var next = lum > 150 ? 'pt-native-dark' : 'pt-native-light';
+        if (!doc.body.classList.contains(next)) {
+          doc.body.classList.remove('pt-native-dark');
+          doc.body.classList.remove('pt-native-light');
+          doc.body.classList.add(next);
+        }
+      };
+      tone();
+      var dlink = doc.querySelector('link[href*="/css/diary-"]');
+      if (dlink) dlink.addEventListener('load', tone);
+      window.addEventListener('load', tone);
+      doc.addEventListener('pt:theme', tone);
+      setTimeout(tone, 150);
+      setTimeout(tone, 700);
 
       /* 原稿自带同名大标题时，页面标题就是重复的一份，收掉它，只留日期 */
       var h1 = dc.querySelector(':scope > h1');
