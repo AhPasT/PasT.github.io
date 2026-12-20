@@ -1322,7 +1322,24 @@ body.pt-post #valine-comment{margin:24px 0 0!important;}
 }
 #pt-secret.shake .ps-box{animation:ps-sh .3s;}
 @keyframes ps-sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-#pt-thanks{cursor:default;}
+#pt-thanks{
+  position:relative;cursor:pointer;padding-bottom:2px;
+  background-image:linear-gradient(90deg,rgba(180,68,44,.5) 0 3px,transparent 3px 7px);
+  background-repeat:repeat-x;background-size:7px 1px;background-position:0 100%;
+  transition:background-image .2s,color .2s;
+}
+#pt-thanks::after{
+  content:"";display:inline-block;width:3px;height:3px;border-radius:50%;
+  background:#b4442c;margin-left:5px;vertical-align:1.05em;opacity:.3;
+  animation:pt-dot 3.6s ease-in-out infinite;
+}
+#pt-thanks:hover{
+  background-image:linear-gradient(90deg,rgba(180,68,44,.9) 0 100%);
+  background-size:100% 1px;
+}
+#pt-thanks:active{opacity:.6;}
+#pt-thanks.ps-lit::after{opacity:1;transform:scale(1.6);}
+@keyframes pt-dot{0%,72%,100%{opacity:.26;transform:scale(1)}84%{opacity:.9;transform:scale(1.55)}}
 
 /* ══ 栏体关系收口（v12）：右侧目录、移动端工具条、页脚让位 ══ */
 
