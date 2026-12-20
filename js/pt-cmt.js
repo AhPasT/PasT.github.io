@@ -157,7 +157,7 @@
         body.value = ''; hint.textContent = '';
         var item = d.item;
         if (mode === 'chat') {
-          state.items.push(item);
+          state.items.unshift(item);
           paint(state.items, d.count);
           toBottom();
         } else {
