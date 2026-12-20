@@ -160,6 +160,40 @@
         }
       } catch (e) {}
     }
+
+    /* 列表拉不下来时 Valine 什么都不显示，页面看着就是空的。
+       这里盯一眼：5 秒还空着就自动重来一次，再不行给个能点的重试。 */
+    if (post) {
+      var failed = function () {
+        if (post.querySelector('.pt-cmt-fail')) return;
+        var d = document.createElement('div');
+        d.className = 'pt-cmt-fail';
+        d.innerHTML = '<span>评论没能加载出来，多半是网络断了。</span><button type="button">重新加载</button>';
+        d.querySelector('button').addEventListener('click', function () {
+          try { sessionStorage.removeItem('pt-cmt-retry'); } catch (e) {}
+          location.reload();
+        });
+        post.appendChild(d);
+      };
+      setTimeout(function () {
+        if (!post.isConnected) return;
+        var ok = post.querySelectorAll('.vcard').length > 0;
+        if (!ok) {
+          var em = post.querySelector('.vempty');
+          var cn = post.querySelector('.vcount');
+          ok = (em && em.offsetHeight > 0) || (cn && cn.offsetHeight > 0);
+        }
+        if (ok) { try { sessionStorage.removeItem('pt-cmt-retry'); } catch (e) {} return; }
+        var n = 0;
+        try { n = parseInt(sessionStorage.getItem('pt-cmt-retry') || '0', 10) || 0; } catch (e) {}
+        if (n < 1) {
+          try { sessionStorage.setItem('pt-cmt-retry', '1'); } catch (e) {}
+          location.reload();
+        } else {
+          failed();
+        }
+      }, 5000);
+    }
     var chat = document.getElementById('pt-chat-log');
     if (chat) {
       new Valine({
@@ -193,16 +227,6 @@
         if (e.target.closest && e.target.closest('.vbtn')) setTimeout(stick, 900);
       });
     }
-
-    /* 少见情况：脚本到了但没渲染出面板，再补一次 */
-    setTimeout(function () {
-      var box = document.getElementById('valine-comment');
-      if (box && !box.querySelector('.vpanel')) {
-        booted = false;
-        try { new Valine({ el: '#valine-comment', appId: APP_ID, appKey: APP_KEY, path: pathOf(),
-          placeholder: 'PasT.因你而更加精彩', avatar: 'monsterid', visitor: true, recordIP: false, pageSize: 20 }); booted = true; } catch (e) {}
-      }
-    }, 2500);
   }
 
   /* av-min.js 也放本地并先加载：Valine 是点「提交」时才去 CDN 拉这个 SDK 的，
@@ -230,34 +254,6 @@
 
   function auto() {
     if (document.getElementById('valine-comment')) start();
-    /* 文章页：Valine 存成功了却不往上插卡片（1.4.14 这个版本的老毛病），
-       干脆存完原地刷一次，位置照旧，人看到的就是刚发的那条。 */
-    if (post) {
-      try {
-        var P = window.AV && window.AV.Object && window.AV.Object.prototype;
-        if (P && !P.__ptReload) {
-          var origSave = P.save;
-          P.save = function () {
-            var self = this;
-            return origSave.apply(this, arguments).then(function (r) {
-              if (self.className === 'Comment') {
-                try { sessionStorage.setItem('pt-back-y', String(window.scrollY || 0)); } catch (e) {}
-                setTimeout(function () { location.reload(); }, 300);
-              }
-              return r;
-            });
-          };
-          P.__ptReload = true;
-        }
-        var backY = sessionStorage.getItem('pt-back-y');
-        if (backY) {
-          sessionStorage.removeItem('pt-back-y');
-          window.addEventListener('load', function () {
-            setTimeout(function () { window.scrollTo(0, parseInt(backY, 10) || 0); }, 400);
-          });
-        }
-      } catch (e) {}
-    }
     var chat = document.getElementById('pt-chat-log');
     if (chat && !chat.hasAttribute('data-lazy')) start();
   }
