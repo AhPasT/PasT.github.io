@@ -82,9 +82,10 @@
 [data-ptc][data-mode="chat"] .ptc-nick {
   display: block; width: min(230px, 62%); margin: 0 0 10px; padding: 0 2px; height: 26px; line-height: 26px;
   border: 0; border-radius: 0;
+  background: none;
   background-image: linear-gradient(to right, rgba(231,225,213,.26), rgba(231,225,213,.04));
   background-repeat: no-repeat; background-size: 100% 1px; background-position: 0 100%;
-  background: none; color: #cfc7bb; font-size: 11.5px; letter-spacing: .08em;
+  color: #cfc7bb; font-size: 11.5px; letter-spacing: .08em;
 }
 [data-ptc][data-mode="chat"] .ptc-nick::placeholder { color: #5f5951; letter-spacing: .08em; }
 [data-ptc][data-mode="chat"] .ptc-nick:focus {
