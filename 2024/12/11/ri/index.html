@@ -15,7 +15,7 @@
 <meta property="og:description" content="2024 年秋天，“规模到头了”成了圈内最流行的一句话。证据是：GPT-4 之后，下一代模型的提升幅度明显变小；几家大厂在训练集群上烧掉的钱以十亿美元计，换来的榜单分数只涨了几个点。 于是“要换路线了”的呼声起来了。因果推理、世界模型、神经符号、具身智能，每个词都被反复许愿。我想说的是：这些批评大多成立，但它们推出的解决方案，一个都还没到能替代现有路线的程度。 一、“只会模式拟合”这个批评，其实很">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-12-10T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-20T13:26:29.341Z">
+<meta property="article:modified_time" content="2026-12-20T13:29:07.990Z">
 <meta property="article:author" content="PasT.">
 <meta name="twitter:card" content="summary">
   
@@ -200,7 +200,7 @@
 
     </div>
     <div id="toc">
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E2%80%9C%E5%8F%AA%E4%BC%9A%E6%A8%A1%E5%BC%8F%E6%8B%9F%E5%90%88%E2%80%9D%E8%BF%99%E4%B8%AA%E6%89%B9%E8%AF%84%EF%BC%8C%E5%85%B6%E5%AE%9E%E5%BE%88%E5%90%AB%E7%B3%8A"><span class="toc-number">1.</span> <span class="toc-text">一、“只会模式拟合”这个批评，其实很含糊</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%9B%A0%E6%9E%9C%E6%8E%A8%E7%90%86%E8%BF%99%E6%9D%A1%E8%B7%AF%EF%BC%8C%E5%8D%A1%E5%9C%A8%E5%93%AA"><span class="toc-number">2.</span> <span class="toc-text">二、因果推理这条路，卡在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%9C%80%E8%A6%81%E8%AD%A6%E6%83%95%E7%9A%84%E4%B8%8D%E6%98%AF%E6%8A%80%E6%9C%AF%E8%B7%AF%E7%BA%BF%EF%BC%8C%E6%98%AF%E5%8F%99%E4%BA%8B%E6%96%B9%E5%BC%8F"><span class="toc-number">3.</span> <span class="toc-text">三、需要警惕的不是技术路线，是叙事方式</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E2%80%9C%E5%8F%AA%E4%BC%9A%E6%A8%A1%E5%BC%8F%E6%8B%9F%E5%90%88%E2%80%9D%E8%BF%99%E4%B8%AA%E6%89%B9%E8%AF%84%EF%BC%8C%E5%85%B6%E5%AE%9E%E5%BE%88%E5%90%AB%E7%B3%8A"><span class="toc-number">1.</span> <span class="toc-text">一、“只会模式拟合”这个批评，其实很含糊</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%9B%A0%E6%9E%9C%E6%8E%A8%E7%90%86%E8%BF%99%E6%9D%A1%E8%B7%AF%EF%BC%8C%E5%8D%A1%E5%9C%A8%E5%93%AA"><span class="toc-number">2.</span> <span class="toc-text">二、因果推理这条路，卡在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%EF%BC%8C%E8%A7%A3%E5%86%B3%E7%9A%84%E6%98%AF%E5%8F%A6%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="toc-number">3.</span> <span class="toc-text">三、世界模型和具身智能，解决的是另一件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E9%9C%80%E8%A6%81%E8%AD%A6%E6%83%95%E7%9A%84%E4%B8%8D%E6%98%AF%E6%8A%80%E6%9C%AF%E8%B7%AF%E7%BA%BF%EF%BC%8C%E6%98%AF%E5%8F%99%E4%BA%8B%E6%96%B9%E5%BC%8F"><span class="toc-number">4.</span> <span class="toc-text">四、需要警惕的不是技术路线，是叙事方式</span></a></li></ol>
     </div>
   </span>
 </div>
@@ -243,10 +243,15 @@
 <p>精确计数与空间关系。它能把“左边有个人”说对，但问“从这幅图看，第三排第二列是什么”，它经常编。</p>
 <p>时间与因果方向。它擅长描述相关性，不擅长判断“A 导致 B”还是“B 导致 A”，尤其在训练数据里两种说法都出现过的时候。</p>
 <p>这几类的共同点是：它们需要维护一个明确的中间状态，而 Transformer 的前向计算里没有这样一个“工作台”。它每一步都在重新读一遍上下文，没有持久的、可修改的内部表征。这不是“数据不够”能解决的问题。</p>
+<p>举一个我自己试过的例子。我让它算“2024 年 2 月 29 日往后数 100 天是几号、星期几”，它给出 6 月 8 日、星期六，日期对了，星期错了。然后我把题目改成“2024 年 3 月 1 日往后数 99 天”，它连日期也错了。</p>
+<p>这两次错的方式不一样：第一次是尾部的推导错了，第二次是它没有意识到 2024 是闰年、3 月 1 日往前一天是 2 月 29 日。这说明它并不是“不会算”，而是每一步都在重新读题，前面算到哪儿、下一步该用哪个中间结果，它没有存下来。把中间结果写进 prompt 里让它“抄”，准确率就上去了——这也从侧面证明瓶颈在状态，不在知识。</p>
 <h2 id="二、因果推理这条路，卡在哪"><a href="#二、因果推理这条路，卡在哪" class="headerlink" title="二、因果推理这条路，卡在哪"></a>二、因果推理这条路，卡在哪</h2><p>朱迪亚·珀尔的结构因果模型（SCM）在理论上很干净：用有向无环图表示变量之间的因果关系，用 do-演算区分“观察到”和“干预”。问题在于，它需要一张图。</p>
 <p>图从哪来？要么靠领域专家手写（医学、工业场景可行，通用场景不可能），要么从数据里学（因果发现），而因果发现在观察数据上是不适定的——同一批数据可以拟合出多个因果图，除非你能做干预实验或者有额外的假设。</p>
 <p>所以“给大模型加上因果推理”这件事，在工程上目前的做法是混合：让模型调用外部工具（计算器、数据库、模拟器）来承担需要精确状态的部分，模型自己只做“该调用什么”的判断。这不是新路线，是分工。它在具体任务上有效，但它没有回答“模型本身是否理解因果”。</p>
-<h2 id="三、需要警惕的不是技术路线，是叙事方式"><a href="#三、需要警惕的不是技术路线，是叙事方式" class="headerlink" title="三、需要警惕的不是技术路线，是叙事方式"></a>三、需要警惕的不是技术路线，是叙事方式</h2><p>我对这类批评最大的不满，不在技术判断，在它们讲故事的方式：先把现有路线描述成“盲目”，再把自己的方案描述成“本质”，最后用一段伦理呼吁收尾。这套结构在论文摘要里很常见，它的问题是把不确定的东西说成了确定的。</p>
+<h2 id="三、世界模型和具身智能，解决的是另一件事"><a href="#三、世界模型和具身智能，解决的是另一件事" class="headerlink" title="三、世界模型和具身智能，解决的是另一件事"></a>三、世界模型和具身智能，解决的是另一件事</h2><p>这两年最热的另一条路线是“让它有身体”或“让它有世界模型”。代表是视频生成模型开始表现出一些物理常识：物体被遮住会继续存在、球落地会反弹、液体倒出来会铺开。</p>
+<p>但要看清楚这类模型在做什么：它学的是“下一帧长什么样”，而不是“为什么下一帧长这样”。所以在常见场景里它对得惊人，在反直觉场景里错得也惊人——比如永动机式的装置、倒放的水流、违反守恒的碰撞。它能生成，不等于它能推理；能和物理引擎对接，也不等于模型内部有了物理。</p>
+<p>具身智能的价值在另一个地方：它提供了闭环。机器人推一下杯子，杯子倒了，这个反馈是真实的、不可伪造的，模型可以从中学到“我的动作和结果之间的对应”。这在纯文本数据里是没有的。所以这条线可能真的有增量，但它的进展速度取决于硬件成本和在真实环境里试错的次数，不取决于论文数量。</p>
+<h2 id="四、需要警惕的不是技术路线，是叙事方式"><a href="#四、需要警惕的不是技术路线，是叙事方式" class="headerlink" title="四、需要警惕的不是技术路线，是叙事方式"></a>四、需要警惕的不是技术路线，是叙事方式</h2><p>我对这类批评最大的不满，不在技术判断，在它们讲故事的方式：先把现有路线描述成“盲目”，再把自己的方案描述成“本质”，最后用一段伦理呼吁收尾。这套结构在论文摘要里很常见，它的问题是把不确定的东西说成了确定的。</p>
 <p>真实的状况更朴素：大模型在“能规模化的任务”上已经吃掉了大部分红利，剩下的是那些难以规模化、需要精确状态、需要多步验证的任务。要继续往前走，需要的是更好用的工具链（验证器、检索、执行环境），不一定是更聪明的网络结构。</p>
 <p>至于通用人工智能什么时候来，我的判断是：不知道，而且现在所有给出时间表的人，都没有比掷硬币更好的依据。这不是悲观，是把“不知道”说出来而已。</p>
 
@@ -274,7 +279,7 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E2%80%9C%E5%8F%AA%E4%BC%9A%E6%A8%A1%E5%BC%8F%E6%8B%9F%E5%90%88%E2%80%9D%E8%BF%99%E4%B8%AA%E6%89%B9%E8%AF%84%EF%BC%8C%E5%85%B6%E5%AE%9E%E5%BE%88%E5%90%AB%E7%B3%8A"><span class="toc-number">1.</span> <span class="toc-text">一、“只会模式拟合”这个批评，其实很含糊</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%9B%A0%E6%9E%9C%E6%8E%A8%E7%90%86%E8%BF%99%E6%9D%A1%E8%B7%AF%EF%BC%8C%E5%8D%A1%E5%9C%A8%E5%93%AA"><span class="toc-number">2.</span> <span class="toc-text">二、因果推理这条路，卡在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%9C%80%E8%A6%81%E8%AD%A6%E6%83%95%E7%9A%84%E4%B8%8D%E6%98%AF%E6%8A%80%E6%9C%AF%E8%B7%AF%E7%BA%BF%EF%BC%8C%E6%98%AF%E5%8F%99%E4%BA%8B%E6%96%B9%E5%BC%8F"><span class="toc-number">3.</span> <span class="toc-text">三、需要警惕的不是技术路线，是叙事方式</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E2%80%9C%E5%8F%AA%E4%BC%9A%E6%A8%A1%E5%BC%8F%E6%8B%9F%E5%90%88%E2%80%9D%E8%BF%99%E4%B8%AA%E6%89%B9%E8%AF%84%EF%BC%8C%E5%85%B6%E5%AE%9E%E5%BE%88%E5%90%AB%E7%B3%8A"><span class="toc-number">1.</span> <span class="toc-text">一、“只会模式拟合”这个批评，其实很含糊</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%9B%A0%E6%9E%9C%E6%8E%A8%E7%90%86%E8%BF%99%E6%9D%A1%E8%B7%AF%EF%BC%8C%E5%8D%A1%E5%9C%A8%E5%93%AA"><span class="toc-number">2.</span> <span class="toc-text">二、因果推理这条路，卡在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%EF%BC%8C%E8%A7%A3%E5%86%B3%E7%9A%84%E6%98%AF%E5%8F%A6%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="toc-number">3.</span> <span class="toc-text">三、世界模型和具身智能，解决的是另一件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E9%9C%80%E8%A6%81%E8%AD%A6%E6%83%95%E7%9A%84%E4%B8%8D%E6%98%AF%E6%8A%80%E6%9C%AF%E8%B7%AF%E7%BA%BF%EF%BC%8C%E6%98%AF%E5%8F%99%E4%BA%8B%E6%96%B9%E5%BC%8F"><span class="toc-number">4.</span> <span class="toc-text">四、需要警惕的不是技术路线，是叙事方式</span></a></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
