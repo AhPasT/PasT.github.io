@@ -47,6 +47,7 @@
   tbody.v tr{cursor:pointer}
   tbody.v tr:hover td{background:rgba(0,0,0,.02)}
   .tm{font:12px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);white-space:nowrap}
+  .tm .d{display:block}
   .ttl{font-size:14.5px;line-height:1.5;word-break:break-word}
   .pg{font:11px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);word-break:break-all;margin-top:2px}
   .dw{font:15px/1.3 "SF Mono",Menlo,monospace;white-space:nowrap}
@@ -97,33 +98,34 @@
     .sum b{font-size:19px}
     .sum .k{font-size:12.5px}
     .sum .alt{display:block;margin-top:4px}
-    .sum>div:last-child{margin-top:12px}
-    .spk{width:150px}
-    .spkcap{text-align:left;margin-top:5px}
-    .bar{gap:7px;margin-bottom:10px}
-    .bar>button{order:4;padding:6px 10px;font-size:12px}
-    .bar input[type=search]{min-width:100%;order:3}
+    .sum>div:last-child{margin-top:10px}
+    .spk{display:none}
+    .spkcap{text-align:left;margin-top:0;font-size:10px}
+    .bar{gap:7px;margin-bottom:12px}
+    .bar>button{order:2;padding:0 11px;height:29px;font-size:12px}
+    .bar input[type=search]{min-width:100%;order:3;height:36px;font-size:13.5px}
     .seg button{height:29px;padding:0 9px;font-size:12px}
     .cols{grid-template-columns:1fr 1fr;gap:18px}
-    table,tbody,tr,td{display:block}
+    table,tbody{display:block}
     thead{display:none}
-    tbody.v tr{display:flex;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 34px 13px 0;position:relative}
-    tbody.v td{border:0;padding:0}
-    td.tm{order:1;flex:0 0 auto;font-size:11px;color:var(--soft);margin:0 12px 0 0;white-space:nowrap}
-    td.dwcell{order:2;flex:0 0 auto;font-size:12px;color:var(--soft)}
+    tbody.v tr{display:block;border-bottom:1px solid var(--line);padding:13px 36px 14px 0;position:relative}
+    tbody.v td{border:0;padding:0;display:inline}
+    td.tm{font-size:11px;color:var(--soft);white-space:nowrap;margin-right:10px}
+    .tm .d{display:inline;margin-right:4px}
+    td.dwcell{font-size:11.5px;color:var(--soft)}
     td.dwcell.nowd{display:none}
-    td.dwcell .dw{font-size:12px}
-    td.dwcell .dw small{font-size:10px}
+    td.dwcell .dw{font-size:11.5px}
+    td.dwcell .dw small{font-size:9.5px}
     td.dwcell .dwbar{display:none}
-    tbody.v td:nth-child(2){order:3;flex:0 0 100%;margin-top:3px}
-    .ttl{font-size:14px;line-height:1.45}
-    .pg{font-size:10px;margin-top:2px;color:#a79d8f}
-    td.eq{order:4;flex:0 0 auto;margin-top:6px;font-size:11.5px}
-    td.eq .mod{font-size:11.5px}
-    td.eq .mod:after{content:" ·";color:var(--soft)}
-    td.eq .dev{display:inline;margin:0;font-size:11px}
-    td.loc{order:5;flex:0 0 auto;margin:6px 0 0 10px;font-size:11.5px;color:var(--soft)}
-    td.act{position:absolute;right:0;top:11px;width:auto}
+    tbody.v td:nth-child(2){display:block;margin-top:5px}
+    .ttl{font-size:14.5px;line-height:1.45}
+    .pg{font-size:10px;margin-top:3px;color:#a79d8f}
+    td.eq{display:block;margin-top:6px;font-size:11.5px;color:#6f665c}
+    td.eq .mod{display:inline;font-size:11.5px}
+    td.eq .mod:after{content:" ·";color:var(--soft);margin-right:4px}
+    td.eq .dev{display:inline;margin:0;font-size:11px;color:var(--soft)}
+    td.loc{font-size:11.5px;color:var(--soft);margin-left:6px}
+    td.act{position:absolute;right:0;top:12px;width:auto;display:block}
     td.act .del{padding:2px 5px;font-size:11px;line-height:1.3}
     .pager{font-size:12px}
   }
@@ -300,7 +302,7 @@
         var clock=pad(dd.getHours())+':'+pad(dd.getMinutes());
         var tr=document.createElement('tr');
         tr.innerHTML=
-          '<td class="tm">'+(showDay?day+'<br>':'')+clock+'</td>'+
+          '<td class="tm">'+(showDay?'<span class="d">'+day+'</span>':'')+'<span class="c">'+clock+'</span></td>'+
           '<td>'+(rawT?'<div class="ttl">'+esc(rawT)+'</div>':'')+'<div class="pg">'+esc(dec(it.path))+'</div></td>'+
           '<td class="dwcell'+(it.dwell?'':' nowd')+'"><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'—')+'</div>'+
             (it.dwell?'<div class="dwbar"><i style="width:'+Math.max(4,Math.round(it.dwell/maxD*100))+'%"></i></div>':'')+'</td>'+
