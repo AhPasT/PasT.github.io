@@ -201,10 +201,23 @@
       if (!roots[i].__ptc) { roots[i].__ptc = true; mount(roots[i]); }
     }
   }
+  window.__ptcBoot = boot;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   window.addEventListener('pageshow', function (e) { if (e.persisted) boot(); });
+
+  /* 站内换页走的是软跳转：只换主体 innerHTML，外部脚本不会重跑，
+     所以这里盯着 DOM 变化补挂，否则从首页点进文章就没有评论区 */
+  document.addEventListener('pt:navigated', function () { setTimeout(boot, 0); });
+  window.addEventListener('popstate', function () { setTimeout(boot, 80); });
+  if (window.MutationObserver) {
+    var mt = null;
+    new MutationObserver(function () {
+      clearTimeout(mt);
+      mt = setTimeout(boot, 60);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
 })();
 
 
