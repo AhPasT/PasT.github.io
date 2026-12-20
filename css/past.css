@@ -1351,3 +1351,14 @@ body.pt-post #valine-comment{margin:24px 0 0!important;}
   body.pt-post{padding-bottom:56px!important;}
   body.pt-post #footer{padding-bottom:18px!important;margin-top:16px!important;}
 }
+
+/* ④ 树洞与评论区：摘下多余控件（markdown 开关、图片按钮） */
+#pt-chat-log .vicon{display:none!important;}
+#pt-chat-log .vedit .vrow:first-child{display:none!important;}
+body.pt-post #valine-comment .vctrl .vemoji-btn,
+body.pt-post #valine-comment .vctrl .vpreview-btn{opacity:.55;}
+
+/* ⑤ 手机文章页：固定条 65px，正文让位 72px，滚到底页脚整行露出 */
+@media (max-width:980px){
+  body.pt-post{padding-bottom:72px!important;}
+}

@@ -57,11 +57,24 @@
         avatar: 'monsterid',
         visitor: true,
         recordIP: false,
-        pageSize: 20,
-        requiredFields: ['nick']
+        pageSize: 20
       });
     }
 
+    /* 提交前补位：昵称空就记「匿名」，邮箱空就填占位地址，
+       免得人只写一句话却被必填校验拦下来 */
+    function padForm(root, name, mail) {
+      if (!root) return;
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.vsubmit');
+        if (!b) return;
+        var n = root.querySelector('.vnick');
+        var m = root.querySelector('.vmail');
+        if (n && !n.value.trim()) n.value = name;
+        if (m && !m.value.trim()) m.value = mail;
+      }, true);
+    }
+    padForm(post, '匿名', 'reader@ahpast.top');
     /* 树洞：所有人共用 /shudong 这一条记录 */
     var chat = document.getElementById('pt-chat-log');
     if (chat) {
@@ -74,12 +87,16 @@
         avatar: 'mp',
         pageSize: 300,
         recordIP: false,
-        requiredFields: ['nick'],
         visitor: false
       });
       document.documentElement.classList.add('pt-chat-ready');
+      /* 不用署名：昵称预填一个「无名」，邮箱藏在输入框里占位，
+         这样 Valine 的必填校验能过，人只看得见一个输入框 */
       var nick = chat.querySelector('.vnick');
-      if (nick) { nick.placeholder = '怎么称呼（可留空）'; }
+      if (nick) { nick.value = '无名'; nick.placeholder = '怎么称呼（可留空）'; }
+      var mail = chat.querySelector('.vmail');
+      if (mail) { mail.value = 'shudong@ahpast.top'; }
+      padForm(chat, '无名', 'shudong@ahpast.top');
       var log = chat;
       var stick = function () { try { log.scrollTop = log.scrollHeight; } catch (e) {} };
       setTimeout(stick, 600);
