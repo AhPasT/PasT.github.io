@@ -166,10 +166,20 @@
     }, 2500);
   }
 
+  /* av-min.js 也放本地并先加载：Valine 是点「提交」时才去 CDN 拉这个 SDK 的，
+     拉不动就卡成「按钮灰了、消息没出去」。 */
+  function loadAV(cb) {
+    if (window.AV) return cb();
+    var s = document.createElement('script');
+    s.src = '/js/av-min.js'; s.async = true;
+    s.onload = cb; s.onerror = cb;
+    document.head.appendChild(s);
+  }
+
   function start() {
     if (started) return;
     started = true;
-    js(0);
+    loadAV(function () { js(0); });
   }
 
   window.ptComments = { start: start, pad: pad };
