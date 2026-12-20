@@ -1492,3 +1492,8 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   .post .meta .pt-mstats{letter-spacing:.04em;}
   .post .meta .pt-mstats i{margin:0 .42em;}
 }
+
+.post .meta .pt-mstats{margin-left:16px;}
+@media (max-width:640px){
+  .post .meta .pt-mstats{margin-left:10px;}
+}
