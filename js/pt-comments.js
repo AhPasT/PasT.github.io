@@ -171,8 +171,9 @@
     }
 
     /* 文章页：Valine 存成功了却不往上插卡片（1.4.14 这个版本的老毛病），
-       干脆存完原地刷一次，位置照旧，人看到的就是刚发的那条。 */
-    if (post) {
+       干脆存完原地刷一次，位置照旧，人看到的就是刚发的那条。
+       树洞没有 #valine-comment，也得挂上这个钩子，只是那里不刷页。 */
+    if (post || document.getElementById('pt-chat-log')) {
       try {
         var P = window.AV && window.AV.Object && window.AV.Object.prototype;
         if (P && !P.__ptReload) {
