@@ -92,7 +92,8 @@
               '6b2782714cfcf85465705559', '6b278269c7327336819d24aa',
               '6b2782474cfcf854657054c4', '6b2774b0ba190177fd764d21',
               '6b27749bba190177fd764d0e', '6b276e78c7327336819d09e3',
-              '6b276c5237090277efb97b0c', '6b276c68bb86b3464ec9e937'];
+              '6b276c5237090277efb97b0c', '6b276c68bb86b3464ec9e937',
+              '6b278479bb86b3464eca066e'];
   var swept = 0;
   function sweep(root) {
     if (!root) return;
