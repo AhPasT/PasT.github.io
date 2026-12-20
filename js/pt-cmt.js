@@ -56,6 +56,16 @@
       var b = scrollBox();
       b.scrollTop = b.scrollHeight;
     }
+    // 字体与换行回流会在落位后再长一截，补几次，确保最后一条露出来
+    function toBottomSoon() {
+      toBottom();
+      requestAnimationFrame(toBottom);
+      setTimeout(toBottom, 120);
+      setTimeout(toBottom, 420);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { toBottom(); }).catch(function () {});
+      }
+    }
 
     var head = el('div', 'ptc-head');
     var title = el('span', 'ptc-title', mode === 'chat' ? '' : '评论');
@@ -137,7 +147,7 @@
       num.textContent = n ? n + (mode === 'chat' ? '' : ' 条') : '';
       empty.style.display = items.length ? 'none' : 'block';
       if (!items.length && !empty.onclick) empty.textContent = emptyBase;
-      if (mode === 'chat' && stick) setTimeout(toBottom, 30);
+      if (mode === 'chat' && stick) setTimeout(toBottomSoon, 30);
     }
 
     function load(quiet) {
@@ -174,7 +184,7 @@
         if (mode === 'chat') {
           state.items.unshift(item);
           paint(state.items, d.count);
-          toBottom();
+          toBottomSoon();
         } else {
           var card = renderItem(item);
           list.insertBefore(card, list.firstChild);
