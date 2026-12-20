@@ -50,6 +50,7 @@
   margin: 0; padding: 22px 22px 26px;
   overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+  scrollbar-color: rgba(231,225,213,.16) transparent;
 }
 [data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar { width: 4px; }
 [data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); }
@@ -81,11 +82,16 @@
 }
 [data-ptc][data-mode="chat"] .ptc-nick {
   display: block; width: min(230px, 62%); margin: 0 0 10px; padding: 0 2px; height: 26px; line-height: 26px;
-  border: 0; border-bottom: 1px dashed rgba(231,225,213,.1); border-radius: 0;
+  border: 0; border-radius: 0;
+  background-image: linear-gradient(to right, rgba(231,225,213,.18), rgba(231,225,213,0));
+  background-repeat: no-repeat; background-size: 100% 1px; background-position: 0 100%;
   background: none; color: #cfc7bb; font-size: 11.5px; letter-spacing: .08em;
 }
 [data-ptc][data-mode="chat"] .ptc-nick::placeholder { color: #5f5951; letter-spacing: .08em; }
-[data-ptc][data-mode="chat"] .ptc-nick:focus { border-bottom-color: rgba(180,68,44,.55); color: #e8e2d9; }
+[data-ptc][data-mode="chat"] .ptc-nick:focus {
+  background-image: linear-gradient(to right, rgba(180,68,44,.6), rgba(180,68,44,0));
+  color: #e8e2d9;
+}
 [data-ptc][data-mode="chat"] .ptc-body {
   display: block; width: 100%; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
   border-radius: 2px; color: #e8e2d9; padding: 12px 14px; min-height: 68px; max-height: 30vh;
