@@ -414,14 +414,25 @@
   }
 
   /* 换页后重跑皮肤：past.js 已在自身里做了幂等处理（不再建第二个顶栏） */
+  var SKIN_SRC = '/js/past.js?v=3';
+  function trimBars() {
+    var bars = [].slice.call(document.querySelectorAll('.pt-bar'));
+    if (bars.length < 2) return;
+    var keep = null, i;
+    for (i = 0; i < bars.length; i++) { if (bars[i].querySelector('.pt-prog')) { keep = bars[i]; break; } }
+    if (!keep) keep = bars[bars.length - 1];
+    for (i = 0; i < bars.length; i++) {
+      if (bars[i] !== keep && bars[i].parentNode) bars[i].parentNode.removeChild(bars[i]);
+    }
+  }
   function reloadSkin() {
     var old = document.querySelector('script[data-pt-skin]');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var s = document.createElement('script');
-    s.src = '/js/past.js';
+    s.src = SKIN_SRC;
     s.setAttribute('data-pt-skin', '1');
-    s.onload = function () { navHighlight(location.pathname); ensureBar(); ui(); };
-    s.onerror = function () {};
+    s.onload = function () { trimBars(); navHighlight(location.pathname); ensureBar(); ui(); };
+    s.onerror = function () { trimBars(); ensureBar(); ui(); };
     (document.body || document.documentElement).appendChild(s);
   }
 
