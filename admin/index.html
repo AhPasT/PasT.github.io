@@ -204,12 +204,12 @@
 
   /* ---------------- 访问 ---------------- */
   function rank(el, arr, fmtKey, fmtVal){
-    var max=Math.max.apply(null, arr.map(function(x){ return x.c; }).concat([1]));
-    el.innerHTML=arr.length?arr.map(function(x){
-      var k=esc(fmtKey?fmtKey(x):x.k);
+    if(!arr||!arr.length){ el.innerHTML='<li><span class="k">还没有记录</span></li>'; return; }
+    el.innerHTML=arr.map(function(x){
+      var k=esc(fmtKey?fmtKey(x):(x.k==null?'未知':x.k));
       var v=fmtVal?fmtVal(x):x.c;
       return '<li><span class="k">'+k+'</span><em>'+v+'</em></li>';
-    }).join(''):'<li><span class="k">还没有记录</span></li>';
+    }).join('');
   }
 
   function loadVStats(){
@@ -223,11 +223,10 @@
         '<div class="stat"><b>'+d.pvWeek+'</b><span>近七日浏览</span></div>'+
         '<div class="stat"><b>'+d.pvAll+'</b><span>累计浏览</span></div>';
 
-      var f=function(k){ return k||'未知'; };
-      rank($('#r-device'), d.device, f);
-      rank($('#r-os'), d.os.slice(0,6), f);
-      rank($('#r-browser'), d.browser.slice(0,5), f);
-      rank($('#r-city'), d.city.slice(0,6), f);
+      rank($('#r-device'), d.device);
+      rank($('#r-os'), d.os.slice(0,6));
+      rank($('#r-browser'), d.browser.slice(0,5));
+      rank($('#r-city'), d.city.slice(0,6));
       rank($('#r-ref'), d.ref.slice(0,4), function(x){ return String(x.k||'').replace(/^https?:\/\//,'').slice(0,24); });
       rank($('#r-pages'), d.pages.slice(0,8), function(x){
         var t=x.t||dec(x.k)||'';
@@ -237,10 +236,10 @@
       var days=d.days||[];
       var max=Math.max.apply(null, days.map(function(x){ return x.c; }).concat([1]));
       $('#spark').innerHTML=days.map(function(x){
-        var h=Math.max(3,Math.round(x.c/max*60));
+        var h=Math.max(4,Math.round(x.c/max*58));
         return '<i class="'+(x.c===max&&max>2?'hi':'')+'" style="height:'+h+'px" title="'+x.d+'：'+x.c+' 次 / '+x.u+' 人"></i>';
       }).join('');
-      $('#sparkx').innerHTML=days.map(function(x){ return '<span>'+String(x.d||'').slice(5)+'</span>'; }).join('');
+      $('#sparkx').innerHTML=days.map(function(x,i){ return '<span>'+(i%2===0?String(x.d||'').slice(5):'')+'</span>'; }).join('');
 
       var hrs=d.hours||[];
       var map={}; hrs.forEach(function(x){ map[x.h]=x.c; });
@@ -248,10 +247,12 @@
       var cells=[];
       for(var i=0;i<24;i++){
         var c=map[i]||0;
-        cells.push('<i class="'+(c===hmax&&hmax>2?'hi':'')+'" style="height:'+Math.max(3,Math.round(c/hmax*60))+'px" title="'+i+' 点：'+c+' 次"></i>');
+        cells.push('<i class="'+(c===hmax&&hmax>2?'hi':'')+'" style="height:'+Math.max(4,Math.round(c/hmax*58))+'px" title="'+i+' 点：'+c+' 次"></i>');
       }
       $('#hspark').innerHTML=cells.join('');
-      $('#hsparkx').innerHTML=[0,6,12,18,23].map(function(h){ return '<span style="flex:3">'+String(h).padStart(2,'0')+'</span>'; }).join('<span style="flex:3"></span>');
+      $('#hsparkx').innerHTML=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(function(h){
+        return '<span>'+(h%6===0?String(h).padStart(2,'0'):'')+'</span>';
+      }).join('');
     });
   }
 
