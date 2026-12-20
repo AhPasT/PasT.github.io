@@ -40,6 +40,11 @@
 
     /* 聊天区外面还有一层滚动容器，滚要滚那一层 */
     function scrollBox() {
+      /* 树洞：滚的是列表自己，不在祖先上 */
+      if (mode === 'chat') {
+        var self = root.querySelector('.ptc-list');
+        if (self) return self;
+      }
       var p = root.parentElement;
       while (p && p !== document.body) {
         var cs = getComputedStyle(p);
