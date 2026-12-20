@@ -15,7 +15,7 @@
 <meta property="og:description" content="这篇文章想写的不是“怎么翻”，而是“为什么翻不过去”——审查系统到底在哪几层工作，代理技术为什么每隔一两年就要换一代。 先说明一点：在中国大陆，未经批准搭建或提供跨境代理服务是有明确法律后果的，《计算机信息网络国际联网管理暂行规定》禁止擅自建立或使用其他信道进行国际联网，实务中既有行政处罚案例，也有以非法经营、提供侵入计算机信息系统程序工具入罪的判例。下面讨论的是技术原理和公开研究，不构成操作建议">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-05-25T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-20T13:26:29.355Z">
+<meta property="article:modified_time" content="2026-12-20T13:35:51.534Z">
 <meta property="article:author" content="PasT.">
 <meta name="twitter:card" content="summary">
   
@@ -200,7 +200,7 @@
 
     </div>
     <div id="toc">
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%AE%A1%E6%9F%A5%E7%9A%84%E5%9B%9B%E5%B1%82%E7%BB%93%E6%9E%84"><span class="toc-number">1.</span> <span class="toc-text">一、审查的四层结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%94%BB%E9%98%B2%E7%9A%84%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5"><span class="toc-number">2.</span> <span class="toc-text">二、攻防的四个阶段</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E5%85%8D%E8%B4%B9%E7%9A%84%E2%80%9D%E6%9C%80%E5%8D%B1%E9%99%A9"><span class="toc-number">3.</span> <span class="toc-text">三、为什么“免费的”最危险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%88%91%E8%87%AA%E5%B7%B1%E7%9A%84%E5%88%A4%E6%96%AD"><span class="toc-number">4.</span> <span class="toc-text">四、我自己的判断</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%AE%A1%E6%9F%A5%E7%9A%84%E5%9B%9B%E5%B1%82%E7%BB%93%E6%9E%84"><span class="toc-number">1.</span> <span class="toc-text">一、审查的四层结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%94%BB%E9%98%B2%E7%9A%84%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5"><span class="toc-number">2.</span> <span class="toc-text">二、攻防的四个阶段</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%BC%81%E4%B8%9A%E8%BF%99%E6%9D%A1%E7%BA%BF%E5%85%B6%E5%AE%9E%E5%8F%A6%E6%9C%89%E8%A7%A3%E6%B3%95"><span class="toc-number">3.</span> <span class="toc-text">三、企业这条线其实另有解法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E6%8D%A2%E4%B8%AA%E5%8D%8F%E8%AE%AE%E2%80%9D%E8%A7%A3%E5%86%B3%E4%B8%8D%E4%BA%86%E9%97%AE%E9%A2%98"><span class="toc-number">4.</span> <span class="toc-text">四、为什么“换个协议”解决不了问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E5%85%8D%E8%B4%B9%E7%9A%84%E2%80%9D%E6%9C%80%E5%8D%B1%E9%99%A9"><span class="toc-number">5.</span> <span class="toc-text">五、为什么“免费的”最危险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%88%91%E8%87%AA%E5%B7%B1%E7%9A%84%E5%88%A4%E6%96%AD"><span class="toc-number">6.</span> <span class="toc-text">六、我自己的判断</span></a></li></ol>
     </div>
   </span>
 </div>
@@ -245,11 +245,18 @@
 <p>第三阶段是混淆。obfs4 这类方案把流量伪装成随机字节，试图让审查无法判断“这是什么协议”。问题在于“随机”本身也是一种特征——正常网络流量极少是纯随机的，熵值分析就能筛出来。</p>
 <p>第四阶段是“伪装成正常流量”。这一代的核心思路是不创造新协议，寄生在已有的、合法的协议上：把代理流量塞进标准 TLS 连接里，前面是真的 TLS 握手、真的证书，只有应用层数据是代理。Trojan、VLESS + Reality 都属于这个思路，Reality 更进一步——它直接借用目标网站的真实 TLS 握手特征，让主动探测的服务器看到的是一个真实站点的回应。</p>
 <p>这条路线走到今天，审查方的应对也在变：从“识别协议”变成“识别行为模式”（连接时长分布、上下行比例、并发数），以及“大流量长期连接的统计特征”。所以现在没有任何一个方案可以承诺长期可用，工程上的做法是轮换和冗余。</p>
-<h2 id="三、为什么“免费的”最危险"><a href="#三、为什么“免费的”最危险" class="headerlink" title="三、为什么“免费的”最危险"></a>三、为什么“免费的”最危险</h2><p>免费节点在这件事上有两个具体风险，和“审查”无关：</p>
+<h2 id="三、企业这条线其实另有解法"><a href="#三、企业这条线其实另有解法" class="headerlink" title="三、企业这条线其实另有解法"></a>三、企业这条线其实另有解法</h2><p>多数人对”翻墙”的想象是个人翻新闻、翻视频。但真实需求里占比更大的一块是跨境办公：外贸用 Gmail、设计用 Figma、研发拉 GitHub 和 npm、财务对账要连海外 ERP。</p>
+<p>这类需求有一个和上面完全不同的解法：合规的跨境专线。运营商有 IPLC、MPLS VPN 这类点到点专线，云厂商有跨境加速（比如阿里云、腾讯云的全球加速产品），它们走的是备案过的国际出入口，价格按带宽算，一个月几千到几万元。</p>
+<p>贵，但三个好处是个人方案给不了的：稳定（不随审查策略波动）、可审计（出了事能查日志、能划责任）、合法（有合同，有发票）。一个几十人的公司如果为了省这笔钱让全员用机场，风险不是”被封”，是数据合规和劳动合同上的责任。</p>
+<p>顺带说一件事：很多机场自己也在用专线，只是把一条专线切成几百份卖出去，本质上是转租。所以它的稳定性取决于上家，也取决于这条线有没有被盯上。</p>
+<h2 id="四、为什么“换个协议”解决不了问题"><a href="#四、为什么“换个协议”解决不了问题" class="headerlink" title="四、为什么“换个协议”解决不了问题"></a>四、为什么“换个协议”解决不了问题</h2><p>一个常见的误解是：只要协议足够新、足够像正常流量，就能一直用。这个判断忽略了一点——审查并不需要知道你用的是什么协议，它只需要判断”这条连接像不像正常用户”。</p>
+<p>可用的信号很多：连接持续几小时不断、上下行比例接近 1:1、同一 IP 上几百个连接来自同一个 ASN、TLS 握手里的扩展字段组合不在任何主流浏览器的分布里。这些都不涉及解密，纯靠流量统计就能筛。</p>
+<p>HTTP&#x2F;3 和 QUIC 普及之后，情况更复杂：QUIC 把传输层加密了，审查无法看 TCP 头，但它可以选择直接丢弃 UDP 443，逼客户端回退到 TCP——代价是误伤所有正常用 HTTP&#x2F;3 的网站，所以这条路它用得很克制。这也是为什么大规模阻断通常表现为”变慢、丢包、间歇性重置”，而不是彻底断掉：彻底断的成本太高。</p>
+<h2 id="五、为什么“免费的”最危险"><a href="#五、为什么“免费的”最危险" class="headerlink" title="五、为什么“免费的”最危险"></a>五、为什么“免费的”最危险</h2><p>免费节点在这件事上有两个具体风险，和“审查”无关：</p>
 <p>一是中间人。代理软件如果在本地没有做证书校验，或者节点运营方自己就是中间人，你的 HTTPS 可以被解开——这在公共 WiFi、来路不明的“加速器”上都有实测案例。</p>
 <p>二是流量留存。你不知道那台服务器记了什么。有些人用它登录邮箱、办公系统，等于把凭据交给了一个不认识的人。</p>
 <p>这两条比“被封”严重得多。</p>
-<h2 id="四、我自己的判断"><a href="#四、我自己的判断" class="headerlink" title="四、我自己的判断"></a>四、我自己的判断</h2><p>这件事的本质是成本对抗。审查方的成本是带宽、算力和误伤率（封得太狠会伤到正常业务）；绕过的成本是维护节点、跟进协议变化、承担法律风险。双方都没有“彻底赢”的可能，长期状态是拉锯。</p>
+<h2 id="六、我自己的判断"><a href="#六、我自己的判断" class="headerlink" title="六、我自己的判断"></a>六、我自己的判断</h2><p>这件事的本质是成本对抗。审查方的成本是带宽、算力和误伤率（封得太狠会伤到正常业务）；绕过的成本是维护节点、跟进协议变化、承担法律风险。双方都没有“彻底赢”的可能，长期状态是拉锯。</p>
 <p>对普通人来说，值得记住的是三件事：技术上没有一劳永逸的方案；法律风险是真实的，不是理论上的；以及，真正需要保护的往往不是“能不能访问某个网站”，而是你的账号凭据和通信内容——后者在任何网络环境里都值得单独对待。</p>
 
   </div>
@@ -276,7 +283,7 @@
     </div>
 
     <div id="toc-footer" style="display: none">
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%AE%A1%E6%9F%A5%E7%9A%84%E5%9B%9B%E5%B1%82%E7%BB%93%E6%9E%84"><span class="toc-number">1.</span> <span class="toc-text">一、审查的四层结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%94%BB%E9%98%B2%E7%9A%84%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5"><span class="toc-number">2.</span> <span class="toc-text">二、攻防的四个阶段</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E5%85%8D%E8%B4%B9%E7%9A%84%E2%80%9D%E6%9C%80%E5%8D%B1%E9%99%A9"><span class="toc-number">3.</span> <span class="toc-text">三、为什么“免费的”最危险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%88%91%E8%87%AA%E5%B7%B1%E7%9A%84%E5%88%A4%E6%96%AD"><span class="toc-number">4.</span> <span class="toc-text">四、我自己的判断</span></a></li></ol>
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%AE%A1%E6%9F%A5%E7%9A%84%E5%9B%9B%E5%B1%82%E7%BB%93%E6%9E%84"><span class="toc-number">1.</span> <span class="toc-text">一、审查的四层结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%94%BB%E9%98%B2%E7%9A%84%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5"><span class="toc-number">2.</span> <span class="toc-text">二、攻防的四个阶段</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%BC%81%E4%B8%9A%E8%BF%99%E6%9D%A1%E7%BA%BF%E5%85%B6%E5%AE%9E%E5%8F%A6%E6%9C%89%E8%A7%A3%E6%B3%95"><span class="toc-number">3.</span> <span class="toc-text">三、企业这条线其实另有解法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E6%8D%A2%E4%B8%AA%E5%8D%8F%E8%AE%AE%E2%80%9D%E8%A7%A3%E5%86%B3%E4%B8%8D%E4%BA%86%E9%97%AE%E9%A2%98"><span class="toc-number">4.</span> <span class="toc-text">四、为什么“换个协议”解决不了问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9C%E5%85%8D%E8%B4%B9%E7%9A%84%E2%80%9D%E6%9C%80%E5%8D%B1%E9%99%A9"><span class="toc-number">5.</span> <span class="toc-text">五、为什么“免费的”最危险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%88%91%E8%87%AA%E5%B7%B1%E7%9A%84%E5%88%A4%E6%96%AD"><span class="toc-number">6.</span> <span class="toc-text">六、我自己的判断</span></a></li></ol>
     </div>
 
     <div id="share-footer" style="display: none">
