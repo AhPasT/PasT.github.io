@@ -82,7 +82,11 @@
   /* 早先调试留下的几条测试留言（含我自己的），从列表里剔掉并把计数改回去。
      只是前端不显示，数据还在 LeanCloud，要彻底删得进后台。 */
   var JUNK = ['6b276ba037090277efb97a48', '6b276af3fbd32e67653e5ae2',
-              '6b276ad0fbd32e67653e5ac9', '6b276a214cfcf854657035b1'];
+              '6b276ad0fbd32e67653e5ac9', '6b276a214cfcf854657035b1',
+              '6b276f4d4cfcf85465703c00', '6b276f21c7327336819d0a92',
+              '6b276efc4cfcf85465703bae', '6b276ed5c7327336819d0a43',
+              '6b276e43c7327336819d09a3', '6b276d879b588500879c156d',
+              '6b276d549b588500879c153a'];
   var swept = 0;
   function sweep(root) {
     if (!root) return;
@@ -121,6 +125,34 @@
       setTimeout(function () { sweep(post); }, 1200);
     }
 
+    /* 文章页：Valine 存成功了却不往上插卡片（1.4.14 这个版本的老毛病），
+       干脆存完原地刷一次，位置照旧，人看到的就是刚发的那条。 */
+    if (post) {
+      try {
+        var P = window.AV && window.AV.Object && window.AV.Object.prototype;
+        if (P && !P.__ptReload) {
+          var origSave = P.save;
+          P.save = function () {
+            var self = this;
+            return origSave.apply(this, arguments).then(function (r) {
+              if (self.className === 'Comment') {
+                try { sessionStorage.setItem('pt-back-y', String(window.scrollY || 0)); } catch (e) {}
+                setTimeout(function () { location.reload(); }, 300);
+              }
+              return r;
+            });
+          };
+          P.__ptReload = true;
+        }
+        var backY = sessionStorage.getItem('pt-back-y');
+        if (backY) {
+          sessionStorage.removeItem('pt-back-y');
+          window.addEventListener('load', function () {
+            setTimeout(function () { window.scrollTo(0, parseInt(backY, 10) || 0); }, 400);
+          });
+        }
+      } catch (e) {}
+    }
     var chat = document.getElementById('pt-chat-log');
     if (chat) {
       new Valine({
@@ -191,6 +223,34 @@
 
   function auto() {
     if (document.getElementById('valine-comment')) start();
+    /* 文章页：Valine 存成功了却不往上插卡片（1.4.14 这个版本的老毛病），
+       干脆存完原地刷一次，位置照旧，人看到的就是刚发的那条。 */
+    if (post) {
+      try {
+        var P = window.AV && window.AV.Object && window.AV.Object.prototype;
+        if (P && !P.__ptReload) {
+          var origSave = P.save;
+          P.save = function () {
+            var self = this;
+            return origSave.apply(this, arguments).then(function (r) {
+              if (self.className === 'Comment') {
+                try { sessionStorage.setItem('pt-back-y', String(window.scrollY || 0)); } catch (e) {}
+                setTimeout(function () { location.reload(); }, 300);
+              }
+              return r;
+            });
+          };
+          P.__ptReload = true;
+        }
+        var backY = sessionStorage.getItem('pt-back-y');
+        if (backY) {
+          sessionStorage.removeItem('pt-back-y');
+          window.addEventListener('load', function () {
+            setTimeout(function () { window.scrollTo(0, parseInt(backY, 10) || 0); }, 400);
+          });
+        }
+      } catch (e) {}
+    }
     var chat = document.getElementById('pt-chat-log');
     if (chat && !chat.hasAttribute('data-lazy')) start();
   }
