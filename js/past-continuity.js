@@ -62,7 +62,7 @@
   /* ---------------- 1. 唯一音频实例 ---------------- */
   var audio = document.createElement('audio');
   audio.id = 'pt-audio';
-  audio.preload = 'auto';
+  audio.preload = 'metadata';
   audio.volume = 0;
   audio.setAttribute('playsinline', '');
   audio.setAttribute('webkit-playsinline', '');
@@ -82,13 +82,6 @@
   function saveMem() {
     try { sessionStorage.setItem('pt-audio-mem', JSON.stringify(mem)); } catch (e) {}
   }
-  setInterval(function () {
-    if (cur && audio.src && !audio.paused && !audio.ended) {
-      mem[cur.src] = audio.currentTime;
-      if (cur.src === HOME_TRACK.src) sitePos = audio.currentTime;
-      saveMem();
-    }
-  }, 3000);
 
   function fade(to, ms, done) {
     var from = audio.volume, steps = Math.max(1, Math.round(ms / 40)), n = 0;
@@ -99,29 +92,33 @@
     }, 40);
   }
 
-  /* 无手势先静音偷跑，真实手势到来再解静音淡入 */
+  /* 不偷跑：用户第一次真实交互之前，音频一个字节都不播；
+     交互发生后才从 0 秒起播并淡入。此前用「静音先播」绕自动播放限制，
+     结果点击时歌已经走到中段，正是要修掉的东西。 */
+  var unlocked = false;
+
   function armAudible() {
-    if (loud) return;
-    var p = audio.play();
-    if (p && p.catch) p.catch(function () {});
+    if (unlocked) return;
     window.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock);
     window.addEventListener('touchstart', unlock, { passive: true });
+
     function unlock() {
-      if (loud) return;
+      if (unlocked) return;
+      unlocked = true;
+      loud = true;
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+      window.removeEventListener('touchstart', unlock);
+      if (!cur || !audio.src) return;
       audio.muted = false;
+      try { audio.currentTime = 0; } catch (e) {}
       audio.volume = 0;
       var q = audio.play();
       if (q && q.then) {
-        q.then(function () {
-          loud = true;
-          fade(cur ? cur.vol : SITE_VOL, 1400);
-          window.removeEventListener('pointerdown', unlock);
-          window.removeEventListener('keydown', unlock);
-          window.removeEventListener('touchstart', unlock);
-          ui();
-        }).catch(function () { audio.muted = true; audio.play().catch(function () {}); });
-      } else { loud = true; fade(cur ? cur.vol : SITE_VOL, 900); }
+        q.then(function () { fade(cur.vol, 1200); ui(); }).catch(function () {});
+      }
+      ui();
     }
   }
 
@@ -143,14 +140,16 @@
     function swap() {
       audio.src = target.src;
       audio.loop = target.loop;
-      var start = opts.fromStart ? 0 : (mem[target.src] || 0);
-      try { audio.currentTime = start; } catch (e) {}
       audio.volume = 0;
-      if (audio.muted) { audio.play().catch(function () {}); armAudible(); }
-      else {
+      audio.muted = false;
+      /* 每首都从 0 开始：不继承上一首的进度，也不继承本页上次的监听位置 */
+      try { audio.currentTime = 0; } catch (e) {}
+      if (unlocked) {
         var p = audio.play();
-        if (p && p.catch) p.catch(function () { audio.muted = true; audio.play().catch(function () {}); armAudible(); });
+        if (p && p.catch) p.catch(function () { unlocked = false; try { audio.pause(); audio.currentTime = 0; } catch (e) {} armAudible(); });
         fade(target.vol, 900);
+      } else {
+        armAudible();
       }
       if ('mediaSession' in navigator && target.title) {
         try {
@@ -230,7 +229,6 @@
     if (own) { setTrack(own); return; }
     if (cur && cur.src !== HOME_TRACK.src) {
       setTrack(HOME_TRACK, { force: true });
-      if (sitePos > 0.5) { try { audio.currentTime = sitePos; } catch (e) {} }
       return;
     }
     if (!cur) { if (isHome()) setTrack(HOME_TRACK); return; }
@@ -239,7 +237,7 @@
 
   /* 从页内播放器交还后，接着把站点曲目放回原位（用户手动暂停过则不打扰） */
   function resumeSite() {
-    if (userPaused || foreign) return;
+    if (!unlocked || userPaused || foreign) return;
     if (!audio.src) return;
     if (audio.paused) {
       if (audio.muted) audio.muted = false;
@@ -329,6 +327,16 @@
   function toggle() {
     var a = active();
     if (a === audio && !cur) { sync(); return; }
+    if (a === audio && !unlocked) {
+      unlocked = true; loud = true; userPaused = false;
+      audio.muted = false;
+      try { audio.currentTime = 0; } catch (e) {}
+      audio.volume = 0;
+      var q0 = audio.play();
+      if (q0 && q0.then) q0.then(function () { fade(cur ? cur.vol : SITE_VOL, 900); ui(); }).catch(function () {});
+      ui();
+      return;
+    }
     if (a.paused) {
       if (a.muted) a.muted = false;
       var p = a.play();
