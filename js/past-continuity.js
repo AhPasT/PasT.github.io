@@ -38,7 +38,7 @@
     '  display:grid;place-items:center;padding:0;cursor:pointer;z-index:4;',
     '  background:var(--pt-paper);border:1px solid var(--pt-rule);border-radius:2px;color:var(--pt-ink);',
     '  opacity:0;pointer-events:none;transition:opacity .18s ease,border-color .18s ease,color .18s ease}',
-    '.pt-bar:hover .pt-tail,body.is-paused .pt-tail{opacity:1;pointer-events:auto;border-color:var(--pt-ink-3)}',
+    'body.pt-ui .pt-tail{opacity:1;pointer-events:auto;border-color:var(--pt-ink-3)}',
     '.pt-tail:hover{border-color:var(--pt-accent);color:var(--pt-accent)}',
     '.pt-glyph{position:relative;display:block;width:8px;height:9px}',
     '.pt-glyph i{position:absolute;top:0;width:1px;height:100%;background:currentColor}',
@@ -200,16 +200,27 @@
     return (foreign && foreign.src) ? foreign : audio;
   }
 
-  /* 页内播放器常把 <audio> 挂在 body 上，换页不会被替换，留着就会串音，这里清掉 */
+  /* 全站只留一个音源：任何非本站 audio 一律「暂停 → 静音 → 摘掉 src → 卸节点」。
+     光删节点不够——被删掉的 <audio> 仍会继续出声，必须把 src 抽掉。 */
+  function killEl(el) {
+    if (!el || el === audio) return;
+    try {
+      el.pause();
+      el.muted = true;
+      el.autoplay = false;
+      el.removeAttribute('src');
+      el.load();
+    } catch (e) {}
+    if (el.parentNode) el.parentNode.removeChild(el);
+  }
   function sweepStale() {
-    var all = document.querySelectorAll('audio'), i, el;
-    for (i = 0; i < all.length; i++) {
-      el = all[i];
-      if (el === audio) continue;
-      if (el.closest && el.closest(ROOT_SEL)) continue;
-      try { el.pause(); } catch (e) {}
-      if (el.parentNode) el.parentNode.removeChild(el);
-    }
+    var all = document.querySelectorAll('audio'), i;
+    for (i = 0; i < all.length; i++) killEl(all[i]);
+    /* 旧脚本挂在 window 上的实例，缓存页面里可能还在 */
+    killEl(window.__homeBgmEl);
+    killEl(window.__syBgmEl);
+    window.__homeBgmEl = null;
+    window.__syBgmEl = null;
   }
 
   function sync() {
@@ -273,18 +284,45 @@
     tail.innerHTML = '<span class="pt-glyph"><i></i><i></i></span>';
     bar.appendChild(tail);
 
-    hot.addEventListener('click', seek);
-    tail.addEventListener('click', function (e) { e.preventDefault(); toggle(); });
+    hot.addEventListener('pointerdown', function (e) {
+      pull = { x: e.clientX, moved: false };
+      try { hot.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    hot.addEventListener('pointermove', function (e) {
+      if (!pull) return;
+      if (Math.abs(e.clientX - pull.x) < 10 && !pull.moved) return;
+      pull.moved = true;
+      bar.style.setProperty('--p', (pAt(e) * 100).toFixed(2) + '%');
+    });
+    hot.addEventListener('pointerup', function (e) {
+      if (!pull) return;
+      var moved = pull.moved;
+      pull = null;
+      if (moved) {
+        var a0 = active();
+        if (a0.duration && isFinite(a0.duration)) a0.currentTime = pAt(e) * a0.duration;
+        ui();
+        return;
+      }
+      reveal(3600); /* 只负责让方块浮出来，播放与否交给方块本身 */
+    });
+    hot.addEventListener('pointercancel', function () { pull = null; });
+    tail.addEventListener('click', function (e) { e.preventDefault(); reveal(2600); toggle(); });
     ui();
     return true;
   }
 
-  function seek(e) {
-    if (!audio.duration || !isFinite(audio.duration)) return;
+  /* 线尾方块常态不出现：点一下顶栏才浮出来，2.6s 后自己收回去 */
+  var uiTimer = null, pull = null;
+  function reveal(ms) {
+    document.body.classList.add('pt-ui');
+    clearTimeout(uiTimer);
+    uiTimer = setTimeout(function () { document.body.classList.remove('pt-ui'); }, ms || 2600);
+  }
+
+  function pAt(e) {
     var r = bar.getBoundingClientRect();
-    var p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    audio.currentTime = p * audio.duration;
-    ui();
+    return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
   }
 
   function toggle() {
@@ -322,10 +360,12 @@
     }
   }
 
-  /* page-level player takes over the bar as soon as it plays */
+  /* 只认「页面明确声明的音源」接管进度线；其余 audio 都是旧脚本残留，直接掐死 */
   document.addEventListener('play', function (e) {
     var el = e.target;
     if (!el || el.tagName !== 'AUDIO' || el.id === 'pt-audio') return;
+    var declared = el.hasAttribute('data-pt-audio') || (el.closest && el.closest('#post-audio'));
+    if (!declared) { killEl(el); return; }
     if (foreign === el) { ui(); return; }
     foreign = el;
     if (!audio.paused) { try { audio.pause(); } catch (err) {} }
@@ -459,6 +499,7 @@
     var mine = ++seq;
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
+    window.__pageTrack = null; /* 旧页的专属音源声明不能跟着新页活下去 */
     document.documentElement.classList.add('pt-nav');
     /* 绕开 Cloudflare 边缘缓存：否则刚部署后换页可能拿到旧版 HTML */
     var bust = url.split('#')[0];
@@ -481,6 +522,7 @@
         window.scrollTo(0, 0);
         sync();
         ui();
+        setTimeout(sweepStale, 800); /* 新页脚本若又建了实例，一并清掉 */
         document.documentElement.classList.remove('pt-nav');
         document.dispatchEvent(new CustomEvent('pt:navigated', { detail: { url: url } }));
       })
@@ -502,6 +544,8 @@
   /* ---------------- 5. 起步 ---------------- */
   function boot() {
     injectCSS();
+    sweepStale(); /* 起手先掐掉同页里可能存在的旧播放器实例 */
+    window.addEventListener('load', function () { setTimeout(sweepStale, 300); });
     var tries = 0;
     (function wait() {
       if (ensureBar()) { sync(); ui(); return; }
