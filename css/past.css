@@ -1475,37 +1475,20 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   text-decoration-color: rgba(140,60,50,.62);
 }
 
-/* 文章题注行：本文 · 字数 · 时长 · 读过的人（一行，无框线） */
-.pt-stats{
-  display:flex;align-items:center;flex-wrap:wrap;
-  margin:16px 0 30px;
-  font-size:11px;letter-spacing:.06em;color:var(--pt-ink-3);
+/* 文章信息小字：跟作者、日期同一行 */
+.post .meta .pt-mstats{
+  white-space:nowrap; letter-spacing:.08em;
 }
-.pt-stats-lead{
-  position:relative;padding-left:13px;margin-right:16px;
-  font-size:10px;letter-spacing:.26em;color:var(--pt-accent);
-  white-space:nowrap;
+.post .meta .pt-mstats b{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important;
+  font-weight:600 !important; font-size:11px !important;
+  color:var(--pt-ink-2) !important;
+  font-variant-numeric:tabular-nums; letter-spacing:.02em;
 }
-.pt-stats-lead::before{
-  content:'';position:absolute;left:0;top:50%;
-  width:4px;height:4px;margin-top:-2px;background:var(--pt-accent);
+.post .meta .pt-mstats i{
+  font-style:normal; margin:0 .58em; opacity:.55;
 }
-.pt-stats-item{display:inline-flex;align-items:baseline;gap:.4em;white-space:nowrap;}
-.pt-stats-item + .pt-stats-item{position:relative;padding-left:15px;}
-.pt-stats-item + .pt-stats-item::before{
-  content:'';position:absolute;left:0;top:50%;
-  width:1px;height:9px;margin-top:-4.5px;background:var(--pt-rule);
-}
-.pt-stats-item b{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:12px;font-weight:600;color:var(--pt-ink);
-  font-variant-numeric:tabular-nums;letter-spacing:.03em;
-}
-.pt-stats-item span{font-size:10px;letter-spacing:.14em;color:var(--pt-ink-3);}
-#pt-uv{min-width:1.2em;display:inline-block;text-align:right;}
 @media (max-width:640px){
-  .pt-stats{margin:14px 0 26px;font-size:10.5px;}
-  .pt-stats-lead{margin-right:12px;letter-spacing:.22em;}
-  .pt-stats-item + .pt-stats-item{padding-left:12px;}
-  .pt-stats-item b{font-size:11.5px;}
+  .post .meta .pt-mstats{letter-spacing:.04em;}
+  .post .meta .pt-mstats i{margin:0 .42em;}
 }
