@@ -452,13 +452,14 @@
         if (push !== false) history.pushState({ pt: 1, url: url }, '', url);
         syncHead(doc);
         releaseForeign(true);
+        sweepStale(); /* 先清掉上一页遗留的 body 层播放器，再换内容 */
         here.innerHTML = next.innerHTML;
-        sweepStale();
         rerun(here);
         reskin(url);
         reloadSkin();
         window.scrollTo(0, 0);
         sync();
+        ui();
         document.documentElement.classList.remove('pt-nav');
         document.dispatchEvent(new CustomEvent('pt:navigated', { detail: { url: url } }));
       })
