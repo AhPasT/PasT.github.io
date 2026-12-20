@@ -1378,3 +1378,7 @@ body.pt-post #valine-comment .vedit{border-top:1px solid var(--pt-rule-soft);pad
 body.pt-post #valine-comment .vcount{margin:20px 0 0!important;font-size:12.5px;letter-spacing:.08em}
 body.pt-post #valine-comment .vcards .vcard{padding-top:16px!important;border:0!important}
 body.pt-post #valine-comment .vcards .vcard .vhead .vnick{font-size:13px}
+
+/* ⑧ 文章页：把签名与评论框之间的空当收掉，身份缓存清空交回占位提示 */
+body.pt-post .post-footer{padding-bottom:0!important;margin-bottom:0!important}
+body.pt-post #valine-comment{margin-top:14px!important}
