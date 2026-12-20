@@ -47,9 +47,12 @@
 }
 [data-ptc][data-mode="chat"] .ptc-list {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
-  margin: 0; padding: 20px 22px 10px;
+  margin: 0; padding: 22px 22px 30px;
   overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+  /* 底部 34px 渐隐，消息不会在输入区上沿被硬切一刀 */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), transparent 100%);
 }
 [data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar { width: 4px; }
 [data-ptc][data-mode="chat"] .ptc-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); }
@@ -67,14 +70,15 @@
 
 /* 输入区：贴底、不参与滚动 */
 [data-ptc][data-mode="chat"] .ptc-form {
-  flex: 0 0 auto; margin: 0; border: 0; border-top: 1px solid rgba(231,225,213,.09);
-  background: rgba(18,17,16,.96); backdrop-filter: blur(10px);
-  padding: 10px 22px calc(10px + env(safe-area-inset-bottom, 0px));
+  flex: 0 0 auto; margin: 0; border: 0; border-top: 1px solid rgba(231,225,213,.08);
+  background: #121110;
+  padding: 12px 22px calc(12px + env(safe-area-inset-bottom, 0px));
   position: relative; z-index: 2;
+  box-shadow: 0 -18px 26px -20px rgba(0,0,0,.85);
 }
 [data-ptc][data-mode="chat"] .ptc-nick {
-  display: block; width: 100%; margin: 0 0 8px; padding: 0 10px; height: 28px; line-height: 28px;
-  border: 0; border-bottom: 1px dashed rgba(231,225,213,.14); border-radius: 0;
+  display: block; width: min(230px, 62%); margin: 0 0 10px; padding: 0 2px; height: 26px; line-height: 26px;
+  border: 0; border-bottom: 1px dashed rgba(231,225,213,.1); border-radius: 0;
   background: none; color: #cfc7bb; font-size: 11.5px; letter-spacing: .08em;
 }
 [data-ptc][data-mode="chat"] .ptc-nick::placeholder { color: #5f5951; letter-spacing: .08em; }
@@ -89,7 +93,7 @@
 [data-ptc][data-mode="chat"] .ptc-bar { padding: 8px 0 0; }
 [data-ptc][data-mode="chat"] .ptc-hint { font-size: 11px; color: #b4442c; letter-spacing: .04em; }
 [data-ptc][data-mode="chat"] .ptc-send {
-  height: 30px; padding: 0 16px; font-size: 11.5px; letter-spacing: .14em;
+  height: 32px; padding: 0 18px; font-size: 11.5px; letter-spacing: .14em;
   color: #e8e2d9; border-color: rgba(180, 68, 44, .6);
 }
 [data-ptc][data-mode="chat"] .ptc-send:hover { background: rgba(180,68,44,.12); }

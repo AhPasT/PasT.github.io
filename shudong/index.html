@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>树洞</title>
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/css/ptc.css?v=6">
+<link rel="stylesheet" href="/css/ptc.css?v=7">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
 :root{
@@ -74,6 +74,9 @@ body::before{
   animation:snd-ring 2.8s ease-out infinite;
 }
 @keyframes snd-ring{0%{transform:scale(.72);opacity:.75}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+.head .jump{font-size:12px;opacity:0;pointer-events:none;transform:translateY(-2px);transition:opacity .25s,transform .25s}
+.head .jump.on{opacity:1;pointer-events:auto;transform:none;color:var(--accent)}
+.head .jump{position:relative}
 .head .cnt{font-size:10.5px;color:#57534b;letter-spacing:.08em;padding:0 6px 0 2px;font-variant-numeric:tabular-nums}
 .head .out{
   appearance:none;border:0;background:none;color:var(--ink-3);cursor:pointer;
@@ -109,6 +112,7 @@ body::before{
       <span class="who" id="who">无名之人</span>
       <div class="tools">
         <button class="tool snd" id="snd" aria-pressed="false" aria-label="背景乐" title="背景乐">♪</button>
+        <button class="tool jump" id="jump" aria-label="回到最新" title="回到最新">↓</button>
         <span class="cnt" id="cnt">—</span>
         <button class="out" id="out">离开</button>
       </div>
@@ -156,9 +160,17 @@ body::before{
       if (i >= steps) { clearInterval(fading); if (target === 0) au.pause(); }
     }, 60);
   }
+  var pendingSnd = false;
+  function playNow(){
+    au.play().then(function(){
+      pendingSnd = false;
+      snd.classList.add('on'); snd.setAttribute('aria-pressed','true');
+      fadeTo(0.42, 1400);
+    }).catch(function(){ pendingSnd = true; });
+  }
   function sndOn(){
     snd.classList.add('on'); snd.setAttribute('aria-pressed','true');
-    au.play().then(function(){ fadeTo(0.42, 1400); }).catch(function(){ /* 等下一次手势 */ });
+    playNow();
   }
   function sndOff(){
     snd.classList.remove('on'); snd.setAttribute('aria-pressed','false');
@@ -183,6 +195,17 @@ body::before{
     var n = list ? list.children.length : 0;
     cnt.textContent = n ? n + ' 句' : '—';
   }
+  var jump = document.getElementById('jump');
+  var lastList = null;
+  function syncJump(list){
+    if (!list) return;
+    var gap = list.scrollHeight - list.scrollTop - list.clientHeight;
+    jump.classList.toggle('on', gap > 140);
+  }
+  jump.addEventListener('click', function(){
+    if (lastList) lastList.scrollTo({ top: lastList.scrollHeight, behavior: 'smooth' });
+  });
+
   function wire(){
     var inp = document.querySelector('.ptc-nick');
     if (inp && !inp.__wired) {
@@ -190,9 +213,11 @@ body::before{
       inp.addEventListener('input', syncWho);
     }
     var list = document.querySelector('.ptc-list');
+    if (list) lastList = list;
     if (list && !list.__wired) {
       list.__wired = true;
-      new MutationObserver(syncCnt).observe(list, { childList: true });
+      new MutationObserver(function(){ syncCnt(); syncJump(list); }).observe(list, { childList: true });
+      list.addEventListener('scroll', function(){ syncJump(list); }, { passive: true });
     }
     syncWho(); syncCnt();
   }
@@ -207,7 +232,7 @@ body::before{
     var box = document.getElementById('pt-chat-log');
     var ta = box.querySelector('.ptc-body');
     var lst = box.querySelector('.ptc-list');
-    if (lst) lst.scrollTop = lst.scrollHeight;
+    if (lst) { lst.scrollTop = lst.scrollHeight; setTimeout(function(){ syncJump(lst); }, 260); }
     if (ta && window.innerWidth > 720) try { ta.focus({ preventScroll: true }); } catch (e) {}
     window.scrollTo(0, 0);
   }
@@ -245,7 +270,7 @@ body::before{
 
   /* 自动开局没有手势，播放会被拦；等第一次触摸再起 */
   document.addEventListener('pointerdown', function once(){
-    if (snd.classList.contains('on') && au.paused) au.play().then(function(){ fadeTo(0.42, 1000); }).catch(function(){});
+    if (wantSnd && au.paused) playNow();
     if (!au.paused) document.removeEventListener('pointerdown', once);
   }, { passive: true });
 })();
