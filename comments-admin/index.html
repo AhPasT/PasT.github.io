@@ -242,10 +242,10 @@
       rank($('#r-os'), d.os.slice(0,6), f);
       rank($('#r-browser'), d.browser.slice(0,6), f);
       rank($('#r-city'), d.city.slice(0,6), f);
-      rank($('#r-pages'), d.pages.slice(0,6), function(k){ return (k||'').replace(/^\/$/,'首页').slice(0,26); });
+      rank($('#r-pages'), d.pages.slice(0,6), function(k){ var t=(k||'').replace(/^\/$/,'首页'); try{ t=decodeURIComponent(t); }catch(e){} return t.slice(0,28); });
       rank($('#r-ref'), d.ref.slice(0,5), function(k){ return String(k||'').replace(/^https?:\/\//,'').slice(0,26); });
 
-      var days=d.days.slice().reverse();
+      var days=d.days.slice();
       var max=Math.max.apply(null, days.map(function(x){ return x.c; }).concat([1]));
       $('#spark').innerHTML=days.map(function(x){
         var h=Math.max(2,Math.round(x.c/max*60));
@@ -264,13 +264,14 @@
       var rows=$('#vrows'); rows.innerHTML='';
       d.items.forEach(function(it){
         var tr=document.createElement('tr');
-        var where=[it.city,it.region,it.country].filter(Boolean).join(' · ')||'—';
+        var parts=[it.city,it.region,it.country].filter(Boolean);
+        var where=parts.filter(function(x,i){ return parts.indexOf(x)===i; }).join(' · ')||'—';
         var mod=it.model||'';
         tr.innerHTML='<td>'+fmt(it.ts)+'</td>'+
           '<td><div class="mod">'+esc(mod||'—')+'</div><div class="dev">'+esc(it.device||'')+(it.screen?' · '+esc(it.screen):'')+'</div></td>'+
           '<td>'+esc(it.os||'')+'<div class="dev">'+esc(it.browser||'')+'</div></td>'+
           '<td style="font-size:13px">'+esc(where)+'</td>'+
-          '<td class="path">'+esc(it.path)+'</td>'+
+          '<td class="path">'+esc(decodeURIComponent(it.path||''))+'</td>'+
           '<td style="font-size:13px">'+(it.dwell?it.dwell+'″':'—')+'</td>'+
           '<td class="path">'+esc(String(it.ip_hash||'').slice(0,8))+'</td>'+
           '<td class="act"><button class="mini del" title="删掉这条记录">删</button></td>';
@@ -292,7 +293,7 @@
         '<br>'+esc(row.os||'')+' · '+esc(row.browser||'')+' · '+esc(row.device||'')+(row.model?' · '+esc(row.model):'')+
         '<br>共 '+items.length+' 次浏览';
       $('#mtl').innerHTML=items.map(function(x){
-        return '<li><time>'+fmt(x.ts)+'</time>'+esc(x.path)+(x.dwell?' <span style="color:var(--soft);font-size:12px">'+x.dwell+'″</span>':'')+'</li>';
+        return '<li><time>'+fmt(x.ts)+'</time>'+esc(decodeURIComponent(x.path||''))+(x.dwell?' <span style="color:var(--soft);font-size:12px">'+x.dwell+'″</span>':'')+'</li>';
       }).join('');
       $('#modal').classList.add('on');
     });
