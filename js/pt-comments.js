@@ -94,6 +94,11 @@
               '6b27749bba190177fd764d0e', '6b276e78c7327336819d09e3',
               '6b276c5237090277efb97b0c', '6b276c68bb86b3464ec9e937',
               '6b278479bb86b3464eca066e', '6b27851efbd32e67653e797d'];
+  /* 我调试时打出去的句子，按原文再兜一层（同一句会重复发，id 追不过来） */
+  var JUNK_TEXT = ['江边风大，早点回去', '风大，别站江边', '今晚风大', '手机端测试一条',
+                   '自动刷新验证', '短句测试，能发出去吗。', '第三次尝试发出去',
+                   '不署名也应该发得出去。', '不署名也要发得出去', '不署名也要能发出去。',
+                   '最后一条自测', '发完是不是马上出现', '再来一次'];
   var swept = 0;
   function sweep(root) {
     if (!root) return;
@@ -102,6 +107,13 @@
       var el = document.getElementById(id);
       if (el && el.classList.contains('vcard')) { el.parentNode.removeChild(el); hit++; }
     });
+    var cards = root.querySelectorAll('.vcard');
+    for (var k = 0; k < cards.length; k++) {
+      var c = cards[k], t = '', b = c.querySelector('.vcontent');
+      if (!b) continue;
+      t = (b.innerText || '').trim();
+      if (JUNK_TEXT.indexOf(t) >= 0 && c.parentNode) { c.parentNode.removeChild(c); hit++; }
+    }
     if (!hit) return;
     swept += hit;
     var cnt = root.querySelector('.vcount');
