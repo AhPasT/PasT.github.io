@@ -57,7 +57,8 @@
     head.appendChild(title); head.appendChild(num);
 
     var list = el('div', 'ptc-list');
-    var empty = el('div', 'ptc-empty', mode === 'chat' ? '还没人开口。' : '还没有人说话。');
+    var emptyBase = mode === 'chat' ? '还没人开口。' : '还没有人说话。';
+    var empty = el('div', 'ptc-empty', emptyBase);
     var tip = el('div', 'ptc-tip', '');
 
     var form = el('form', 'ptc-form');
@@ -122,6 +123,7 @@
       var n = typeof count === 'number' ? count : items.length;
       num.textContent = n ? n + (mode === 'chat' ? '' : ' 条') : '';
       empty.style.display = items.length ? 'none' : 'block';
+      if (!items.length && !empty.onclick) empty.textContent = emptyBase;
       if (mode === 'chat' && stick) setTimeout(toBottom, 30);
     }
 
@@ -198,4 +200,5 @@
   else boot();
   window.addEventListener('pageshow', function (e) { if (e.persisted) boot(); });
 })();
+
 
