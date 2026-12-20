@@ -37,10 +37,13 @@
   .rank li:last-child{border-bottom:0}
   .rank em{font-style:normal;font:12px/1 "SF Mono",Menlo,monospace;color:var(--soft);white-space:nowrap}
   .rank .k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .spark{display:flex;align-items:flex-end;gap:5px;height:64px;margin-bottom:6px}
-  .spark i{flex:1;background:#d9d1c4;position:relative;min-height:3px}
+  .rank.two{columns:2;column-gap:36px}
+  .rank.two li{break-inside:avoid}
+  .g2{grid-template-columns:1fr 1fr}
+  .spark{display:flex;align-items:flex-end;gap:4px;height:76px;margin-bottom:7px;border-bottom:1px solid var(--line);padding-bottom:0}
+  .spark i{flex:1;min-width:3px;background:#d9d1c4;position:relative;min-height:3px}
   .spark i.hi{background:var(--red);opacity:.82}
-  .spark-x{display:flex;gap:5px;font:10px/1 "SF Mono",Menlo,monospace;color:var(--soft)}
+  .spark-x{display:flex;gap:4px;font:10px/1 "SF Mono",Menlo,monospace;color:var(--soft);margin-top:6px}
   .spark-x span{flex:1;text-align:center}
   .spark-x span.hidex{visibility:hidden}
   table{width:100%;border-collapse:collapse;font-size:14px}
@@ -48,6 +51,7 @@
   th{font-weight:500;font-size:12px;letter-spacing:.1em;color:var(--soft)}
   td.path{font:11.5px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);max-width:190px;word-break:break-all}
   td.body{max-width:470px;word-break:break-word}
+  tbody td:first-child{font:12.5px/1.5 "SF Mono",Menlo,monospace;white-space:nowrap;color:var(--soft)}
   td.act{white-space:nowrap;text-align:right}
   .mini{font-size:12px;padding:4px 9px;border:1px solid var(--line);background:none;cursor:pointer;margin-left:6px}
   .mini.del:hover{border-color:var(--red);color:var(--red)}
@@ -56,6 +60,7 @@
   tbody.v tr:hover td{background:rgba(0,0,0,.022)}
   .dev{font-size:11.5px;letter-spacing:.03em;color:var(--soft)}
   .mod{font:12.5px/1.5 "SF Mono",Menlo,monospace}
+  .ttlpath{font:12.5px/1.6 "SF Mono",Menlo,monospace;color:var(--soft);margin-bottom:2px;word-break:break-all}
   .ttl{font-size:14px;line-height:1.5;margin-bottom:2px;word-break:break-word}
   .pg{font:11.5px/1.5 "SF Mono",Menlo,monospace;color:var(--soft);word-break:break-all}
   .dwcell{min-width:96px}
@@ -100,17 +105,18 @@
 <main id="app-vis" hidden>
   <div class="stats" id="vstats"></div>
 
-  <div class="grid">
-    <div class="card"><h3>今日逐时</h3><div class="spark" id="hspark"></div><div class="spark-x" id="hsparkx"></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>今日逐时（0—23 点）</h3><div class="spark" id="hspark"></div><div class="spark-x" id="hsparkx"></div></div>
     <div class="card"><h3>近十四日</h3><div class="spark" id="spark"></div><div class="spark-x" id="sparkx"></div></div>
-    <div class="card"><h3>设备</h3><ul class="rank" id="r-device"></ul></div>
-    <div class="card"><h3>城市</h3><ul class="rank" id="r-city"></ul></div>
   </div>
 
-  <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
-    <div class="card"><h3>看了哪一页（次数 / 平均停留）</h3><ul class="rank" id="r-pages"></ul></div>
+  <div class="card" style="margin-bottom:26px"><h3>看了哪一页（次数 · 平均停留）</h3><ul class="rank two" id="r-pages"></ul></div>
+
+  <div class="grid">
+    <div class="card"><h3>设备</h3><ul class="rank" id="r-device"></ul></div>
     <div class="card"><h3>系统</h3><ul class="rank" id="r-os"></ul></div>
-    <div class="card"><h3>浏览器 · 从哪来</h3><ul class="rank" id="r-browser"></ul><ul class="rank" id="r-ref" style="margin-top:12px"></ul></div>
+    <div class="card"><h3>浏览器</h3><ul class="rank" id="r-browser"></ul></div>
+    <div class="card"><h3>从哪来 · 在哪</h3><ul class="rank" id="r-city"></ul><ul class="rank" id="r-ref" style="margin-top:10px"></ul></div>
   </div>
 
   <div class="bar">
@@ -127,7 +133,7 @@
 
   <table>
     <thead><tr>
-      <th style="width:118px">时间</th>
+      <th style="width:124px">时间</th>
       <th>访问的页面</th>
       <th style="width:104px">停留</th>
       <th style="width:150px">设备</th>
@@ -236,10 +242,10 @@
       var days=d.days||[];
       var max=Math.max.apply(null, days.map(function(x){ return x.c; }).concat([1]));
       $('#spark').innerHTML=days.map(function(x){
-        var h=Math.max(4,Math.round(x.c/max*58));
+        var h=Math.max(3,Math.round(x.c/max*72));
         return '<i class="'+(x.c===max&&max>2?'hi':'')+'" style="height:'+h+'px" title="'+x.d+'：'+x.c+' 次 / '+x.u+' 人"></i>';
       }).join('');
-      $('#sparkx').innerHTML=days.map(function(x,i){ return '<span>'+(i%2===0?String(x.d||'').slice(5):'')+'</span>'; }).join('');
+      $('#sparkx').innerHTML=days.map(function(x){ return '<span>'+String(x.d||'').slice(5)+'</span>'; }).join('');
 
       var hrs=d.hours||[];
       var map={}; hrs.forEach(function(x){ map[x.h]=x.c; });
@@ -247,7 +253,7 @@
       var cells=[];
       for(var i=0;i<24;i++){
         var c=map[i]||0;
-        cells.push('<i class="'+(c===hmax&&hmax>2?'hi':'')+'" style="height:'+Math.max(4,Math.round(c/hmax*58))+'px" title="'+i+' 点：'+c+' 次"></i>');
+        cells.push('<i class="'+(c===hmax&&hmax>2?'hi':'')+'" style="height:'+Math.max(3,Math.round(c/hmax*72))+'px" title="'+i+' 点：'+c+' 次"></i>');
       }
       $('#hspark').innerHTML=cells.join('');
       $('#hsparkx').innerHTML=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(function(h){
@@ -268,11 +274,12 @@
         var tr=document.createElement('tr');
         var parts=[it.city, (it.region && it.region!==it.city) ? it.region : '', (it.city||it.region) ? '' : it.country].filter(Boolean);
         var where=parts.filter(function(x,i){ return parts.indexOf(x)===i; }).join(' · ')||'—';
-        var title=(it.title||'').replace(/^PasT\.\s*[·|]\s*/,'') || dec(it.path);
+        var rawT=(it.title||'').replace(/^PasT\.\s*[·|]\s*/,'');
+        var title=rawT||dec(it.path);
         var w=Math.max(2,Math.round((it.dwell||0)/maxDwell*100));
         tr.innerHTML=
           '<td>'+fmt(it.ts)+'</td>'+
-          '<td><div class="ttl">'+esc(title)+'</div><div class="pg">'+esc(dec(it.path))+'</div></td>'+
+          '<td>'+(rawT?'<div class="ttl">'+esc(rawT)+'</div><div class="pg">'+esc(dec(it.path))+'</div>':'<div class="ttlpath">'+esc(dec(it.path))+'</div>')+'</td>'+
           '<td class="dwcell"><div class="dw">'+(it.dwell?secs(it.dwell):'<span style="color:var(--soft)">—</span>')+'</div>'+(it.dwell?'<div class="dwbar"><i style="width:'+w+'%"></i></div>':'')+'</td>'+
           '<td><div class="mod">'+esc(it.model||'—')+'</div><div class="dev">'+esc(it.device||'')+(it.screen?' · '+esc(it.screen):'')+'</div></td>'+
           '<td>'+esc(it.os||'')+'<div class="dev">'+esc(it.browser||'')+'</div></td>'+
