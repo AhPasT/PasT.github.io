@@ -1501,3 +1501,8 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   .pt-stats-c b{font-size:13px;}
   .pt-stats-c i{font-size:9.5px;letter-spacing:.12em;}
 }
+
+/* 信息条：三等分，左中右对齐，分隔线落在三等分处 */
+.pt-stats-c{flex:1 1 0;min-width:0;}
+.pt-stats-c:nth-child(2){justify-content:center;}
+.pt-stats-c:nth-child(3){justify-content:flex-end;}
