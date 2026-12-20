@@ -7,15 +7,15 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <meta name="description" content="2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为”异常地区登录”被封。所以那阵子有一堆”免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。 我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。 免费接口的真相所谓”免费">
+  <meta name="description" content="2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为“异常地区登录”被封。所以那阵子有一堆“免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。 我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。 免费接口的真相所谓“免费">
 <meta property="og:type" content="article">
 <meta property="og:title" content="chatGPT免费使用项目">
 <meta property="og:url" content="https://ahpast.top/2024/03/03/chatgpt/index.html">
 <meta property="og:site_name" content="PasT.">
-<meta property="og:description" content="2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为”异常地区登录”被封。所以那阵子有一堆”免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。 我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。 免费接口的真相所谓”免费">
+<meta property="og:description" content="2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为“异常地区登录”被封。所以那阵子有一堆“免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。 我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。 免费接口的真相所谓“免费">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-03-02T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-20T13:22:40.076Z">
+<meta property="article:modified_time" content="2026-12-20T13:26:29.336Z">
 <meta property="article:author" content="PasT.">
 <meta name="twitter:card" content="summary">
   
@@ -234,10 +234,10 @@
   
 
   <div class="content" itemprop="articleBody">
-    <p>2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为”异常地区登录”被封。所以那阵子有一堆”免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。</p>
+    <p>2024 年初，国内想用上 GPT 有多麻烦：OpenAI 不对中国大陆开放注册，付款要海外卡，访问要代理，账号还随时可能因为“异常地区登录”被封。所以那阵子有一堆“免费 ChatGPT 接口”的项目——共享一个 API key，套一层网页界面，谁都能用。</p>
 <p>我当时也在用，还写过一版教程。现在把这篇改写一下：讲清楚这类项目是什么、为什么一定会失效，以及自己搞一套的可行做法。</p>
-<h2 id="免费接口的真相"><a href="#免费接口的真相" class="headerlink" title="免费接口的真相"></a>免费接口的真相</h2><p>所谓”免费 API”，几乎都是同一个结构：某个人或某个组织在后台买了一个额度（或者用多个账号拼出来），在前面搭一个转发层，把你的请求加上他的 key 发给 api.openai.com，再把结果转回来。</p>
-<p>所以你用的不是”免费的 GPT”，是别人付钱的额度。这套模式必然有三个结局：</p>
+<h2 id="免费接口的真相"><a href="#免费接口的真相" class="headerlink" title="免费接口的真相"></a>免费接口的真相</h2><p>所谓“免费 API”，几乎都是同一个结构：某个人或某个组织在后台买了一个额度（或者用多个账号拼出来），在前面搭一个转发层，把你的请求加上他的 key 发给 api.openai.com，再把结果转回来。</p>
+<p>所以你用的不是“免费的 GPT”，是别人付钱的额度。这套模式必然有三个结局：</p>
 <p>一是被滥用。key 一旦公开，几分钟内就会被脚本抓走，跑批量任务，把额度烧光。</p>
 <p>二是被 OpenAI 封。同一个 key 从几十个 IP、几万次请求过来，风控会直接判为滥用。</p>
 <p>三是作者停止维护。转发层要服务器、要域名、要防刷，长期没有收益，撑不了几个月。</p>
@@ -247,13 +247,13 @@
 <p>第二，绑卡。这是国内用户最大的卡点。虚拟卡（Depay、WildCard 之类）能过一部分风控，但成功率不稳定，且这类服务本身有跑路风险。</p>
 <p>第三，选一个前端。GitHub 上开源的 ChatGPT-Next-Web、LobeChat 都支持填自定义接口地址和 key，部署到自己电脑或 Vercel 上，就能得到一个干净的界面。</p>
 <p>第四，如果只是不想每次都开代理，可以在境外服务器（比如 Cloudflare Workers）做一层反向代理，把自己的域名指到 <code>api.openai.com</code>，前端填这个域名。注意这一步要考虑服务条款和网络合规，风险自担。</p>
-<h2 id="完全免费的替代方案"><a href="#完全免费的替代方案" class="headerlink" title="完全免费的替代方案"></a>完全免费的替代方案</h2><p>如果目标只是”有个能用的对话模型”，2024 年之后国内可选项已经很多，且不必折腾网络：</p>
+<h2 id="完全免费的替代方案"><a href="#完全免费的替代方案" class="headerlink" title="完全免费的替代方案"></a>完全免费的替代方案</h2><p>如果目标只是“有个能用的对话模型”，2024 年之后国内可选项已经很多，且不必折腾网络：</p>
 <ul>
 <li>通义千问、豆包、Kimi、智谱清言都有免费额度或免费版本，日常问答、长文摘要、代码解释够用；</li>
 <li>本地跑：用 Ollama 拉一个 Qwen2.5-7B 或 Llama-3-8B，在 16GB 内存的机器上能跑到每秒十几 token。能力比不上 GPT-4，但断网可用、数据不出本机；</li>
 <li>教育&#x2F;学生场景：很多平台有学生认证额度，GitHub Student Pack 里也常年挂着一些 API 的免费额度。</li>
 </ul>
-<h2 id="一句提醒"><a href="#一句提醒" class="headerlink" title="一句提醒"></a>一句提醒</h2><p>看到”免费无限次 GPT-4”的站点，先想一件事：它靠什么活下去。如果答案说不出来，那你就是被卖的那一方——要么是对话内容被拿去标注，要么是页面里挂着挖矿脚本，要么过两周连域名都打不开。</p>
+<h2 id="一句提醒"><a href="#一句提醒" class="headerlink" title="一句提醒"></a>一句提醒</h2><p>看到“免费无限次 GPT-4”的站点，先想一件事：它靠什么活下去。如果答案说不出来，那你就是被卖的那一方——要么是对话内容被拿去标注，要么是页面里挂着挖矿脚本，要么过两周连域名都打不开。</p>
 <p>真正稳定的方案只有两种：自己付钱，或者用公开提供的免费额度。中间那些灰色地带，能应急，不能依赖。</p>
 
   </div>
