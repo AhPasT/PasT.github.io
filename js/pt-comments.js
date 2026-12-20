@@ -1,36 +1,27 @@
 /* 全站唯一的 Valine 装载器。
-   以前 post.ejs 直接写死 unpkg，国内断一次就整块空白；这里改成多源回退，
-   只有容器真的在页面上才加载，失败也不留白框。 */
+   1) 本地 /js/valine.min.js 优先，CDN 只做兜底——以前只挂 CDN，
+      国内一抽风评论区整块空白，看起来就是「评论没了，得刷新」。
+   2) Valine 1.4.14 的坑：昵称少于 3 个字符直接判失败，还只把焦点
+      丢进看不见的昵称框，人就觉得「点了没反应」。这里提交前补位。 */
 (function () {
   var APP_ID = 'ldZ7GUJGyRY2rCvf8gpAkXvS-gzGzoHsz';
   var APP_KEY = 'CnALuVOiJH2QVfBxHPtaxo6f';
+  var NICK_MIN = 3;
 
-  var JS = [
+  var SRC = [
+    '/js/valine.min.js',
     'https://fastly.jsdelivr.net/npm/valine@1.4.14/dist/Valine.min.js',
     'https://cdn.jsdelivr.net/npm/valine@1.4.14/dist/Valine.min.js',
-    'https://cdnjs.cloudflare.com/ajax/libs/valine/1.4.14/Valine.min.js',
     'https://unpkg.com/valine@1.4.14/dist/Valine.min.js'
-  ];
-  var CSS = [
-    'https://fastly.jsdelivr.net/npm/valine@1.4.14/dist/Valine.min.css',
-    'https://cdnjs.cloudflare.com/ajax/libs/valine/1.4.14/Valine.min.css'
   ];
 
   var started = false, booted = false;
 
-  function css(i) {
-    if (i >= CSS.length) return;
-    var l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = CSS[i];
-    l.onerror = function () { css(i + 1); };
-    document.head.appendChild(l);
-  }
-
   function js(i) {
     if (window.Valine) return boot();
-    if (i >= JS.length) return;
+    if (i >= SRC.length) return;
     var s = document.createElement('script');
-    s.src = JS[i]; s.async = true;
+    s.src = SRC[i]; s.async = true;
     s.onload = function () { window.Valine ? boot() : js(i + 1); };
     s.onerror = function () { js(i + 1); };
     document.head.appendChild(s);
@@ -41,11 +32,77 @@
     return p || '/';
   }
 
+  function fire(el) {
+    if (!el) return;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  var MAIL_RE = /^[\w.\-]+@([\w-]+\.)+[a-z]{2,}$/i;
+
+  /* 昵称、邮箱：空或不合规就补一个能过的值，然后补事件让 Valine 同步 */
+  function pad(root, name, mail) {
+    if (!root) return;
+    var n = root.querySelector('.vnick');
+    if (n) {
+      var nv = (n.value || '').trim();
+      if (nv.length < NICK_MIN) { n.value = name; fire(n); }
+      else if (nv !== n.value) { n.value = nv; fire(n); }
+    }
+    var m = root.querySelector('.vmail');
+    if (m) {
+      var mv = (m.value || '').trim();
+      if (!MAIL_RE.test(mv)) { m.value = mail; fire(m); }
+    }
+  }
+
+  function say(root, txt) {
+    var sb = root.querySelector('.status-bar');
+    if (!sb) return;
+    sb.textContent = txt;
+    sb.style.display = 'block';
+    setTimeout(function () { sb.textContent = ''; sb.style.display = ''; }, 3000);
+  }
+
+  /* 点提交前先补位；内容为空就提醒一句，免得静默失败 */
+  function guard(root, name, mail) {
+    if (!root) return;
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.vsubmit');
+      if (!b) return;
+      pad(root, name, mail);
+      var ta = root.querySelector('.veditor');
+      if (ta && !(ta.value || '').trim()) say(root, '写一句再发');
+    }, true);
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) pad(root, name, mail);
+    }, true);
+  }
+
+  /* 早先调试留下的几条测试留言（含我自己的），从列表里剔掉并把计数改回去。
+     只是前端不显示，数据还在 LeanCloud，要彻底删得进后台。 */
+  var JUNK = ['6b276ba037090277efb97a48', '6b276af3fbd32e67653e5ae2',
+              '6b276ad0fbd32e67653e5ac9', '6b276a214cfcf854657035b1'];
+  var swept = 0;
+  function sweep(root) {
+    if (!root) return;
+    var hit = 0;
+    JUNK.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.classList.contains('vcard')) { el.parentNode.removeChild(el); hit++; }
+    });
+    if (!hit) return;
+    swept += hit;
+    var cnt = root.querySelector('.vcount');
+    if (cnt) {
+      var m = (cnt.textContent || '').match(/\d+/);
+      if (m) cnt.textContent = cnt.textContent.replace(m[0], Math.max(0, parseInt(m[0], 10) - hit));
+    }
+  }
   function boot() {
     if (booted) return;
     booted = true;
 
-    /* 文章页评论区 */
     var post = document.getElementById('valine-comment');
     if (post) {
       new Valine({
@@ -59,29 +116,11 @@
         recordIP: false,
         pageSize: 20
       });
+      guard(post, '匿名读者', 'reader@ahpast.top');
+      new MutationObserver(function () { sweep(post); }).observe(post, { childList: true, subtree: true });
+      setTimeout(function () { sweep(post); }, 1200);
     }
 
-    /* 输入框赋值后要补一次事件，否则 Valine 内部状态还是空的 */
-    function fire(el) {
-      if (!el) return;
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    /* 提交前补位：昵称空就记「匿名」，邮箱空就填占位地址，
-       免得人只写一句话却被必填校验拦下来 */
-    function padForm(root, name, mail) {
-      if (!root) return;
-      root.addEventListener('click', function (e) {
-        var b = e.target.closest && e.target.closest('.vsubmit');
-        if (!b) return;
-        var n = root.querySelector('.vnick');
-        var m = root.querySelector('.vmail');
-        if (n && !n.value.trim()) { n.value = name; fire(n); }
-        if (m && !m.value.trim()) { m.value = mail; fire(m); }
-      }, true);
-    }
-    padForm(post, '匿名', 'reader@ahpast.top');
-    /* 树洞：所有人共用 /shudong 这一条记录 */
     var chat = document.getElementById('pt-chat-log');
     if (chat) {
       new Valine({
@@ -96,38 +135,53 @@
         visitor: false
       });
       document.documentElement.classList.add('pt-chat-ready');
-      /* 不用署名：昵称预填一个「无名」，邮箱藏在输入框里占位，
-         这样 Valine 的必填校验能过，人只看得见一个输入框 */
+
+      /* 不用署名：昵称预填够 3 个字，邮箱藏在占位里，
+         人只看得见一个输入框 */
       var nick = chat.querySelector('.vnick');
-      if (nick) { nick.value = '无名'; nick.placeholder = '怎么称呼（可留空）'; fire(nick); }
+      if (nick) { nick.value = '无名氏'; nick.placeholder = '怎么称呼（可留空）'; fire(nick); }
       var mail = chat.querySelector('.vmail');
       if (mail) { mail.value = 'shudong@ahpast.top'; fire(mail); }
-      padForm(chat, '无名', 'shudong@ahpast.top');
-      var log = chat;
-      var stick = function () { try { log.scrollTop = log.scrollHeight; } catch (e) {} };
+      guard(chat, '无名氏', 'shudong@ahpast.top');
+      new MutationObserver(function () { sweep(chat); }).observe(chat, { childList: true, subtree: true });
+      setTimeout(function () { sweep(chat); }, 1200);
+
+      var stick = function () { try { chat.scrollTop = chat.scrollHeight; } catch (e) {} };
       setTimeout(stick, 600);
       setTimeout(stick, 1800);
-      new MutationObserver(function () { stick(); }).observe(log, { childList: true, subtree: true });
-      log.addEventListener('click', function (e) {
-        var b = e.target.closest && e.target.closest('.vbtn');
-        if (b) setTimeout(stick, 900);
+      new MutationObserver(function () { stick(); }).observe(chat, { childList: true, subtree: true });
+      chat.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('.vbtn')) setTimeout(stick, 900);
       });
     }
+
+    /* 少见情况：脚本到了但没渲染出面板，再补一次 */
+    setTimeout(function () {
+      var box = document.getElementById('valine-comment');
+      if (box && !box.querySelector('.vpanel')) {
+        booted = false;
+        try { new Valine({ el: '#valine-comment', appId: APP_ID, appKey: APP_KEY, path: pathOf(),
+          placeholder: 'PasT.因你而更加精彩', avatar: 'monsterid', visitor: true, recordIP: false, pageSize: 20 }); booted = true; } catch (e) {}
+      }
+    }, 2500);
   }
 
   function start() {
     if (started) return;
     started = true;
-    css(0);
     js(0);
   }
 
-  window.ptComments = { start: start };
+  window.ptComments = { start: start, pad: pad };
 
-  document.addEventListener('DOMContentLoaded', function () {
-    var post = document.getElementById('valine-comment');
-    if (post) start();
+  function auto() {
+    if (document.getElementById('valine-comment')) start();
     var chat = document.getElementById('pt-chat-log');
     if (chat && !chat.hasAttribute('data-lazy')) start();
-  });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto);
+  else auto();
+  /* 从 bfcache 回来时容器可能已被清空，补一次 */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { started = false; booted = false; auto(); } });
 })();

@@ -82,7 +82,9 @@ body::before{
   color:var(--ink)!important;font-family:var(--sans)!important;resize:none;
 }
 #pt-chat-log .vrow{display:flex;align-items:center;padding:0 8px 4px!important}
-#pt-chat-log .vcol.status-bar,#pt-chat-log .vctrl{display:none!important}
+#pt-chat-log .vctrl{display:none!important}
+#pt-chat-log .vcol.status-bar{display:block!important;width:100%;font-size:11px;color:var(--accent);letter-spacing:.06em;text-align:left;min-height:0;padding:0 8px}
+#pt-chat-log .vcol.status-bar:empty{display:none!important}
 #pt-chat-log .vcol.vcol-70.text-right{width:100%;text-align:right}
 #pt-chat-log button.vsubmit.vbtn{
   background:transparent!important;border:1px solid rgba(180,68,44,.55)!important;color:var(--accent)!important;
@@ -99,7 +101,8 @@ body::before{
 #pt-chat-log .vcard .vhead .vnick{font-size:10.5px;color:var(--ink-3);font-weight:400;letter-spacing:.06em;margin:0}
 #pt-chat-log .vcard .vhead .vtime{margin:0 0 0 8px;font-size:10.5px;color:#57534b;letter-spacing:.02em}
 #pt-chat-log .vcard .vhead .vsys,#pt-chat-log .vcard .vhead .vtag{display:none!important}
-#pt-chat-log .vcard .vavatar{display:none!important}
+#pt-chat-log .vcard .vavatar,#pt-chat-log .vcard .vimg{display:none!important}
+#pt-chat-log .vcard .vh{margin-left:0!important}
 #pt-chat-log .vcard .vcontent{
   font-size:14.5px!important;line-height:1.85;color:var(--ink)!important;
   border-left:1px solid rgba(180,68,44,.45);padding-left:12px!important;margin:0!important;
@@ -145,7 +148,7 @@ body::before{
 
 </div>
 
-<script src="/js/pt-comments.js?v=5"></script>
+<script src="/js/pt-comments.js?v=6"></script>
 <script>
 (function(){
   var PASS = '0394';
@@ -187,16 +190,18 @@ body::before{
     else if(e.key === 'Backspace'){ buf = buf.slice(0,-1); paint(); }
     else if(e.key === 'Enter'){ buf === PASS ? open() : wrong(); }
   });
+  /* 离开就回主页面，不留人在密码页；顺手把这间房从会话里注销 */
   document.getElementById('out').addEventListener('click', function(){
-    room.classList.remove('on'); gate.style.display = ''; buf=''; paint();
+    try { sessionStorage.removeItem('pt-shudong-ok'); } catch (e) {}
+    location.href = '/';
   });
 
-  /* 从首页密码层过来的人不必再输一遍：一次性标记，用完即删 */
+  /* 进过一次就记在会话里：刷新、从文章折回来都还在这间房，不再卡在密码页 */
+  function remember(){ try { sessionStorage.setItem('pt-shudong-ok','1'); } catch (e) {} }
+  var origOpen = open;
+  open = function(){ remember(); origOpen(); };
   try {
-    if (sessionStorage.getItem('pt-shudong-ok') === '1') {
-      sessionStorage.removeItem('pt-shudong-ok');
-      open();
-    }
+    if (sessionStorage.getItem('pt-shudong-ok') === '1') open();
   } catch (e) {}
 })();
 </script>
