@@ -1468,3 +1468,9 @@ html[data-theme="dark"] #valine-comment:empty::after{color:#8d8378}
   font-weight:600;font-size:1.02em;letter-spacing:.02em;
   margin:1.15em 0 .5em;color:#5c574e;
 }
+
+.pt-void .pt-void-h{
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(140,60,50,.42);
+}
