@@ -25,7 +25,8 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem(KEY, next); } catch (err) {}
   }
-  doc.addEventListener('click', onTheme);
+  /* 换页会重跑本文件，事件只绑一次 */
+  if (!doc.__ptThemeBound) { doc.__ptThemeBound = 1; doc.addEventListener('click', onTheme); }
 
   /* ---- 2. 全站接管：列表页与阅读页共用顶栏 ---- */
   var isList = !!doc.querySelector('#writing, .diary-list, .post-list');
@@ -160,6 +161,7 @@
   })();
   /* ---- 3. 顶栏：字标 + 导航（从旧 header 搬运）+ 明暗开关 ---- */
   (function buildBar() {
+    if (doc.querySelector('.pt-bar')) return; /* 换页重跑时不再建第二个顶栏 */
     var old = doc.getElementById('header') || doc.getElementById('header-post');
     var ul = old ? old.querySelector('#nav ul') : null;
     var bar = doc.createElement('div'); bar.className = 'pt-bar';
