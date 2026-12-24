@@ -196,16 +196,24 @@ body.pt-diary-single .post.diary-post > .content img {
   filter: none;
 }
 
+/* 视频与动图（实况照片 jpg+mp4）跟图片同一套：占满正文列、不裁切、不裁高 */
 body.pt-diary-single .post.diary-post > .content video {
   display: block;
   width: 100%;
-  max-width: min(100%, 420px);
+  max-width: 100%;
   height: auto;
   margin: 26px auto;
   border: 1px solid var(--pt-rule-soft);
   border-radius: 2px;
-  background: #000;
+  background: var(--pt-paper-2);
   box-shadow: none;
+  object-fit: contain;
+}
+/* 实况照片：竖图不超高，宽度仍按图走 */
+body.pt-diary-single .post.diary-post > .content video.live-photo {
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
 }
 
 /* 多图并置：等宽三格 / 两格，缝 10px */

@@ -13,8 +13,46 @@
   var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   if (mq && mq.matches) { return; }
 
-  var COLOR = '185, 190, 198'; // 与站点正文灰 #b9babc 同色系
+  // 雨丝颜色随主题切换：白昼模式下纸是接近白的，浅灰雨点等于消失，
+  // 改用墨灰加高不透明度；暗黑模式沿用原来的浅灰。
+  var COLOR = '70, 65, 55';
+  var ALPHA_SCALE = 2.1;
+  var COUNT_SCALE = 1.7;
+  var LEN_SCALE = 1.15;
   var WIND = 0.17;             // 风的倾角（越小越接近垂直）
+
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) { return t === 'dark'; }
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function syncPalette() {
+    if (isDark()) {
+      COLOR = '185, 190, 198';
+      ALPHA_SCALE = 1;
+      COUNT_SCALE = 1;
+      LEN_SCALE = 1;
+    } else {
+      // 白纸底上的雨：墨灰、更实、更密、略长，才不是「看不见」
+      COLOR = '70, 65, 55';
+      ALPHA_SCALE = 2.1;
+      COUNT_SCALE = 1.7;
+      LEN_SCALE = 1.15;
+    }
+  }
+
+  syncPalette();
+
+  // 主题按钮切换时立刻换色，无需刷新
+  try {
+    new MutationObserver(function () {
+      syncPalette();
+      if (layers.length) { build(); }   // 雨的密度也随主题变
+    }).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+  } catch (e) {}
 
   var canvas = document.createElement('canvas');
   canvas.id = 'diary-rain';
@@ -42,7 +80,7 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function makeDrop(spec, initial) {
-    var len = rand(spec.len[0], spec.len[1]);
+    var len = rand(spec.len[0], spec.len[1]) * LEN_SCALE;
     return {
       x: Math.random() * (W + 160) - 80,
       y: initial ? Math.random() * (H + 80) - 80 : rand(-H * 0.35, -20),
@@ -56,7 +94,7 @@
 
   function build() {
     layers = LAYER_SPEC.map(function (spec) {
-      var n = spec.count(W);
+      var n = Math.round(spec.count(W) * COUNT_SCALE);
       var drops = [];
       for (var i = 0; i < n; i++) { drops.push(makeDrop(spec, true)); }
       return { spec: spec, drops: drops };
@@ -99,7 +137,7 @@
           continue;
         }
 
-        ctx.globalAlpha = d.alpha;
+        ctx.globalAlpha = Math.min(1, d.alpha * ALPHA_SCALE);
         ctx.strokeStyle = 'rgb(' + COLOR + ')';
         ctx.lineWidth = d.width;
         ctx.beginPath();

@@ -1,261 +1,590 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>一场做了三年的梦</title>
+<meta name="description" content="2023—2026，按拍摄时间排下来的一册照片。">
 <style>
 :root{
-  --bg:#181818; --panel:#1e1e1e; --text:#e6e4dc; --dim:#8f8d86;
-  --green:#5bac4a; --green-dim:rgba(91,172,74,.28);
-  --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.22);
-  --serif:"Songti SC","Noto Serif SC","SimSun",serif;
+  --paper:#f7f5f0; --paper-2:#efebe1; --paper-3:#e6e1d4;
+  --ink:#1a1916; --ink-2:#57534a; --ink-3:#968f80;
+  --rule:rgba(26,25,22,.16); --rule-soft:rgba(26,25,22,.085);
+  --accent:#a8452c;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",SimSun,serif;
+  --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
   --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --bar-h:54px;
+}
+html[data-theme="dark"]{
+  --paper:#12110f; --paper-2:#1b1a17; --paper-3:#232019;
+  --ink:#eae6dc; --ink-2:#a8a294; --ink-3:#726c60;
+  --rule:rgba(234,230,220,.18); --rule-soft:rgba(234,230,220,.09);
+  --accent:#c9633f;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased}
-::selection{background:var(--green-dim)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s ease,color .35s ease;
+}
+::selection{background:rgba(168,69,44,.16)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
 
-/* ===== 顶部（仅标题） ===== */
-.site-head{position:sticky;top:0;z-index:40;background:rgba(24,24,24,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.head-inner{max-width:1060px;margin:0 auto;padding:16px 24px;text-align:center}
-.head-inner h1{font-family:var(--serif);font-size:22px;letter-spacing:.18em;font-weight:500;color:var(--green)}
+/* ============ 顶栏 ============ */
+.bar{
+  position:fixed; top:0; left:0; right:0; height:var(--bar-h); z-index:60;
+  display:flex; align-items:center; gap:16px;
+  padding:0 20px;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:saturate(150%) blur(10px);
+  -webkit-backdrop-filter:saturate(150%) blur(10px);
+  border-bottom:1px solid var(--rule-soft);
+}
+.bar .mark{
+  font-family:var(--serif); font-size:17px; letter-spacing:.02em; color:var(--ink);
+  display:flex; align-items:baseline;
+}
+.bar .mark b{font-weight:600}
+.bar .mark i{font-style:normal;font-weight:300;color:var(--ink-2);padding:0 .05em}
+.bar .mark em{font-style:normal;color:var(--accent);font-size:9px;position:relative;top:-8px;margin-left:1px}
+.bar .ttl{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-3); margin-left:auto;
+}
+.bar .back{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+  color:var(--ink-3); border-bottom:1px solid transparent; padding-bottom:1px;
+}
+.bar .back:hover{color:var(--ink); border-bottom-color:var(--rule)}
+.theme-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  background:none; border:1px solid var(--rule); color:var(--ink-2);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+  padding:5px 10px; border-radius:2px; cursor:pointer; transition:.2s;
+}
+.theme-btn:hover{border-color:var(--ink-3); color:var(--ink)}
+.theme-btn .dot{width:9px;height:9px;border-radius:50%;border:1px solid currentColor;background:transparent}
+html[data-theme="dark"] .theme-btn .dot{background:currentColor}
 
-/* ===== 主布局 ===== */
-.page{max-width:1060px;margin:0 auto;padding:0 24px}
-.feed{max-width:760px;margin:0 auto;padding:36px 0 80px;position:relative}
+/* 阅读进度：一条细线，不喧宾夺主 */
+.prog{position:fixed;top:0;left:0;height:1px;width:0;background:var(--accent);z-index:70;opacity:.6;transition:width .1s linear}
 
-/* ===== 日期段 ===== */
-.day-sec{padding:46px 0 40px;border-bottom:1px solid var(--line);position:relative}
-.day-sec:last-child{border-bottom:none}
-.day-head{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
-.day-head .d{font-family:var(--serif);font-size:26px;letter-spacing:.06em;color:var(--text)}
-.day-head .y{font-size:12px;color:var(--dim);letter-spacing:.1em}
-.day-head .w{font-size:11px;color:var(--dim);margin-left:auto}
-.day-head .count{font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:16px}
-.items{display:flex;flex-direction:column;gap:28px}
-.item{position:relative;line-height:0}
+/* ============ 卷首 ============ */
+.hero{
+  padding:calc(var(--bar-h) + 96px) 24px 64px;
+  max-width:760px; margin:0 auto;
+}
+.hero .kick{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:26px;
+}
+.hero h1{
+  font-family:var(--serif); font-weight:400; font-size:clamp(34px,6vw,52px);
+  line-height:1.28; letter-spacing:.02em; color:var(--ink);
+}
+.hero .sub{
+  margin-top:22px; max-width:46em;
+  font-family:var(--serif); font-size:15.5px; line-height:2.05; color:var(--ink-2);
+}
+.hero .stat{
+  margin-top:34px; padding-top:14px; border-top:1px solid var(--rule-soft);
+  display:flex; flex-wrap:wrap; gap:8px 14px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--ink-3);
+}
+.hero .stat i{font-style:normal;opacity:.5}
 
-/* 图片：自然比例展示，不拉伸不裁切（aspect-ratio 占位防抖动）；无任何角标与时间标注 */
-.item img{display:block;width:100%;height:auto;border-radius:3px;background:#0f0f0f;cursor:zoom-in;object-fit:contain}
+/* ============ 年份索引 ============ */
+.year-nav{
+  position:sticky; top:var(--bar-h); z-index:50;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule-soft);
+}
+.year-nav .in{
+  max-width:760px; margin:0 auto; padding:0 24px;
+  display:flex; gap:22px; overflow-x:auto; scrollbar-width:none;
+}
+.year-nav .in::-webkit-scrollbar{display:none}
+.year-nav a{
+  flex:0 0 auto; padding:11px 0 9px; position:relative;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; color:var(--ink-2);
+  transition:color .2s;
+}
+.year-nav a .n{
+  font-size:9px; letter-spacing:.06em; opacity:.45; margin-left:4px;
+}
+.year-nav a:hover{color:var(--ink)}
+.year-nav a.on{color:var(--ink)}
+.year-nav a.on::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:var(--ink);
+}
 
-/* ===== 时间待补充 ===== */
-.unknown-sec{padding:40px 0 40px;border-top:1px solid var(--line);margin-top:30px}
-.unknown-sec h2{font-family:var(--serif);font-size:16px;letter-spacing:.1em;color:var(--dim);margin-bottom:6px}
-.unknown-sec .hint{font-size:11px;color:#777;margin-bottom:18px}
-.unknown-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.u-card{border:1px dashed var(--line);padding:8px;border-radius:3px;line-height:1.4}
-.u-card img{width:100%;height:auto;border-radius:2px;display:block;margin-bottom:6px;cursor:zoom-in;object-fit:contain}
-.u-card .nm{font-size:10.5px;color:var(--dim);word-break:break-all}
-.u-card .set-btn{margin-top:6px;font-size:10.5px;color:var(--green);background:transparent;border:1px solid var(--green-dim);padding:2px 8px;border-radius:2px;cursor:pointer}
-.u-card .set-btn:hover{background:var(--green-dim)}
+/* ============ 正文 ============ */
+.feed{max-width:760px; margin:0 auto; padding:8px 24px 40px}
+.yr{padding-top:56px}
+.yr:first-child{padding-top:40px}
+.yr-head{
+  display:flex; align-items:baseline; gap:14px;
+  border-bottom:1px solid var(--rule); padding-bottom:12px; margin-bottom:8px;
+}
+.yr-head h2{
+  font-family:var(--serif); font-weight:400; font-size:38px; line-height:1;
+  letter-spacing:.06em; color:var(--ink);
+}
+.yr-head .cnt{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--ink-3); margin-left:auto}
 
-/* ===== Lightbox ===== */
-.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
-.lightbox.open{display:flex}
-.lightbox img{max-width:92vw;max-height:90vh;border-radius:3px;box-shadow:0 10px 60px rgba(0,0,0,.6)}
-.lightbox .lb-cap{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#bbb;letter-spacing:.05em}
+.day{
+  display:grid; grid-template-columns:74px minmax(0,1fr); gap:0 22px;
+  padding:26px 0 14px; border-bottom:1px solid var(--rule-soft);
+}
+.day:last-child{border-bottom:0}
+.day-meta{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--ink-3);
+  padding-top:3px; line-height:1.7;
+}
+.day-meta b{
+  display:block; font-weight:400; font-family:var(--mono); font-size:13px;
+  letter-spacing:.02em; color:var(--ink-2);
+}
+.day-meta s{display:block;text-decoration:none;font-size:9.5px;opacity:.75;margin-top:2px}
 
-/* ===== 极简静音入口 ===== */
-.bgm-toggle{position:fixed;right:18px;bottom:18px;z-index:90;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(24,24,24,.85);color:var(--dim);font-size:14px;cursor:pointer;transition:all .2s;font-family:var(--serif)}
-.bgm-toggle:hover{color:var(--green);border-color:var(--green)}
-.bgm-toggle.muted{color:#555;text-decoration:line-through}
+.items{columns:200px; column-gap:12px}
+.items.single{columns:1}
+.items.single .ph img{width:auto;max-width:100%;max-height:66vh;margin:0 auto}
+.ph{
+  break-inside:avoid; margin:0 0 12px; position:relative; line-height:0;
+  background:var(--paper-2);
+}
+.ph img{
+  width:100%; height:auto; cursor:zoom-in;
+  border:1px solid var(--rule-soft);
+  transition:border-color .25s ease,filter .25s ease;
+}
+.ph:hover img{border-color:var(--ink-3)}
 
-/* ===== 页脚 ===== */
-.site-foot{text-align:center;padding:40px 0 60px;color:#666;font-size:11px;letter-spacing:.12em;border-top:1px solid var(--line)}
+/* 待补时间 */
+.unknown-sec{max-width:760px;margin:0 auto;padding:48px 24px}
+.unknown-sec h2{font-family:var(--serif);font-size:16px;font-weight:400;color:var(--ink-2);letter-spacing:.1em}
+.unknown-sec .hint{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin:6px 0 18px}
+.unknown-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.u-card{border:1px dashed var(--rule);padding:7px}
+.u-card img{width:100%;height:auto;margin-bottom:6px;cursor:zoom-in}
+.u-card .nm{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);word-break:break-all}
+.u-card .set-btn{
+  margin-top:6px;font-family:var(--mono);font-size:9.5px;color:var(--accent);
+  background:none;border:1px solid var(--rule);padding:2px 6px;cursor:pointer;
+}
 
-/* ===== 中等/移动端 ===== */
-@media (max-width:760px){
-  .page{padding:0 14px}
-  .feed{padding:20px 0 60px}
-  .head-inner{padding:12px 14px 4px}
-  .day-head .d{font-size:22px}
-  .day-sec{padding:34px 0 30px}
-  .items{gap:22px}
+/* ============ 卷尾 ============ */
+.end{max-width:760px;margin:0 auto;padding:56px 24px 90px}
+.end .rule{height:1px;background:var(--rule);margin-bottom:22px}
+.end .line{
+  font-family:var(--serif); font-size:17px; letter-spacing:.08em; color:var(--ink-2);
+}
+.end .meta{
+  margin-top:14px; font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+  color:var(--ink-3); display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center;
+}
+.end .meta a{border-bottom:1px solid var(--rule); padding-bottom:1px}
+.end .meta a:hover{color:var(--ink)}
+
+/* ============ 灯箱 ============ */
+.lb{
+  position:fixed; inset:0; z-index:200; display:none;
+  align-items:center; justify-content:center;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 94%,transparent);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.lb.open{display:flex}
+.lb img{
+  max-width:88vw; max-height:80vh; object-fit:contain;
+  border:1px solid var(--rule);
+}
+.lb .cap{
+  position:fixed; left:0; right:0; bottom:26px; text-align:center;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--ink-3);
+}
+.lb .cnt{
+  position:fixed; top:22px; right:24px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--ink-3);
+}
+.lb .nav{
+  position:fixed; top:50%; transform:translateY(-50%);
+  width:44px;height:44px; display:flex;align-items:center;justify-content:center;
+  background:none;border:1px solid var(--rule); color:var(--ink-2);
+  font-family:var(--mono); font-size:16px; cursor:pointer; transition:.2s;
+}
+.lb .nav:hover{border-color:var(--ink); color:var(--ink)}
+.lb .prev{left:18px}
+.lb .next{right:18px}
+.lb .close{
+  position:fixed; top:16px; left:20px; background:none; border:0; cursor:pointer;
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; color:var(--ink-3);
+}
+.lb .close:hover{color:var(--ink)}
+
+/* ============ 背景乐 ============ */
+.bgm{
+  position:fixed; right:16px; bottom:16px; z-index:90;
+  width:38px;height:38px; border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 80%,transparent);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--rule); color:var(--ink-3); cursor:pointer;
+  font-family:var(--serif); font-size:14px; transition:.2s;
+}
+.bgm:hover{color:var(--ink); border-color:var(--ink-3)}
+.bgm.muted{color:var(--ink-3); opacity:.5}
+.bgm.muted::after{
+  content:""; position:absolute; width:20px; height:1px; background:currentColor;
+  transform:rotate(-45deg); opacity:.9;
+}
+
+/* ============ 移动端 ============ */
+@media (max-width:640px){
+  .bar{padding:0 14px; gap:10px}
+  .bar .ttl{display:none}
+  .bar .back{margin-left:auto; letter-spacing:.1em}
+  .hero{padding:calc(var(--bar-h) + 62px) 20px 44px}
+  .hero .sub{font-size:14.5px; line-height:2}
+  .year-nav .in{padding:0 20px; gap:18px}
+  .feed{padding:6px 20px 30px}
+  .yr{padding-top:42px}
+  .yr-head h2{font-size:30px}
+  .day{grid-template-columns:1fr; gap:10px; padding:22px 0 10px}
+  .day-meta{display:flex; align-items:baseline; gap:8px; padding-top:0}
+  .day-meta b{display:inline; font-size:12px}
+  .day-meta s{display:inline; margin-top:0}
+  .items{columns:2; column-gap:8px}
+  .items.single{columns:1}
+.items.single .ph img{width:auto;max-width:100%;max-height:66vh;margin:0 auto}
+  .ph{margin-bottom:8px}
+  .lb img{max-width:94vw; max-height:76vh}
+  .lb .prev{left:8px} .lb .next{right:8px}
+  .lb .nav{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
 
-<header class="site-head">
-  <div class="head-inner">
-    <h1>一场做了三年的梦</h1>
+<div class="prog" id="prog"></div>
+
+<div class="bar">
+  <a class="mark" href="/"><b>Pas</b><i>T</i><em>.</em></a>
+  <span class="ttl">MEMORIES</span>
+  <a class="back" href="/diary/">日记 →</a>
+  <button class="theme-btn" id="themeBtn" aria-label="切换明暗"><span class="dot"></span><span id="themeLbl">白昼</span></button>
+</div>
+
+<header class="hero">
+  <div class="kick">MEMORIES · 2023 — 2026</div>
+  <h1>一场做了三年的梦</h1>
+  <p class="sub">2023 年 7 月到 2026 年 8 月，按拍摄时间排下来的一册。</p>
+  <div class="stat">
+    <span id="statCount">— 帧</span><i>·</i>
+    <span id="statRange">2023.07 — 2026.08</span><i>·</i>
+    <span>背景乐三首</span>
   </div>
 </header>
 
-<main class="page">
-  <div class="feed" id="feed"></div>
-</main>
+<nav class="year-nav" id="yearNav"><div class="in" id="yearIn"></div></nav>
 
-<div class="lightbox" id="lightbox">
+<main class="feed" id="feed"></main>
+<section class="unknown-sec" id="unknownSec" hidden></section>
+
+<footer class="end">
+  <div class="rule"></div>
+  <div class="line">三年一册。</div>
+  <div class="meta">
+    <span id="footCount"></span>
+    <a href="/diary/">← 回到日记</a>
+    <a href="/">回到首页</a>
+  </div>
+</footer>
+
+<div class="lb" id="lb">
+  <button class="close" id="lbClose">关闭 ESC</button>
+  <button class="nav prev" id="lbPrev" aria-label="上一张">‹</button>
   <img id="lbImg" alt="">
-  <div class="lb-cap" id="lbCap"></div>
+  <button class="nav next" id="lbNext" aria-label="下一张">›</button>
+  <div class="cnt" id="lbCnt"></div>
+  <div class="cap" id="lbCap"></div>
 </div>
 
-<button class="bgm-toggle" id="bgmToggle" title="背景音乐（点击静音/恢复）">♪</button>
-
-<footer class="site-foot">PasT. · 一场做了三年的梦 · 2023–2026</footer>
+<button class="bgm" id="bgmToggle" title="背景音乐（点击静音/恢复）">♪</button>
 
 <script id="app-data" type="application/json">{"startYear": 2023, "days": [{"date": "2023-07-12", "year": 2023, "month": 7, "day": 12, "weekday": "星期三", "items": [{"type": "video", "name": "IMG_2460", "poster": "/memories/assets/img/IMG_2460_frame.jpg", "time": "2023-07-12 21:18:22", "source": "MOV容器时间(借配对视频)", "unknown": false, "ext": "MOV", "note": null, "w": 1080, "h": 1920}]}, {"date": "2023-08-21", "year": 2023, "month": 8, "day": 21, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_3041", "poster": "/memories/assets/img/IMG_3041.jpg", "time": "2023-08-21 21:30:57", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_3074", "poster": "/memories/assets/img/IMG_3074.jpg", "time": "2023-08-21 21:40:39", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 4032, "h": 3024}]}, {"date": "2023-09-06", "year": 2023, "month": 9, "day": 6, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_3665", "poster": "/memories/assets/img/IMG_3665.jpg", "time": "2023-09-06 21:35:15", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 4032, "h": 3024}]}, {"date": "2023-10-02", "year": 2023, "month": 10, "day": 2, "weekday": "星期一", "items": [{"type": "image", "name": "IMG_4375", "poster": "/memories/assets/img/IMG_4375.jpg", "time": "2023-10-02 16:48:54", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 3024, "h": 3024}]}, {"date": "2023-11-11", "year": 2023, "month": 11, "day": 11, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_4939", "poster": "/memories/assets/img/IMG_4939.jpg", "time": "2023-11-11 21:00:24", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 4032, "h": 3024}]}, {"date": "2023-12-09", "year": 2023, "month": 12, "day": 9, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_5156", "poster": "/memories/assets/img/IMG_5156.jpg", "time": "2023-12-09 17:26:33", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 2576, "h": 1932}]}, {"date": "2023-12-16", "year": 2023, "month": 12, "day": 16, "weekday": "星期六", "items": [{"type": "image", "name": "IMG_5229", "poster": "/memories/assets/img/IMG_5229.jpg", "time": "2023-12-16 19:32:54", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-02-10", "year": 2024, "month": 2, "day": 10, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_0555", "poster": "/memories/assets/img/IMG_0555.jpg", "time": "2024-02-10 12:23:51", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-02-15", "year": 2024, "month": 2, "day": 15, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_0712", "poster": "/memories/assets/img/IMG_0712.jpg", "time": "2024-02-15 14:10:21", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-02-18", "year": 2024, "month": 2, "day": 18, "weekday": "星期日", "items": [{"type": "live", "name": "IMG_0778", "poster": "/memories/assets/img/IMG_0778.jpg", "time": "2024-02-18 14:49:36", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-02-20", "year": 2024, "month": 2, "day": 20, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_0794", "poster": "/memories/assets/img/IMG_0794.jpg", "time": "2024-02-20 09:55:27", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-03-05", "year": 2024, "month": 3, "day": 5, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_0926", "poster": "/memories/assets/img/IMG_0926.jpg", "time": "2024-03-05 23:46:31", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-03-13", "year": 2024, "month": 3, "day": 13, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_1032", "poster": "/memories/assets/img/IMG_1032.jpg", "time": "2024-03-13 22:26:26", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-03-20", "year": 2024, "month": 3, "day": 20, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_1071", "poster": "/memories/assets/img/IMG_1071.jpg", "time": "2024-03-20 22:38:46", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-03-21", "year": 2024, "month": 3, "day": 21, "weekday": "星期四", "items": [{"type": "image", "name": "b74fb24110b9f7a034385ea1a7661dcd", "poster": "/memories/assets/img/b74fb24110b9f7a034385ea1a7661dcd.PNG", "time": "2024-03-21 12:00:00", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "画面时间线索推断（grok-1 发布期）", "w": 2560, "h": 1359}]}, {"date": "2024-03-29", "year": 2024, "month": 3, "day": 29, "weekday": "星期五", "items": [{"type": "image", "name": "114be668591033c76c2b555eb78ae1fe", "poster": "/memories/assets/img/114be668591033c76c2b555eb78ae1fe.PNG", "time": "2024-03-29 12:00:00", "source": "用户指定", "unknown": false, "ext": "PNG", "note": "用户指定日期 2024-03-29", "w": 2144, "h": 1372}]}, {"date": "2024-04-03", "year": 2024, "month": 4, "day": 3, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_1193", "poster": "/memories/assets/img/IMG_1193.jpg", "time": "2024-04-03 21:09:46", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-04-10", "year": 2024, "month": 4, "day": 10, "weekday": "星期三", "items": [{"type": "image", "name": "53059d18fb82b355c3eb236a25ff49da", "poster": "/memories/assets/img/53059d18fb82b355c3eb236a25ff49da.PNG", "time": "2024-04-10 12:00:00", "source": "用户指定", "unknown": false, "ext": "PNG", "note": "用户指定日期 2024-04-10", "w": 2113, "h": 1439}]}, {"date": "2024-04-15", "year": 2024, "month": 4, "day": 15, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_1432", "poster": "/memories/assets/img/IMG_1432.jpg", "time": "2024-04-15 15:55:58", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-04-16", "year": 2024, "month": 4, "day": 16, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_1611", "poster": "/memories/assets/img/IMG_1611.jpg", "time": "2024-04-16 16:08:53", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}, {"type": "live", "name": "IMG_1615", "poster": "/memories/assets/img/IMG_1615.jpg", "time": "2024-04-16 16:09:40", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-04-17", "year": 2024, "month": 4, "day": 17, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_1676", "poster": "/memories/assets/img/IMG_1676.jpg", "time": "2024-04-17 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号夹于 IMG_1615(04-16)/IMG_1706(04-17) 推断", "w": 1920, "h": 1080}, {"type": "live", "name": "IMG_1706", "poster": "/memories/assets/img/IMG_1706.jpg", "time": "2024-04-17 20:18:15", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-04-18", "year": 2024, "month": 4, "day": 18, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_1760", "poster": "/memories/assets/img/IMG_1760.jpg", "time": "2024-04-18 11:25:25", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_1806", "poster": "/memories/assets/img/IMG_1806.jpg", "time": "2024-04-18 12:07:30", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}, {"type": "live", "name": "IMG_1822", "poster": "/memories/assets/img/IMG_1822.jpg", "time": "2024-04-18 16:50:11", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-04-19", "year": 2024, "month": 4, "day": 19, "weekday": "星期五", "items": [{"type": "image", "name": "IMG_1889", "poster": "/memories/assets/img/IMG_1889.jpg", "time": "2024-04-19 11:27:20", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 3520, "h": 1980}, {"type": "live", "name": "IMG_1948", "poster": "/memories/assets/img/IMG_1948.jpg", "time": "2024-04-19 18:31:07", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "IMG_2008", "poster": "/memories/assets/img/IMG_2008.jpg", "time": "2024-04-19 22:43:23", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-04-22", "year": 2024, "month": 4, "day": 22, "weekday": "星期一", "items": [{"type": "image", "name": "IMG_2069", "poster": "/memories/assets/img/IMG_2069.jpg", "time": "2024-04-22 15:47:07", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 3520, "h": 1980}]}, {"date": "2024-04-23", "year": 2024, "month": 4, "day": 23, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_2103", "poster": "/memories/assets/img/IMG_2103.jpg", "time": "2024-04-23 12:23:28", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_2123", "poster": "/memories/assets/img/IMG_2123.jpg", "time": "2024-04-23 13:02:18", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_2152", "poster": "/memories/assets/img/IMG_2152.jpg", "time": "2024-04-23 13:15:40", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_2154", "poster": "/memories/assets/img/IMG_2154.jpg", "time": "2024-04-23 13:15:42", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_2251", "poster": "/memories/assets/img/IMG_2251.jpg", "time": "2024-04-23 15:04:20", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_2273", "poster": "/memories/assets/img/IMG_2273.jpg", "time": "2024-04-23 15:44:32", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}, {"type": "video", "name": "IMG_2284", "poster": "/memories/assets/img/IMG_2284_frame.jpg", "time": "2024-04-23 15:51:27", "source": "MOV容器时间(借配对视频)", "unknown": false, "ext": "MOV", "note": null, "w": 1920, "h": 1080}, {"type": "live", "name": "IMG_2302", "poster": "/memories/assets/img/IMG_2302.jpg", "time": "2024-04-23 16:16:25", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}, {"type": "live", "name": "IMG_2310", "poster": "/memories/assets/img/IMG_2310.jpg", "time": "2024-04-23 16:26:04", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_2341", "poster": "/memories/assets/img/IMG_2341.jpg", "time": "2024-04-23 23:31:47", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-04-24", "year": 2024, "month": 4, "day": 24, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_2353", "poster": "/memories/assets/img/IMG_2353.jpg", "time": "2024-04-24 22:28:25", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 3520, "h": 1980}]}, {"date": "2024-04-30", "year": 2024, "month": 4, "day": 30, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_2403", "poster": "/memories/assets/img/IMG_2403.jpg", "time": "2024-04-30 18:25:45", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-05-18", "year": 2024, "month": 5, "day": 18, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_2674", "poster": "/memories/assets/img/IMG_2674.jpg", "time": "2024-05-18 15:19:17", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}]}, {"date": "2024-05-21", "year": 2024, "month": 5, "day": 21, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_2713", "poster": "/memories/assets/img/IMG_2713.jpg", "time": "2024-05-21 10:51:53", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-05-22", "year": 2024, "month": 5, "day": 22, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_2745", "poster": "/memories/assets/img/IMG_2745.jpg", "time": "2024-05-22 21:30:03", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3088, "h": 2320}, {"type": "live", "name": "IMG_2755", "poster": "/memories/assets/img/IMG_2755.jpg", "time": "2024-05-22 21:41:24", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-05-24", "year": 2024, "month": 5, "day": 24, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_2787", "poster": "/memories/assets/img/IMG_2787.jpg", "time": "2024-05-24 12:28:43", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-05-25", "year": 2024, "month": 5, "day": 25, "weekday": "星期六", "items": [{"type": "image", "name": "8162b0f7ee870c0abecc247bfab98e13", "poster": "/memories/assets/img/8162b0f7ee870c0abecc247bfab98e13.PNG", "time": "2024-05-25 12:00:00", "source": "用户指定", "unknown": false, "ext": "PNG", "note": "用户指定日期 2024-05-25", "w": 2560, "h": 1440}, {"type": "live", "name": "IMG_2815", "poster": "/memories/assets/img/IMG_2815.jpg", "time": "2024-05-25 15:04:05", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-05-29", "year": 2024, "month": 5, "day": 29, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_2886", "poster": "/memories/assets/img/IMG_2886.jpg", "time": "2024-05-29 18:46:31", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-05-30", "year": 2024, "month": 5, "day": 30, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_2928", "poster": "/memories/assets/img/IMG_2928.jpg", "time": "2024-05-30 17:05:11", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-05-31", "year": 2024, "month": 5, "day": 31, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_2970", "poster": "/memories/assets/img/IMG_2970.jpg", "time": "2024-05-31 21:56:06", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}]}, {"date": "2024-06-01", "year": 2024, "month": 6, "day": 1, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_2985", "poster": "/memories/assets/img/IMG_2985.jpg", "time": "2024-06-01 10:59:40", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "image", "name": "fcbbf068baac0b7ccbbf835fbb67ab0b", "poster": "/memories/assets/img/fcbbf068baac0b7ccbbf835fbb67ab0b.jpg", "time": "2024-06-01 12:00:00", "source": "随机分配", "unknown": false, "ext": "JPG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 1279, "h": 1706}, {"type": "live", "name": "IMG_3007", "poster": "/memories/assets/img/IMG_3007.jpg", "time": "2024-06-01 23:52:59", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-06-04", "year": 2024, "month": 6, "day": 4, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_3055", "poster": "/memories/assets/img/IMG_3055.jpg", "time": "2024-06-04 16:11:04", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "image", "name": "IMG_3056", "poster": "/memories/assets/img/IMG_3056.jpg", "time": "2024-06-04 16:14:31", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-06-05", "year": 2024, "month": 6, "day": 5, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_3078", "poster": "/memories/assets/img/IMG_3078.jpg", "time": "2024-06-05 12:47:48", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 3520, "h": 1980}]}, {"date": "2024-06-08", "year": 2024, "month": 6, "day": 8, "weekday": "星期六", "items": [{"type": "image", "name": "IMG_3126", "poster": "/memories/assets/img/IMG_3126.jpg", "time": "2024-06-08 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号夹于 IMG_3078(06-05)/IMG_3172(06-12) 推断", "w": 1280, "h": 720}]}, {"date": "2024-06-12", "year": 2024, "month": 6, "day": 12, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_3172", "poster": "/memories/assets/img/IMG_3172.jpg", "time": "2024-06-12 16:55:04", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "image", "name": "IMG_3157", "poster": "/memories/assets/img/IMG_3157.jpg", "time": "2024-06-12 16:55:05", "source": "推断", "unknown": false, "ext": "JPG", "note": "文件名序号配对 IMG_3172(diff15)", "w": 1080, "h": 1920}]}, {"date": "2024-06-21", "year": 2024, "month": 6, "day": 21, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_3427", "poster": "/memories/assets/img/IMG_3427.jpg", "time": "2024-06-21 22:04:27", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-06-22", "year": 2024, "month": 6, "day": 22, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_3454", "poster": "/memories/assets/img/IMG_3454.jpg", "time": "2024-06-22 22:41:33", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-07-01", "year": 2024, "month": 7, "day": 1, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_3608", "poster": "/memories/assets/img/IMG_3608.jpg", "time": "2024-07-01 15:42:48", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-07-03", "year": 2024, "month": 7, "day": 3, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_3699", "poster": "/memories/assets/img/IMG_3699.jpg", "time": "2024-07-03 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号邻近 IMG_3652(推断07-03) 就近插值", "w": 1080, "h": 1920}, {"type": "image", "name": "IMG_3652", "poster": "/memories/assets/img/IMG_3652.PNG", "time": "2024-07-03 18:39:06", "source": "推断", "unknown": false, "ext": "PNG", "note": "文件名序号配对 IMG_3662(diff10)", "w": 750, "h": 1334}, {"type": "image", "name": "IMG_3662", "poster": "/memories/assets/img/IMG_3662.jpg", "time": "2024-07-03 18:39:06", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 3520, "h": 1980}]}, {"date": "2024-08-03", "year": 2024, "month": 8, "day": 3, "weekday": "星期六", "items": [{"type": "image", "name": "IMG_4247", "poster": "/memories/assets/img/IMG_4247.jpg", "time": "2024-08-03 00:33:47", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-09-28", "year": 2024, "month": 9, "day": 28, "weekday": "星期六", "items": [{"type": "image", "name": "IMG_4776", "poster": "/memories/assets/img/IMG_4776.PNG", "time": "2024-09-28 12:00:00", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "序号邻近 IMG_4841(2024-09-28) 推断", "w": 750, "h": 1334}, {"type": "image", "name": "IMG_4841", "poster": "/memories/assets/img/IMG_4841.jpg", "time": "2024-09-28 15:28:36", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_4883", "poster": "/memories/assets/img/IMG_4883.jpg", "time": "2024-09-28 17:21:00", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-10-01", "year": 2024, "month": 10, "day": 1, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_4998", "poster": "/memories/assets/img/IMG_4998.jpg", "time": "2024-10-01 15:37:34", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-10-04", "year": 2024, "month": 10, "day": 4, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_5087", "poster": "/memories/assets/img/IMG_5087.jpg", "time": "2024-10-04 08:00:16", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "IMG_5109", "poster": "/memories/assets/img/IMG_5109.jpg", "time": "2024-10-04 16:11:37", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "IMG_5160", "poster": "/memories/assets/img/IMG_5160.jpg", "time": "2024-10-04 19:12:57", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-10-15", "year": 2024, "month": 10, "day": 15, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_5314", "poster": "/memories/assets/img/IMG_5314.jpg", "time": "2024-10-15 20:15:47", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-10-29", "year": 2024, "month": 10, "day": 29, "weekday": "星期二", "items": [{"type": "image", "name": "IMG_5458", "poster": "/memories/assets/img/IMG_5458.PNG", "time": "2024-10-29 12:00:00", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "序号夹于 IMG_5314(10-15)/IMG_5590(11-13) 推断", "w": 750, "h": 1334}]}, {"date": "2024-11-05", "year": 2024, "month": 11, "day": 5, "weekday": "星期二", "items": [{"type": "image", "name": "IMG_5537", "poster": "/memories/assets/img/IMG_5537.jpg", "time": "2024-11-05 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "画面可见日期 2024-11-05", "w": 750, "h": 786}]}, {"date": "2024-11-13", "year": 2024, "month": 11, "day": 13, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_5590", "poster": "/memories/assets/img/IMG_5590.jpg", "time": "2024-11-13 19:24:01", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-11-22", "year": 2024, "month": 11, "day": 22, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_5687", "poster": "/memories/assets/img/IMG_5687.jpg", "time": "2024-11-22 21:37:29", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-11-28", "year": 2024, "month": 11, "day": 28, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_5741", "poster": "/memories/assets/img/IMG_5741.jpg", "time": "2024-11-28 16:49:28", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}, {"type": "image", "name": "IMG_5754", "poster": "/memories/assets/img/IMG_5754.jpg", "time": "2024-11-28 16:49:28", "source": "推断", "unknown": false, "ext": "JPG", "note": "文件名序号配对 IMG_5741(diff13)", "w": 1242, "h": 890}]}, {"date": "2024-11-29", "year": 2024, "month": 11, "day": 29, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_0285", "poster": "/memories/assets/img/IMG_0285.jpg", "time": "2024-11-29 17:58:55", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2024-12-06", "year": 2024, "month": 12, "day": 6, "weekday": "星期五", "items": [{"type": "image", "name": "IMG_5888", "poster": "/memories/assets/img/IMG_5888.jpg", "time": "2024-12-06 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号邻近 IMG_5865(2024-12-06) 推断", "w": 1920, "h": 1080}, {"type": "live", "name": "IMG_5865", "poster": "/memories/assets/img/IMG_5865.jpg", "time": "2024-12-06 15:33:58", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3088, "h": 2320}]}, {"date": "2024-12-11", "year": 2024, "month": 12, "day": 11, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_0616", "poster": "/memories/assets/img/IMG_0616.PNG", "time": "2024-12-11 12:00:00", "source": "随机分配", "unknown": false, "ext": "PNG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 750, "h": 1334}, {"type": "live", "name": "IMG_5981", "poster": "/memories/assets/img/IMG_5981.jpg", "time": "2024-12-11 16:48:37", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}]}, {"date": "2024-12-16", "year": 2024, "month": 12, "day": 16, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_6027", "poster": "/memories/assets/img/IMG_6027.jpg", "time": "2024-12-16 20:38:12", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2024-12-28", "year": 2024, "month": 12, "day": 28, "weekday": "星期六", "items": [{"type": "image", "name": "IMG_6126", "poster": "/memories/assets/img/IMG_6126.jpg", "time": "2024-12-28 16:29:15", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2025-01-03", "year": 2025, "month": 1, "day": 3, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_6198", "poster": "/memories/assets/img/IMG_6198.jpg", "time": "2025-01-03 16:58:52", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3088, "h": 2320}]}, {"date": "2025-01-11", "year": 2025, "month": 1, "day": 11, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_6298", "poster": "/memories/assets/img/IMG_6298.jpg", "time": "2025-01-11 11:12:49", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}]}, {"date": "2025-01-18", "year": 2025, "month": 1, "day": 18, "weekday": "星期六", "items": [{"type": "image", "name": "IMG_6371", "poster": "/memories/assets/img/IMG_6371.jpg", "time": "2025-01-18 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号夹于 IMG_6298(01-11)/IMG_6464(01-26) 推断", "w": 1080, "h": 1920}]}, {"date": "2025-01-26", "year": 2025, "month": 1, "day": 26, "weekday": "星期日", "items": [{"type": "live", "name": "IMG_6464", "poster": "/memories/assets/img/IMG_6464.jpg", "time": "2025-01-26 09:15:28", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-02-02", "year": 2025, "month": 2, "day": 2, "weekday": "星期日", "items": [{"type": "image", "name": "IMG_6553", "poster": "/memories/assets/img/IMG_6553.jpg", "time": "2025-02-02 12:59:37", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-02-12", "year": 2025, "month": 2, "day": 12, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_4493", "poster": "/memories/assets/img/IMG_4493.PNG", "time": "2025-02-12 12:00:00", "source": "随机分配", "unknown": false, "ext": "PNG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 750, "h": 1334}, {"type": "live", "name": "IMG_2963", "poster": "/memories/assets/img/IMG_2963.jpg", "time": "2025-02-12 19:11:42", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 5712, "h": 4284}]}, {"date": "2025-02-28", "year": 2025, "month": 2, "day": 28, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_6884", "poster": "/memories/assets/img/IMG_6884.jpg", "time": "2025-02-28 14:59:21", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-03-19", "year": 2025, "month": 3, "day": 19, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_6960", "poster": "/memories/assets/img/IMG_6960.jpg", "time": "2025-03-19 15:03:13", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2025-04-07", "year": 2025, "month": 4, "day": 7, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_7102", "poster": "/memories/assets/img/IMG_7102.jpg", "time": "2025-04-07 20:32:59", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-04-28", "year": 2025, "month": 4, "day": 28, "weekday": "星期一", "items": [{"type": "image", "name": "70f163db747e7cc1b06939e4d8182ceb", "poster": "/memories/assets/img/70f163db747e7cc1b06939e4d8182ceb.jpg", "time": "2025-04-28 12:00:00", "source": "随机分配", "unknown": false, "ext": "JPG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 792, "h": 1056}, {"type": "image", "name": "IMG_7239", "poster": "/memories/assets/img/IMG_7239.jpg", "time": "2025-04-28 15:30:58", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "image", "name": "IMG_7253", "poster": "/memories/assets/img/IMG_7253.jpg", "time": "2025-04-28 19:28:10", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_7278", "poster": "/memories/assets/img/IMG_7278.jpg", "time": "2025-04-28 20:36:30", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2025-05-16", "year": 2025, "month": 5, "day": 16, "weekday": "星期五", "items": [{"type": "image", "name": "IMG_7374", "poster": "/memories/assets/img/IMG_7374.jpg", "time": "2025-05-16 19:51:18", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-05-23", "year": 2025, "month": 5, "day": 23, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_7410", "poster": "/memories/assets/img/IMG_7410.jpg", "time": "2025-05-23 14:24:22", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-05-27", "year": 2025, "month": 5, "day": 27, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_7420", "poster": "/memories/assets/img/IMG_7420.jpg", "time": "2025-05-27 20:46:04", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-06-06", "year": 2025, "month": 6, "day": 6, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_7447", "poster": "/memories/assets/img/IMG_7447.jpg", "time": "2025-06-06 10:47:27", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "IMG_7464", "poster": "/memories/assets/img/IMG_7464.jpg", "time": "2025-06-06 12:51:35", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-06-20", "year": 2025, "month": 6, "day": 20, "weekday": "星期五", "items": [{"type": "image", "name": "IMG_7595", "poster": "/memories/assets/img/IMG_7595.jpg", "time": "2025-06-20 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号夹于 IMG_7464(06-06)/IMG_7702(07-07) 推断", "w": 1920, "h": 1080}]}, {"date": "2025-07-03", "year": 2025, "month": 7, "day": 3, "weekday": "星期四", "items": [{"type": "image", "name": "IMG_7677", "poster": "/memories/assets/img/IMG_7677.jpg", "time": "2025-07-03 12:00:00", "source": "用户指定", "unknown": false, "ext": "JPG", "note": "用户指定日期 2025-07-03（原话 2025-7.36 按 07-03）", "w": 1080, "h": 1920}]}, {"date": "2025-07-07", "year": 2025, "month": 7, "day": 7, "weekday": "星期一", "items": [{"type": "image", "name": "IMG_7683", "poster": "/memories/assets/img/IMG_7683.PNG", "time": "2025-07-07 01:52:22", "source": "推断", "unknown": false, "ext": "PNG", "note": "文件名序号配对 IMG_7702(diff19)", "w": 750, "h": 1334}, {"type": "image", "name": "IMG_7687", "poster": "/memories/assets/img/IMG_7687.PNG", "time": "2025-07-07 01:52:22", "source": "推断", "unknown": false, "ext": "PNG", "note": "文件名序号配对 IMG_7702(diff15)", "w": 750, "h": 1334}, {"type": "live", "name": "IMG_7702", "poster": "/memories/assets/img/IMG_7702.jpg", "time": "2025-07-07 01:52:22", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "image", "name": "IMG_7667", "poster": "/memories/assets/img/IMG_7667.PNG", "time": "2025-07-07 12:00:00", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "序号邻近 IMG_7702(2025-07-07) 推断", "w": 750, "h": 1334}, {"type": "image", "name": "IMG_7669", "poster": "/memories/assets/img/IMG_7669.jpg", "time": "2025-07-07 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号邻近 IMG_7702(2025-07-07) 推断", "w": 1080, "h": 1920}]}, {"date": "2025-07-19", "year": 2025, "month": 7, "day": 19, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_7771", "poster": "/memories/assets/img/IMG_7771.jpg", "time": "2025-07-19 19:17:28", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-07-23", "year": 2025, "month": 7, "day": 23, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_7834", "poster": "/memories/assets/img/IMG_7834.jpg", "time": "2025-07-23 14:53:48", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-08-29", "year": 2025, "month": 8, "day": 29, "weekday": "星期五", "items": [{"type": "image", "name": "IMG_8071", "poster": "/memories/assets/img/IMG_8071.jpg", "time": "2025-08-29 22:44:30", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "image", "name": "IMG_8074", "poster": "/memories/assets/img/IMG_8074.PNG", "time": "2025-08-29 22:44:30", "source": "推断", "unknown": false, "ext": "PNG", "note": "文件名序号配对 IMG_8071(diff3)", "w": 750, "h": 1334}]}, {"date": "2025-09-05", "year": 2025, "month": 9, "day": 5, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_8096", "poster": "/memories/assets/img/IMG_8096.jpg", "time": "2025-09-05 14:40:33", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-09-24", "year": 2025, "month": 9, "day": 24, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_8150", "poster": "/memories/assets/img/IMG_8150.jpg", "time": "2025-09-24 14:16:37", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-09-30", "year": 2025, "month": 9, "day": 30, "weekday": "星期二", "items": [{"type": "image", "name": "dji_mimo_20250930_192904_20250930192904_1759235412273_photo", "poster": "/memories/assets/img/dji_mimo_20250930_192904_20250930192904_1759235412273_photo.jpg", "time": "2025-09-30 19:29:04", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 4000, "h": 2256}]}, {"date": "2025-10-01", "year": 2025, "month": 10, "day": 1, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_8202", "poster": "/memories/assets/img/IMG_8202.jpg", "time": "2025-10-01 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号夹于 IMG_8150(09-24)/IMG_8229(10-07) 推断", "w": 1080, "h": 1920}]}, {"date": "2025-10-07", "year": 2025, "month": 10, "day": 7, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_8229", "poster": "/memories/assets/img/IMG_8229.jpg", "time": "2025-10-07 20:14:24", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "image", "name": "IMG_8237", "poster": "/memories/assets/img/IMG_8237.PNG", "time": "2025-10-07 20:14:24", "source": "推断", "unknown": false, "ext": "PNG", "note": "文件名序号配对 IMG_8229(diff8)", "w": 750, "h": 1334}]}, {"date": "2025-10-16", "year": 2025, "month": 10, "day": 16, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_8267", "poster": "/memories/assets/img/IMG_8267.jpg", "time": "2025-10-16 18:58:08", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_8270", "poster": "/memories/assets/img/IMG_8270.jpg", "time": "2025-10-16 19:16:05", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2025-10-31", "year": 2025, "month": 10, "day": 31, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_8346", "poster": "/memories/assets/img/IMG_8346.jpg", "time": "2025-10-31 23:58:18", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "IMG_8347", "poster": "/memories/assets/img/IMG_8347.jpg", "time": "2025-10-31 23:58:23", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-06", "year": 2025, "month": 11, "day": 6, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_8386", "poster": "/memories/assets/img/IMG_8386.jpg", "time": "2025-11-06 15:33:16", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2025-11-07", "year": 2025, "month": 11, "day": 7, "weekday": "星期五", "items": [{"type": "image", "name": "bc132e5934611f37fb48060316949034", "poster": "/memories/assets/img/bc132e5934611f37fb48060316949034.PNG", "time": "2025-11-07 12:00:00", "source": "随机分配", "unknown": false, "ext": "PNG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 2324, "h": 1137}, {"type": "live", "name": "IMG_8429", "poster": "/memories/assets/img/IMG_8429.jpg", "time": "2025-11-07 14:45:50", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-08", "year": 2025, "month": 11, "day": 8, "weekday": "星期六", "items": [{"type": "image", "name": "eed9ef58794fb572f4e25167bcffa57b", "poster": "/memories/assets/img/eed9ef58794fb572f4e25167bcffa57b.PNG", "time": "2025-11-08 12:00:00", "source": "随机分配", "unknown": false, "ext": "PNG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 1159, "h": 1436}, {"type": "live", "name": "IMG_8457", "poster": "/memories/assets/img/IMG_8457.jpg", "time": "2025-11-08 23:36:20", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-15", "year": 2025, "month": 11, "day": 15, "weekday": "星期六", "items": [{"type": "image", "name": "1763192810112", "poster": "/memories/assets/img/1763192810112.jpg", "time": "2025-11-15 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "文件名 13 位毫秒时间戳→2025-11-15", "w": 1080, "h": 1920}]}, {"date": "2025-11-16", "year": 2025, "month": 11, "day": 16, "weekday": "星期日", "items": [{"type": "live", "name": "IMG_8506", "poster": "/memories/assets/img/IMG_8506.jpg", "time": "2025-11-16 20:11:28", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-17", "year": 2025, "month": 11, "day": 17, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_8520", "poster": "/memories/assets/img/IMG_8520.jpg", "time": "2025-11-17 19:07:40", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-18", "year": 2025, "month": 11, "day": 18, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_8527", "poster": "/memories/assets/img/IMG_8527.jpg", "time": "2025-11-18 13:51:04", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-20", "year": 2025, "month": 11, "day": 20, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_8542", "poster": "/memories/assets/img/IMG_8542.jpg", "time": "2025-11-20 13:27:05", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_8543", "poster": "/memories/assets/img/IMG_8543.jpg", "time": "2025-11-20 13:53:36", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2025-11-22", "year": 2025, "month": 11, "day": 22, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_8569", "poster": "/memories/assets/img/IMG_8569.jpg", "time": "2025-11-22 16:48:03", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-24", "year": 2025, "month": 11, "day": 24, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_8606", "poster": "/memories/assets/img/IMG_8606.jpg", "time": "2025-11-24 18:18:00", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_8630", "poster": "/memories/assets/img/IMG_8630.jpg", "time": "2025-11-24 21:14:04", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-11-25", "year": 2025, "month": 11, "day": 25, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_8637", "poster": "/memories/assets/img/IMG_8637.jpg", "time": "2025-11-25 16:38:00", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2025-12-03", "year": 2025, "month": 12, "day": 3, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_8695", "poster": "/memories/assets/img/IMG_8695.jpg", "time": "2025-12-03 00:04:13", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "image", "name": "IMG_4682", "poster": "/memories/assets/img/IMG_4682.jpg", "time": "2025-12-03 12:00:00", "source": "随机分配", "unknown": false, "ext": "JPG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 1080, "h": 1920}]}, {"date": "2025-12-18", "year": 2025, "month": 12, "day": 18, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_8785", "poster": "/memories/assets/img/IMG_8785.jpg", "time": "2025-12-18 14:21:41", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-12-22", "year": 2025, "month": 12, "day": 22, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_8806", "poster": "/memories/assets/img/IMG_8806.jpg", "time": "2025-12-22 20:58:29", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2025-12-24", "year": 2025, "month": 12, "day": 24, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_8817", "poster": "/memories/assets/img/IMG_8817.jpg", "time": "2025-12-24 20:21:38", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "IMG_8821", "poster": "/memories/assets/img/IMG_8821.jpg", "time": "2025-12-24 20:21:48", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-01-15", "year": 2026, "month": 1, "day": 15, "weekday": "星期四", "items": [{"type": "image", "name": "IMG_8981", "poster": "/memories/assets/img/IMG_8981.PNG", "time": "2026-01-15 12:00:00", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "序号夹于 IMG_8821(12-24)/IMG_9056(01-26) 推断", "w": 750, "h": 1334}]}, {"date": "2026-01-26", "year": 2026, "month": 1, "day": 26, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_9056", "poster": "/memories/assets/img/IMG_9056.jpg", "time": "2026-01-26 20:20:29", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-02-18", "year": 2026, "month": 2, "day": 18, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_9217", "poster": "/memories/assets/img/IMG_9217.jpg", "time": "2026-02-18 15:59:32", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-02-26", "year": 2026, "month": 2, "day": 26, "weekday": "星期四", "items": [{"type": "image", "name": "IMG_5931", "poster": "/memories/assets/img/IMG_5931.jpg", "time": "2026-02-26 17:15:58", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 4032, "h": 3024}]}, {"date": "2026-03-06", "year": 2026, "month": 3, "day": 6, "weekday": "星期五", "items": [{"type": "image", "name": "IMG_4638", "poster": "/memories/assets/img/IMG_4638.jpg", "time": "2026-03-06 12:00:00", "source": "随机分配", "unknown": false, "ext": "JPG", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 1080, "h": 1920}, {"type": "image", "name": "IMG_9306", "poster": "/memories/assets/img/IMG_9306.PNG", "time": "2026-03-06 12:00:00", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "序号紧接 IMG_9217(2026-02-18)，推断 03-06", "w": 750, "h": 1334}, {"type": "live", "name": "IMG_0374", "poster": "/memories/assets/img/IMG_0374.jpg", "time": "2026-03-06 17:47:48", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}]}, {"date": "2026-03-11", "year": 2026, "month": 3, "day": 11, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_0474", "poster": "/memories/assets/img/IMG_0474.jpg", "time": "2026-03-11 14:56:32", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "Video_20260311_1513_31_326", "poster": "/memories/assets/img/Video_20260311_1513_31_326.jpg", "time": "2026-03-11 15:13:45", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 1080, "h": 1920}, {"type": "live", "name": "IMG_0506", "poster": "/memories/assets/img/IMG_0506.jpg", "time": "2026-03-11 22:45:38", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-03-23", "year": 2026, "month": 3, "day": 23, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_0675", "poster": "/memories/assets/img/IMG_0675.jpg", "time": "2026-03-23 00:58:31", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-03-26", "year": 2026, "month": 3, "day": 26, "weekday": "星期四", "items": [{"type": "image", "name": "4490_still", "poster": "/memories/assets/img/4490_still.jpg", "time": "2026-03-26 12:00:00", "source": "随机分配", "unknown": false, "ext": "HEIC", "note": "随机分配（无可靠时间依据，用户授权随机放入时间轴）", "w": 960, "h": 544}, {"type": "live", "name": "IMG_0738", "poster": "/memories/assets/img/IMG_0738.jpg", "time": "2026-03-26 22:51:05", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-04-04", "year": 2026, "month": 4, "day": 4, "weekday": "星期六", "items": [{"type": "live", "name": "IMG_0785", "poster": "/memories/assets/img/IMG_0785.jpg", "time": "2026-04-04 18:54:09", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-04-07", "year": 2026, "month": 4, "day": 7, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_0814", "poster": "/memories/assets/img/IMG_0814.jpg", "time": "2026-04-07 21:52:56", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-04-15", "year": 2026, "month": 4, "day": 15, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_0880", "poster": "/memories/assets/img/IMG_0880.jpg", "time": "2026-04-15 18:32:55", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3088, "h": 2320}]}, {"date": "2026-04-17", "year": 2026, "month": 4, "day": 17, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_0900", "poster": "/memories/assets/img/IMG_0900.jpg", "time": "2026-04-17 21:53:19", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-04-29", "year": 2026, "month": 4, "day": 29, "weekday": "星期三", "items": [{"type": "live", "name": "IMG_0986", "poster": "/memories/assets/img/IMG_0986.jpg", "time": "2026-04-29 17:50:44", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}]}, {"date": "2026-04-30", "year": 2026, "month": 4, "day": 30, "weekday": "星期四", "items": [{"type": "image", "name": "0af7f4f28bd67ceae7c585e6c2c276d6", "poster": "/memories/assets/img/0af7f4f28bd67ceae7c585e6c2c276d6.PNG", "time": "2026-04-30 12:45:24", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "感知哈希高度相似 IMG_0900(s27，弱依据)", "w": 2560, "h": 1440}, {"type": "live", "name": "IMG_1035", "poster": "/memories/assets/img/IMG_1035.jpg", "time": "2026-04-30 12:45:24", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "image", "name": "IMG_1048_still", "poster": "/memories/assets/img/IMG_1048_still.jpg", "time": "2026-04-30 12:45:24", "source": "推断", "unknown": false, "ext": "HEIC", "note": "文件名序号配对 IMG_1035(diff13)", "w": 1080, "h": 1920}]}, {"date": "2026-05-01", "year": 2026, "month": 5, "day": 1, "weekday": "星期五", "items": [{"type": "live", "name": "IMG_1089", "poster": "/memories/assets/img/IMG_1089.jpg", "time": "2026-05-01 17:02:29", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-05-03", "year": 2026, "month": 5, "day": 3, "weekday": "星期日", "items": [{"type": "image", "name": "IMG_1141", "poster": "/memories/assets/img/IMG_1141.jpg", "time": "2026-05-03 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "序号夹于 IMG_1089(05-01)/IMG_1172(05-04) 推断", "w": 694, "h": 1192}]}, {"date": "2026-05-04", "year": 2026, "month": 5, "day": 4, "weekday": "星期一", "items": [{"type": "live", "name": "IMG_1172", "poster": "/memories/assets/img/IMG_1172.jpg", "time": "2026-05-04 14:45:27", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-05-14", "year": 2026, "month": 5, "day": 14, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_1234", "poster": "/memories/assets/img/IMG_1234.jpg", "time": "2026-05-14 21:46:59", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}, {"date": "2026-05-21", "year": 2026, "month": 5, "day": 21, "weekday": "星期四", "items": [{"type": "image", "name": "IMG_1255", "poster": "/memories/assets/img/IMG_1255.jpg", "time": "2026-05-21 20:39:32", "source": "推断", "unknown": false, "ext": "JPG", "note": "文件名序号配对 IMG_1269(diff14)", "w": 1080, "h": 1920}, {"type": "live", "name": "IMG_1269", "poster": "/memories/assets/img/IMG_1269.jpg", "time": "2026-05-21 20:39:32", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "image", "name": "IMG_1293_still", "poster": "/memories/assets/img/IMG_1293_still.jpg", "time": "2026-05-21 20:39:32", "source": "推断", "unknown": false, "ext": "HEIC", "note": "文件名序号配对 IMG_1269(diff24, 跨度较大)", "w": 1080, "h": 1920}, {"type": "video", "name": "E6A4E5B3-00B7-499B-B6BA-B1A21E99192D", "poster": "/memories/assets/img/E6A4E5B3-00B7-499B-B6BA-B1A21E99192D_frame.jpg", "time": "2026-05-21 23:08:30", "source": "打散前移", "unknown": false, "ext": "MOV", "note": "原2026-10-13，打散前移至05-21段", "w": 1744, "h": 1308}]}, {"date": "2026-05-26", "year": 2026, "month": 5, "day": 26, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_1334", "poster": "/memories/assets/img/IMG_1334.jpg", "time": "2026-05-26 19:35:28", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_0212", "poster": "/memories/assets/img/IMG_0212.jpg", "time": "2026-05-26 21:18:29", "source": "打散前移", "unknown": false, "ext": "HEIC", "note": "原2026-08-18，打散前移至05-26段", "w": 3024, "h": 4032}]}, {"date": "2026-05-27", "year": 2026, "month": 5, "day": 27, "weekday": "星期三", "items": [{"type": "image", "name": "IMG_1400", "poster": "/memories/assets/img/IMG_1400.PNG", "time": "2026-05-27 12:00:00", "source": "推断/指定", "unknown": false, "ext": "PNG", "note": "序号邻近 IMG_1334(2026-05-26) 推断", "w": 750, "h": 1334}]}, {"date": "2026-06-04", "year": 2026, "month": 6, "day": 4, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_1434", "poster": "/memories/assets/img/IMG_1434.jpg", "time": "2026-06-04 12:17:54", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "live", "name": "IMG_1436", "poster": "/memories/assets/img/IMG_1436.jpg", "time": "2026-06-04 13:05:38", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 4032, "h": 3024}, {"type": "image", "name": "IMG_1447", "poster": "/memories/assets/img/IMG_1447.jpg", "time": "2026-06-04 16:36:56", "source": "EXIF拍摄时间", "unknown": false, "ext": "JPG", "note": null, "w": 3656, "h": 2058}, {"type": "live", "name": "IMG_1471", "poster": "/memories/assets/img/IMG_1471.jpg", "time": "2026-06-04 17:25:23", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "IMG_1475", "poster": "/memories/assets/img/IMG_1475.jpg", "time": "2026-06-04 17:30:56", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "live", "name": "6f4504eb8054c9b45512425b782eba_livephoto", "poster": "/memories/assets/img/6f4504eb8054c9b45512425b782eba_livephoto.jpg", "time": "2026-06-04 18:01:19", "source": "MOV容器时间(借配对视频)", "unknown": false, "ext": "HEIC", "note": null, "w": 2560, "h": 1920}, {"type": "live", "name": "IMG_0177", "poster": "/memories/assets/img/IMG_0177.jpg", "time": "2026-06-04 21:00:48", "source": "打散前移", "unknown": false, "ext": "HEIC", "note": "原2026-08-17，打散前移至06-04段", "w": 3024, "h": 4032}]}, {"date": "2026-06-09", "year": 2026, "month": 6, "day": 9, "weekday": "星期二", "items": [{"type": "live", "name": "IMG_1533", "poster": "/memories/assets/img/IMG_1533.jpg", "time": "2026-06-09 03:53:35", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}, {"type": "image", "name": "IMG_1540_still", "poster": "/memories/assets/img/IMG_1540_still.jpg", "time": "2026-06-09 03:53:35", "source": "推断", "unknown": false, "ext": "HEIC", "note": "文件名序号配对 IMG_1533(diff7)", "w": 1080, "h": 1920}, {"type": "live", "name": "IMG_1551", "poster": "/memories/assets/img/IMG_1551.jpg", "time": "2026-06-09 12:24:31", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 2320, "h": 3088}, {"type": "live", "name": "IMG_0140", "poster": "/memories/assets/img/IMG_0140.jpg", "time": "2026-06-09 16:44:02", "source": "打散前移", "unknown": false, "ext": "HEIC", "note": "原2026-08-17，打散前移至06-09段", "w": 3024, "h": 4032}]}, {"date": "2026-06-11", "year": 2026, "month": 6, "day": 11, "weekday": "星期四", "items": [{"type": "image", "name": "6892", "poster": "/memories/assets/img/6892.jpg", "time": "2026-06-11 12:00:00", "source": "推断/指定", "unknown": false, "ext": "JPG", "note": "用户指定 2026-06-11", "w": 3088, "h": 2316}]}, {"date": "2026-08-13", "year": 2026, "month": 8, "day": 13, "weekday": "星期四", "items": [{"type": "live", "name": "IMG_0028", "poster": "/memories/assets/img/IMG_0028.jpg", "time": "2026-08-13 11:20:11", "source": "HEIC EXIF拍摄时间", "unknown": false, "ext": "HEIC", "note": null, "w": 3024, "h": 4032}]}], "unknown": []}</script>
 <script>
 (function(){
-  var DATA = JSON.parse(document.getElementById('app-data').textContent);
-  var feed = document.getElementById('feed');
-  var lightbox = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbCap = document.getElementById('lbCap');
+  'use strict';
 
+  var DATA = JSON.parse(document.getElementById('app-data').textContent);
+
+  /* ---------------- 主题 ---------------- */
+  var THEME_KEY = 'pasT_memories_theme';
+  var root = document.documentElement;
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    document.getElementById('themeLbl').textContent = (t === 'dark' ? '暗黑' : '白昼');
+    try{ localStorage.setItem(THEME_KEY, t); }catch(e){}
+  }
+  var savedTheme = null;
+  try{ savedTheme = localStorage.getItem(THEME_KEY); }catch(e){}
+  var qTheme = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+  if (qTheme) { savedTheme = qTheme; }
+  if(!savedTheme){
+    savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ---------------- 本地补录的时间 ---------------- */
   var LS_KEY = 'pasT_highschool_v2';
   var store = {};
   try { store = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e){}
 
-  function fmtTime(t){ var p=t.split(' '); var d=p[0].split('-'); var tm=p[1]||''; return d[1]+'-'+d[2]+' '+tm.slice(0,5); }
-
-  // ---- 渲染 ----
-  function render(){
-    var html = '';
-    DATA.days.forEach(function(d, di){
-      html += '<section class="day-sec" data-date="' + d.date + '">';
-      html += '<div class="day-head"><span class="d">' + d.month + '月' + d.day + '日</span><span class="y">' + d.year + '</span><span class="w">' + d.weekday + '</span><span class="count">' + d.items.length + '</span></div>';
-      html += '<div class="items">';
-      d.items.forEach(function(it, ii){
-        html += itemHtml(it, di === 0 && ii === 0);
-      });
-      html += '</div></section>';
+  DATA.days.forEach(function(d){
+    d.items.forEach(function(it){
+      var k = 'time-' + it.name;
+      if (store[k]) { it.time = store[k]; }
     });
-    if(DATA.unknown.length){
-      html += '<section class="unknown-sec"><h2>时间待补充</h2><div class="hint">以下 ' + DATA.unknown.length + ' 个文件无法读取到可靠拍摄时间，且无相似/序号配对依据，暂不进入主时间轴。点击「设置时间」可手动补录。</div><div class="unknown-grid">';
-      DATA.unknown.forEach(function(it, idx){
-        html += '<div class="u-card" data-name="' + it.name + '">' +
-          '<img src="' + it.poster + '" alt="' + it.name + '" loading="lazy">' +
-          '<div class="nm">' + it.name + '</div>' +
-          '<button class="set-btn" data-idx="' + idx + '">设置时间</button></div>';
-      });
-      html += '</div></section>';
-    }
-    feed.innerHTML = html;
+  });
 
-    feed.querySelectorAll('.set-btn').forEach(function(btn){
+  /* ---------------- 渲染 ---------------- */
+  var feed = document.getElementById('feed');
+  var allItems = [];
+
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function dstr(d){ return d.year + '.' + pad2(d.month) + '.' + pad2(d.day); }
+  function ratioStyle(it){
+    return (it.w && it.h) ? ' style="aspect-ratio:' + it.w + '/' + it.h + '"' : '';
+  }
+
+  var years = [];
+  DATA.days.forEach(function(d){
+    if (years.indexOf(d.year) === -1) years.push(d.year);
+  });
+
+  var html = '';
+  var currentYear = null;
+
+  DATA.days.forEach(function(d){
+    if (d.year !== currentYear) {
+      if (currentYear !== null) { html += '</div></section>'; }
+      currentYear = d.year;
+      var yCount = DATA.days.filter(function(x){ return x.year === d.year; })
+        .reduce(function(a, x){ return a + x.items.length; }, 0);
+      html += '<section class="yr" id="y' + d.year + '" data-year="' + d.year + '">';
+      html += '<div class="yr-head"><h2>' + d.year + '</h2><span class="cnt">' + yCount + ' 帧</span></div>';
+      html += '<div class="days">';
+    }
+    html += '<section class="day" id="d' + d.date + '" data-date="' + d.date + '">';
+    html += '<div class="day-meta"><b>' + pad2(d.month) + '.' + pad2(d.day) + '</b><s>' + (d.weekday || '') + '</s></div>';
+    html += '<div class="items' + (d.items.length === 1 ? ' single' : '') + '">';
+    d.items.forEach(function(it){
+      allItems.push(it);
+      html += '<figure class="ph" data-i="' + (allItems.length - 1) + '"><img src="' + it.poster + '" alt="" loading="lazy" decoding="async"' +
+              ' data-date="' + dstr(d) + '" data-name="' + (it.name || '') + '"' +
+              ' data-time="' + (it.time || '') + '"' + ratioStyle(it) + '></figure>';
+    });
+    html += '</div></section>';
+  });
+  if (currentYear !== null) { html += '</div></section>'; }
+  feed.innerHTML = html;
+
+  /* 年份导航 */
+  var navIn = document.getElementById('yearIn');
+  var navHtml = '';
+  years.forEach(function(y, i){
+    navHtml += '<a href="#y' + y + '" data-y="' + y + '">' + y + '<span class="n">' +
+      DATA.days.filter(function(x){ return x.year === y; })
+        .reduce(function(a, x){ return a + x.items.length; }, 0) + '</span></a>';
+  });
+  navIn.innerHTML = navHtml;
+
+  var navLinks = Array.prototype.slice.call(navIn.querySelectorAll('a'));
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var el = document.getElementById('y' + a.dataset.y);
+      if (!el) return;
+      var top = el.getBoundingClientRect().top + window.pageYOffset - 54 - 38;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  /* 统计 */
+  document.getElementById('statCount').textContent = allItems.length + ' 帧';
+  document.getElementById('footCount').textContent = '共 ' + allItems.length + ' 帧 · ' +
+    (DATA.days.length) + ' 天 · ' + years[0] + '—' + years[years.length - 1];
+
+  /* ---------------- 滚动：进度 + 年份高亮 ---------------- */
+  var prog = document.getElementById('prog');
+  var yrEls = Array.prototype.slice.call(feed.querySelectorAll('.yr'));
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+      prog.style.width = (p * 100).toFixed(2) + '%';
+
+      var y = window.pageYOffset + 54 + 60;
+      var cur = null;
+      yrEls.forEach(function(el){
+        if (el.offsetTop <= y) { cur = el.dataset.year; }
+      });
+      navLinks.forEach(function(a){
+        a.classList.toggle('on', a.dataset.y === cur);
+      });
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- 灯箱 ---------------- */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCnt = document.getElementById('lbCnt');
+  var idx = -1;
+
+  function show(i){
+    if (i < 0) i = allItems.length - 1;
+    if (i >= allItems.length) i = 0;
+    idx = i;
+    var it = allItems[i];
+    lbImg.src = it.poster;
+    lbImg.alt = '';
+    var cap = (it.time || '').slice(0, 16);
+    lbCap.textContent = cap;
+    lbCnt.textContent = (i + 1) + ' / ' + allItems.length;
+  }
+  function open(i){ show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.src = ''; }
+
+  feed.addEventListener('click', function(e){
+    var img = e.target.closest ? e.target.closest('img') : null;
+    if (!img || !img.closest('.ph')) return;
+    var fig = img.closest('.ph');
+    open(fig ? (+fig.dataset.i || 0) : 0);
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', function(e){
+    if (e.target === lb) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  /* 触屏左右滑 */
+  var tx = 0, ty = 0;
+  lb.addEventListener('touchstart', function(e){
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) show(idx + 1); else show(idx - 1);
+    }
+  }, { passive: true });
+
+  /* ---------------- 时间待补充 ---------------- */
+  if (DATA.unknown && DATA.unknown.length) {
+    var sec = document.getElementById('unknownSec');
+    sec.hidden = false;
+    var h2 = '<h2>时间待补充</h2><div class="hint">' + DATA.unknown.length +
+      ' 个文件读不到可靠拍摄时间，暂不进入时间轴。</div><div class="unknown-grid">';
+    DATA.unknown.forEach(function(it, i){
+      h2 += '<div class="u-card"><img src="' + it.poster + '" alt="" loading="lazy" data-u="' + i + '">' +
+            '<div class="nm">' + it.name + '</div>' +
+            '<button class="set-btn" data-idx="' + i + '">设置时间</button></div>';
+    });
+    h2 += '</div>';
+    sec.innerHTML = h2;
+    sec.querySelectorAll('.set-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         var it = DATA.unknown[+btn.dataset.idx];
         var val = prompt('为「' + it.name + '」设置拍摄时间\n格式：YYYY-MM-DD HH:MM:SS', '');
-        if(!val) return;
+        if (!val) return;
         var m = val.match(/^\s*(\d{4})-(\d{2})-(\d{2})[ T](\d{2})[:.](\d{2})[:.](\d{2})?\s*$/);
-        if(!m){ alert('格式不正确，示例：2023-09-01 18:30:00'); return; }
-        var dt = m[1]+'-'+m[2]+'-'+m[3]+' '+m[4]+':'+m[5]+':'+(m[6]||'00');
-        store['time-' + it.name] = dt;
+        if (!m) { alert('格式不正确，示例：2023-09-01 18:30:00'); return; }
+        store['time-' + it.name] = m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] + ':' + (m[6] || '00');
         try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){}
-        alert('已保存。请刷新页面查看排序效果。');
+        alert('已保存。刷新页面后生效。');
       });
     });
-    feed.querySelectorAll('img.item-media, .u-card img').forEach(function(img){
-      img.addEventListener('click', function(e){ openLightbox(img.src, img.alt || ''); });
-    });
   }
 
-  function itemHtml(it, first){
-    var lazy = first ? '' : ' loading="lazy"';
-    var ratio = (it.w && it.h) ? ' style="aspect-ratio:' + it.w + '/' + it.h + '"' : '';
-    return '<div class="item">' +
-      '<img class="item-media" src="' + it.poster + '" alt="' + it.name + '"' + lazy + ratio + '>' +
-      '</div>';
-  }
-
-  // ---- Lightbox ----
-  function openLightbox(src, cap){
-    lbImg.src = src;
-    lbCap.textContent = cap;
-    lightbox.classList.add('open');
-  }
-  lightbox.addEventListener('click', function(){
-    lightbox.classList.remove('open');
-    lbImg.src = '';
-  });
-
-  // ---- 背景音乐：三首顺序循环、音量 0.6、首次交互后启动、极简静音入口 ----
+  /* ---------------- 背景乐：三首顺序循环 ---------------- */
   var TRACKS = ["/memories/assets/audio/%E5%A3%B0%E9%9F%B3%E7%8E%A9%E5%85%B7%20-%20%E4%BD%A0%E7%9A%84%E5%9F%8E%E5%B8%82.mp3", "/memories/assets/audio/Wolf%20Colony%20-%20Holy.mp3", "/diary/memories/assets/audio/03.mp3"];
   var bgm = new Audio();
-  bgm.volume = 0.6;
+  bgm.volume = 0.55;
   bgm.preload = 'auto';
-  var bgmIdx = 0;
-  var bgmStarted = false;
-  var blobUrls = [];
-  // 页面加载后尽早预取三首 MP3，缓存为 Blob，首次交互播放时优先用缓存数据
+  var bgmIdx = 0, bgmStarted = false, blobUrls = [];
+
   function prefetchBgm(){
-    TRACKS.forEach(function(url){
-      fetch(url).then(function(res){ return res.blob(); }).then(function(blob){
-        var u = URL.createObjectURL(blob);
-        blobUrls[TRACKS.indexOf(url)] = u;
-        if(bgm.src === TRACKS[0] && blobUrls[0]){
-          bgm.src = blobUrls[0];
-        }
+    TRACKS.forEach(function(url, i){
+      fetch(url).then(function(r){ return r.blob(); }).then(function(b){
+        blobUrls[i] = URL.createObjectURL(b);
+        if (i === 0 && !bgmStarted) { bgm.src = blobUrls[0]; }
       }).catch(function(){});
     });
   }
-  if(document.readyState === 'loading'){
+  if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', prefetchBgm);
-  }else{
-    prefetchBgm();
-  }
-  function trackSrc(i){
-    return blobUrls[i] ? blobUrls[i] : TRACKS[i];
-  }
+  } else { prefetchBgm(); }
+
+  function trackSrc(i){ return blobUrls[i] ? blobUrls[i] : TRACKS[i]; }
   bgm.src = trackSrc(0);
   bgm.addEventListener('ended', function(){
     bgmIdx = (bgmIdx + 1) % TRACKS.length;
     bgm.src = trackSrc(bgmIdx);
     bgm.play().catch(function(){});
   });
-  function startBgm(){
-    if(bgmStarted) return;
-    bgmStarted = true;
-    bgm.play().catch(function(){});
-  }
+  function startBgm(){ if (bgmStarted) return; bgmStarted = true; bgm.play().catch(function(){}); }
   ['pointerdown','keydown','touchstart'].forEach(function(ev){
-    document.addEventListener(ev, startBgm, {passive:true});
+    document.addEventListener(ev, startBgm, { passive: true });
   });
-  window.addEventListener('scroll', startBgm, {passive:true});
+  window.addEventListener('scroll', startBgm, { passive: true });
+
   var bgmToggle = document.getElementById('bgmToggle');
   bgmToggle.addEventListener('click', function(e){
     e.stopPropagation();
-    if(bgm.paused){
+    if (bgm.paused) {
       bgm.play().catch(function(){});
+      bgmStarted = true;
       bgmToggle.classList.remove('muted');
-      bgmToggle.textContent = '♪';
       bgmToggle.title = '背景音乐（点击静音）';
-    }else{
+    } else {
       bgm.pause();
       bgmToggle.classList.add('muted');
-      bgmToggle.textContent = '♪';
       bgmToggle.title = '背景音乐（点击恢复）';
     }
   });
-
-  // ---- 初始化 ----
-  DATA.days.forEach(function(d){
-    d.items.forEach(function(it){
-      var k = 'time-' + it.name;
-      if(store[k]){ it.time = store[k]; it.unknown = false; it.note = null; }
-    });
-  });
-  if(store){
-    var leftover = [];
-    DATA.unknown.forEach(function(it){
-      var k = 'time-' + it.name;
-      if(store[k]){
-        it.time = store[k]; it.unknown = false;
-        var d = store[k].slice(0,10);
-        var found = null;
-        DATA.days.forEach(function(x){ if(x.date === d) found = x; });
-        if(found){ found.items.push(it); }
-        else { DATA.days.push({date:d, year:+d.slice(0,4), month:+d.slice(5,7), day:+d.slice(8,10), weekday:'', items:[it]}); }
-      } else { leftover.push(it); }
-    });
-    DATA.unknown = leftover;
-    DATA.days.sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-  }
-  render();
 })();
 </script>
 </body>

@@ -26,6 +26,20 @@
     img.parentNode.replaceChild(video, img);
     var p = video.play();
     if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+    // 进出视口时停/续，省流量也省电；仍是循环、静音、无控件
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var q = video.play();
+            if (q && typeof q.catch === 'function') { q.catch(function () {}); }
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px' });
+      io.observe(video);
+    }
   }
 
   function upgrade(img) {
