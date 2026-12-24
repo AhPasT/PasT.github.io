@@ -466,3 +466,22 @@ body.pt-diary-single .post.diary-post > .content > p:last-of-type {
     margin: 46px 0 0 !important;
   }
 }
+
+/* ============================================================================
+   2026-12 改版补充：暗色主题下的纸本《三年一序》
+   原来暗色下靠 filter 反相，朱红会被反成青色、照片发灰。这里改成显式换色阶。
+   ========================================================================== */
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content {
+  --sy-paper: #131110;
+  --sy-paper-2: #1a1713;
+  --sy-ink: #ece7db;
+  --sy-ink-2: #b7ae9d;
+  --sy-ink-3: #857c6c;
+  --sy-rule: #2d2822;
+  --sy-accent: #d9613f;
+  background-image: radial-gradient(rgba(206, 192, 166, 0.05) 1px, transparent 1px) !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content img {
+  border-color: #cfc6b4 !important;
+  box-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.9) !important;
+}

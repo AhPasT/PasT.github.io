@@ -174,10 +174,11 @@
           <article class="post diary-post">
   <div class="content" itemprop="articleBody">
     
+<link rel="stylesheet" href="/css/diary-house.css?v=10">
       <h1>三年一序</h1>
       <span class="diary-date">2026-12-19</span>
       
-      <p style="margin:14px 0 0;font:10.5px/1.6 'SF Mono',Menlo,Consolas,monospace;letter-spacing:.14em;"><a href="/xu/" style="text-decoration:none;border-bottom:1px solid rgba(168,69,44,.3);">本文亦为本站之序 →</a></p>
+      <p class="xu-link" style="margin:14px 0 0;font:10.5px/1.6 'SF Mono',Menlo,Consolas,monospace;letter-spacing:.14em;"><a href="/xu/" style="text-decoration:none;border-bottom:1px solid rgba(168,69,44,.3);">本文亦为本站之序 →</a></p>
       
       <figure class="sy-hero">
   <img src="/images/diary/2026-12-19/01-snow-night.jpg" alt="2023 年最后一天的雪夜，出租车窗外">
@@ -256,35 +257,56 @@
 
 <p class="sy-end-line">大概已经不完全是了。<br>站点依旧停留在原地，<br>而人，一直在往前走。</p>
 
+      <!-- 篇内重复标题（与页面标题同名的那一行）去掉，避免标题出现两次 -->
+      <script>
+      (function(){
+        var box = document.querySelector('.post.diary-post > .content');
+        var h1 = box && box.querySelector('h1');
+        if (!h1) return;
+        var t = (h1.textContent || '').replace(/\s/g, '');
+        if (!t) return;
+        // 1) 带类名的篇内小标题
+        var els = box.querySelectorAll('.cmu-title, .tj-first, .xiuxi-title, .ws-first, .tt-1');
+        Array.prototype.forEach.call(els, function(el){
+          if ((el.textContent || '').replace(/\s/g, '') === t) el.parentNode.removeChild(el);
+        });
+        // 2) 正文第一段就是把标题又写了一遍的情况
+        var firstP = null;
+        for (var i = 0; i < box.childNodes.length; i++) {
+          var n = box.childNodes[i];
+          if (n.nodeType !== 1) continue;
+          if (n.tagName === 'LINK' || n.tagName === 'SCRIPT' || n.tagName === 'H1' || n.tagName === 'SPAN') continue;
+          firstP = n; break;
+        }
+        if (firstP && firstP.tagName === 'P' && (firstP.textContent || '').replace(/\s/g, '') === t) {
+          firstP.parentNode.removeChild(firstP);
+        }
+        // 3) 开头由空 front-matter 生成的多余 <hr>
+        var again = true;
+        while (again) {
+          again = false;
+          for (var j = 0; j < box.childNodes.length; j++) {
+            var m = box.childNodes[j];
+            if (m.nodeType === 3 && !m.textContent.trim()) continue;
+            if (m.nodeType === 1 && (m.tagName === 'LINK' || m.tagName === 'SCRIPT' || m.tagName === 'H1' || m.tagName === 'SPAN')) continue;
+            if (m.nodeType === 1 && m.tagName === 'HR') { box.removeChild(m); again = true; }
+            break;
+          }
+        }
+      })();
+      </script>
       
       
       
       
       
       
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      <!-- 本篇日记专属：《三年一序》纸本档案排版（纸白底 / 宋体标题 / 白框照片 / 朱红引句 / 年份尺 / 背景音乐渐入） -->
-      <link rel="stylesheet" href="/css/diary-2026-12-19-sanyixu.css">
-      <!-- 音源交给 past-continuity.js 统一播放，本页不再自建 <audio> -->
       <script>window.__pageTrack={src:'/diary/2026-12-19-%E4%B8%89%E5%B9%B4%E4%B8%80%E5%BA%8F/audio.mp3',title:'三年一序',artist:'PasT.',vol:0.42,loop:true};</script>
       
-      <p style="margin-top: 2em;"><a href="/diary/">← 返回日记列表</a></p>
+      <p class="back-to-list"><a href="/diary/">← 返回日记列表</a></p>
     
   </div>
 </article>
-
       </div>
       
       <footer id="footer">

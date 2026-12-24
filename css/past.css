@@ -415,7 +415,7 @@ body.pt-skin .diary-item a{font:400 17px/1.55 var(--pt-serif)!important;color:va
 body.pt-skin .pt-rows .t a{color:inherit;text-decoration:none;}
 
 /* 非首页容器（归档 / 日记索引） */
-body.pt-skin:not(.pt-post) .content:not(.index){
+body.pt-skin:not(.pt-post):not(.pt-diary-single) .content:not(.index){
   max-width:var(--pt-max)!important;width:auto!important;box-sizing:border-box!important;
   margin:0 auto!important;padding:64px 24px 0!important;
   box-shadow:none!important;background:none!important;
@@ -446,7 +446,7 @@ body.pt-skin #footer nav a:hover{color:var(--pt-accent)!important;}
 
 @media (max-width:720px){
   body.pt-skin .content.index{padding:40px 20px 56px!important;}
-  body.pt-skin .content:not(.index){padding:40px 20px 0!important;}
+  body.pt-skin:not(.pt-diary-single) .content:not(.index){padding:40px 20px 0!important;}
   body.pt-skin .post-list .post-item,
   body.pt-skin .diary-list .diary-item{grid-template-columns:1fr 16px!important;gap:5px 10px!important;
     padding:15px 2px!important;}

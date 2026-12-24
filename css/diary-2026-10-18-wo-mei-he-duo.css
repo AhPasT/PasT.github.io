@@ -1,9 +1,7 @@
 /* 《我没喝多》微醺倔强夜感专属排版：酒后深夜、嘴硬不认的夜色氛围 */
 .diary-post .content {
-  background:
-    radial-gradient(ellipse at 50% 12%, rgba(120, 130, 170, 0.16) 0%, rgba(24, 26, 38, 0) 58%),
-    radial-gradient(ellipse at 50% 100%, rgba(190, 140, 90, 0.10) 0%, rgba(24, 26, 38, 0) 42%),
-    linear-gradient(180deg, #14161f 0%, #0e0f16 100%);
+  /* 2026-12 改版：底色统一由 diary-skin.css 的 --dp-bg-img 铺满整页，这里不再重复铺一层 */
+  background: none;
   color: #cdd0dd;
   padding: 8.5rem 1.6rem 10.5rem;
   text-align: center;

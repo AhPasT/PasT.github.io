@@ -174,6 +174,7 @@
           <article class="post diary-post">
   <div class="content" itemprop="articleBody">
     
+<link rel="stylesheet" href="/css/diary-house.css?v=10">
       <h1>睡个好觉</h1>
       <span class="diary-date">2026-09-16</span>
       
@@ -184,30 +185,54 @@
 <p>我现在也没什么别的要求，就想好好睡一觉……</p>
 <p><img src="/images/diary/2026-09-16/01.jpg" alt="晚睡日历"></p>
 
+      <!-- 篇内重复标题（与页面标题同名的那一行）去掉，避免标题出现两次 -->
+      <script>
+      (function(){
+        var box = document.querySelector('.post.diary-post > .content');
+        var h1 = box && box.querySelector('h1');
+        if (!h1) return;
+        var t = (h1.textContent || '').replace(/\s/g, '');
+        if (!t) return;
+        // 1) 带类名的篇内小标题
+        var els = box.querySelectorAll('.cmu-title, .tj-first, .xiuxi-title, .ws-first, .tt-1');
+        Array.prototype.forEach.call(els, function(el){
+          if ((el.textContent || '').replace(/\s/g, '') === t) el.parentNode.removeChild(el);
+        });
+        // 2) 正文第一段就是把标题又写了一遍的情况
+        var firstP = null;
+        for (var i = 0; i < box.childNodes.length; i++) {
+          var n = box.childNodes[i];
+          if (n.nodeType !== 1) continue;
+          if (n.tagName === 'LINK' || n.tagName === 'SCRIPT' || n.tagName === 'H1' || n.tagName === 'SPAN') continue;
+          firstP = n; break;
+        }
+        if (firstP && firstP.tagName === 'P' && (firstP.textContent || '').replace(/\s/g, '') === t) {
+          firstP.parentNode.removeChild(firstP);
+        }
+        // 3) 开头由空 front-matter 生成的多余 <hr>
+        var again = true;
+        while (again) {
+          again = false;
+          for (var j = 0; j < box.childNodes.length; j++) {
+            var m = box.childNodes[j];
+            if (m.nodeType === 3 && !m.textContent.trim()) continue;
+            if (m.nodeType === 1 && (m.tagName === 'LINK' || m.tagName === 'SCRIPT' || m.tagName === 'H1' || m.tagName === 'SPAN')) continue;
+            if (m.nodeType === 1 && m.tagName === 'HR') { box.removeChild(m); again = true; }
+            break;
+          }
+        }
+      })();
+      </script>
       
       
       
       
       
       
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      <p style="margin-top: 2em;"><a href="/diary/">← 返回日记列表</a></p>
+      <p class="back-to-list"><a href="/diary/">← 返回日记列表</a></p>
     
   </div>
 </article>
-
       </div>
       
       <footer id="footer">

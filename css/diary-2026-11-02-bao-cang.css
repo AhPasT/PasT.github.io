@@ -2,9 +2,8 @@
 /* 整体沿用主题默认字体，不设置突兀色块与装饰 */
 
 .diary-post .content {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(90, 110, 140, 0.12) 0%, rgba(22, 24, 32, 0) 55%),
-    linear-gradient(180deg, #16181f 0%, #101218 100%);
+  /* 2026-12 改版：底色统一由 diary-skin.css 的 --dp-bg-img 铺满整页 */
+  background: none;
   color: #c9ccd6;
   padding: 7rem 1.6rem 9rem;
   text-align: center;

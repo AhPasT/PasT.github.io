@@ -128,3 +128,40 @@
     padding: 2.6rem 1rem 2.1rem;
   }
 }
+
+/* ============================================================================
+   2026-12 改版补充：暗色主题下的《迟暮》
+   纸白黑字在暗色里换成同结构的墨黑版（原来靠 filter 反相，照片与极浅灰层次都糊掉）。
+   ========================================================================== */
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content {
+  background: linear-gradient(180deg, #121212 0%, #0b0b0b 26%, #101010 100%) !important;
+  color: #e7e4de !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content h1 {
+  color: #f4f2ee !important;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55), -1px -1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .diary-date {
+  color: rgba(231, 228, 222, 0.32) !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .cmu-body {
+  color: #d7d3cc !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .cmu-title {
+  color: #f1eee9 !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .cmu-rule {
+  color: rgba(231, 228, 222, 0.4) !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .cmu-rule::before,
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .cmu-rule::after {
+  background: rgba(231, 228, 222, 0.22) !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .cmu-final {
+  border-top-color: rgba(231, 228, 222, 0.14) !important;
+  background: linear-gradient(180deg, rgba(231, 228, 222, 0.05) 0%, rgba(231, 228, 222, 0.02) 55%, rgba(231, 228, 222, 0) 100%) !important;
+  color: #e7e4de !important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content .cmu-final .cmu-line {
+  color: #e7e4de !important;
+}

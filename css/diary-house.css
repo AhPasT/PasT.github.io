@@ -1,0 +1,623 @@
+/* ============================================================================
+   diary-house.css —— 日记「统一版式」v1（2026-12 重整）
+   为什么重写：旧稿是十几套各自为政的手写配色——荧光绿、紫罗兰、琥珀光晕、
+   倾斜标题、发光阴影、双影叠印，单看各有一套，放在一起就成了杂乱的拼盘，
+   在明暗两种主题下还互相打架。这里收回成一套：一种纸、一种墨、一种字号节奏，
+   颜色只用站点已有的纸白 / 墨色 / 朱色，装饰只留细线与留白。
+   规则：不碰文字内容，只统一“怎么排”；旧稿的结构类名（cmu / tj / ws / xz / …）
+        全部映射到同一套字体、字号、行距、间距上。
+   ========================================================================== */
+
+/* ---------- 0. 版心 ---------- */
+body.pt-diary-single .post.diary-post > .content {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 96px 24px 64px;
+  background: none;
+  box-shadow: none;
+  color: var(--pt-ink);
+  font-family: var(--pt-serif);
+  text-align: left;
+}
+
+/* ---------- 1. 篇头：标题 / 日期 / 一条细线 ---------- */
+body.pt-diary-single .post.diary-post > .content > h1 {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--pt-serif);
+  font-size: clamp(27px, 3.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: 0.01em;
+  color: var(--pt-ink);
+  text-align: left;
+  text-shadow: none;
+  transform: none;
+}
+
+body.pt-diary-single .post.diary-post > .content > .diary-date {
+  display: block;
+  margin: 0;
+  padding: 0 0 26px;
+  border-bottom: 1px solid var(--pt-rule-soft);
+  font: 400 10.5px/1 var(--pt-mono);
+  letter-spacing: 0.2em;
+  color: var(--pt-ink-3);
+  text-align: left;
+  text-transform: none;
+}
+
+/* ---------- 2. 正文：一种字号、一种行距 ---------- */
+body.pt-diary-single .post.diary-post > .content p,
+body.pt-diary-single .post.diary-post > .content li {
+  margin: 0 0 1.02em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--pt-serif);
+  font-size: 17.5px;
+  line-height: 2.02;
+  letter-spacing: 0.004em;
+  color: var(--pt-ink);
+  text-indent: 0;
+  text-align: left;
+  text-shadow: none;
+}
+
+/* 开篇一句：略大一档，压住整篇的呼吸 */
+body.pt-diary-single .post.diary-post > .content .lead,
+body.pt-diary-single .post.diary-post > .content .xue-lead,
+body.pt-diary-single .post.diary-post > .content .sy-lead,
+body.pt-diary-single .post.diary-post > .content > p:first-of-type {
+  font-size: 19px;
+  line-height: 1.92;
+  color: var(--pt-ink);
+  margin-bottom: 1.5em;
+}
+
+/* 收束句：不靠颜色，只靠留白与字距 */
+body.pt-diary-single .post.diary-post > .content .closing,
+body.pt-diary-single .post.diary-post > .content .xue-ending,
+body.pt-diary-single .post.diary-post > .content .sy-end-line {
+  margin-top: 1.9em;
+  color: var(--pt-ink-2);
+  letter-spacing: 0.06em;
+}
+
+/* 篇内小标（原稿各种 title / first / pull）：统一成等宽小字标签 */
+body.pt-diary-single .post.diary-post > .content .cmu-title,
+body.pt-diary-single .post.diary-post > .content .xiuxi-title,
+body.pt-diary-single .post.diary-post > .content .tt-1,
+body.pt-diary-single .post.diary-post > .content .tj-first,
+body.pt-diary-single .post.diary-post > .content .ws-first,
+body.pt-diary-single .post.diary-post > .content .sy-pull {
+  margin: 0 0 1.1em;
+  font-family: var(--pt-mono);
+  font-size: 11px;
+  line-height: 1.9;
+  letter-spacing: 0.2em;
+  color: var(--pt-ink-3);
+  text-align: left;
+}
+
+/* 诗行式短句（cmu / tj / ws / xz / tt / bc / xiuxi）：行距放宽，段距靠 blank 类 */
+body.pt-diary-single .post.diary-post > .content .cmu-line,
+body.pt-diary-single .post.diary-post > .content .tj-line,
+body.pt-diary-single .post.diary-post > .content .ws-line,
+body.pt-diary-single .post.diary-post > .content .xz-line,
+body.pt-diary-single .post.diary-post > .content .tt-line,
+body.pt-diary-single .post.diary-post > .content .bc-line,
+body.pt-diary-single .post.diary-post > .content .xiuxi-line {
+  margin: 0;
+  padding: 0;
+  font-size: 17.5px;
+  line-height: 2.0;
+  color: var(--pt-ink);
+  text-align: left;
+  letter-spacing: 0.004em;
+}
+
+body.pt-diary-single .post.diary-post > .content .cmu-block,
+body.pt-diary-single .post.diary-post > .content .tj-block,
+body.pt-diary-single .post.diary-post > .content .ws-block,
+body.pt-diary-single .post.diary-post > .content .xz-stanza + .xz-stanza {
+  margin-top: 1.9em;
+}
+
+/* 原稿的荧光 / 渐变 / 倾斜 / 光晕：一律收掉 */
+body.pt-diary-single .post.diary-post > .content .bf,
+body.pt-diary-single .post.diary-post > .content .ng-1,
+body.pt-diary-single .post.diary-post > .content .ng-2 {
+  margin: 0 0 1.02em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 17.5px;
+  line-height: 2.02;
+  color: var(--pt-ink);
+  text-shadow: none;
+}
+
+body.pt-diary-single .post.diary-post > .content .bf-strip,
+body.pt-diary-single .post.diary-post > .content .bf-dot,
+body.pt-diary-single .post.diary-post > .content .tt-fracture,
+body.pt-diary-single .post.diary-post > .content .tt-fall,
+body.pt-diary-single .post.diary-post > .content .sy-meta,
+body.pt-diary-single .post.diary-post > .content .sy-years,
+body.pt-diary-single .post.diary-post > .content .sy-question {
+  display: none;
+}
+
+/* 分隔：一条居中的短线，替代原来的各种“装饰图形” */
+body.pt-diary-single .post.diary-post > .content .cmu-rule,
+body.pt-diary-single .post.diary-post > .content .ng-divider,
+body.pt-diary-single .post.diary-post > .content .ws-ellipsis {
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin: 2.6em auto;
+  padding: 0;
+  border: 0;
+  background: var(--pt-rule);
+  color: transparent;
+  font-size: 0;
+  overflow: hidden;
+}
+body.pt-diary-single .post.diary-post > .content .cmu-rule::before,
+body.pt-diary-single .post.diary-post > .content .cmu-rule::after,
+body.pt-diary-single .post.diary-post > .content .ng-divider .ng-dot {
+  display: none;
+}
+
+/* 时间戳（凌晨一点 …）：等宽小字，朱色只用在这一处 */
+body.pt-diary-single .post.diary-post > .content .tclock {
+  display: inline-block;
+  margin-right: 0.8em;
+  font-family: var(--pt-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--pt-accent);
+}
+
+/* ---------- 3. 图片与视频：统一边框、统一间距、不要阴影 ---------- */
+body.pt-diary-single .post.diary-post > .content img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 26px auto;
+  padding: 0;
+  border: 1px solid var(--pt-rule-soft);
+  border-radius: 2px;
+  background: none;
+  box-shadow: none;
+  filter: none;
+}
+
+body.pt-diary-single .post.diary-post > .content video {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 420px);
+  height: auto;
+  margin: 26px auto;
+  border: 1px solid var(--pt-rule-soft);
+  border-radius: 2px;
+  background: #000;
+  box-shadow: none;
+}
+
+/* 多图并置：等宽三格 / 两格，缝 10px */
+body.pt-diary-single .post.diary-post > .content .xue-img.img-trio,
+body.pt-diary-single .post.diary-post > .content .sy-pair,
+body.pt-diary-single .post.diary-post > .content .tj-imgs,
+body.pt-diary-single .post.diary-post > .content .tj-img-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+body.pt-diary-single .post.diary-post > .content .sy-pair,
+body.pt-diary-single .post.diary-post > .content .tj-img-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.pt-diary-single .post.diary-post > .content .xue-img.img-trio img,
+body.pt-diary-single .post.diary-post > .content .sy-pair img,
+body.pt-diary-single .post.diary-post > .content .tj-imgs img,
+body.pt-diary-single .post.diary-post > .content .tj-img-row img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+
+/* 图注：等宽小字，居中压在图下 */
+body.pt-diary-single .post.diary-post > .content figcaption,
+body.pt-diary-single .post.diary-post > .content .sy-figcap,
+body.pt-diary-single .post.diary-post > .content .live-caption,
+body.pt-diary-single .post.diary-post > .content .sy-note {
+  margin: -14px 0 26px;
+  font: 400 10.5px/1.8 var(--pt-mono);
+  letter-spacing: 0.08em;
+  color: var(--pt-ink-3);
+  text-align: center;
+}
+
+/* ---------- 4. 引用 / 卡片 / 尾注：纸色块，不用线框美学 ---------- */
+body.pt-diary-single .post.diary-post > .content blockquote,
+body.pt-diary-single .post.diary-post > .content .sy-card,
+body.pt-diary-single .post.diary-post > .content .sy-archive,
+body.pt-diary-single .post.diary-post > .content .sy-shot {
+  margin: 26px 0;
+  padding: 20px 22px;
+  border: 0;
+  border-left: 2px solid var(--pt-rule);
+  background: var(--pt-paper-2);
+  border-radius: 2px;
+  font-size: 16.5px;
+  line-height: 1.95;
+  color: var(--pt-ink-2);
+  text-align: left;
+}
+body.pt-diary-single .post.diary-post > .content blockquote p,
+body.pt-diary-single .post.diary-post > .content .sy-card p,
+body.pt-diary-single .post.diary-post > .content .sy-archive p {
+  font-size: 16.5px;
+  line-height: 1.95;
+  color: var(--pt-ink-2);
+  margin: 0 0 0.7em;
+}
+body.pt-diary-single .post.diary-post > .content blockquote p:last-child,
+body.pt-diary-single .post.diary-post > .content .sy-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* 金句高亮：只改颜色，不加重、不描边 */
+body.pt-diary-single .post.diary-post > .content .hl,
+body.pt-diary-single .post.diary-post > .content .sy-card--wide strong {
+  color: var(--pt-accent);
+  font-weight: inherit;
+  background: none;
+  box-shadow: none;
+}
+body.pt-diary-single .post.diary-post > .content .hl::after,
+body.pt-diary-single .post.diary-post > .content .hl::before {
+  content: none;
+}
+
+/* ---------- 5. 旧式自定义播放条：收成一行等宽读数 ---------- */
+body.pt-diary-single .post.diary-post > .content .diary-video-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: min(100%, 420px);
+  margin: -14px auto 30px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: 400 10.5px/1 var(--pt-mono);
+  color: var(--pt-ink-3);
+}
+body.pt-diary-single .post.diary-post > .content .dwp-progress,
+body.pt-diary-single .post.diary-post > .content .dwp-progress-track {
+  flex: 1;
+  height: 1px;
+  background: var(--pt-rule);
+  border: 0;
+}
+body.pt-diary-single .post.diary-post > .content .dwp-progress-fill {
+  height: 1px;
+  background: var(--pt-ink-2);
+}
+body.pt-diary-single .post.diary-post > .content .dwp-progress-thumb {
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: var(--pt-ink);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+body.pt-diary-single .post.diary-post > .content .dwp-meta,
+body.pt-diary_single .post.diary-post > .content .dwp-meta {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--pt-ink-3);
+}
+body.pt-diary-single .post.diary-post > .content .dwp-sep,
+body.pt-diary-single .post.diary-post > .content .dwp-duration {
+  color: var(--pt-ink-3);
+}
+body.pt-diary-single .post.diary-post > .content .dwp-mute {
+  background: none;
+  border: 0;
+  color: var(--pt-ink-3);
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- 6. 返回列表：一行等宽小字 ---------- */
+body.pt-diary-single .post.diary-post > .content > p:last-child {
+  margin: 56px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--pt-rule-soft);
+}
+body.pt-diary-single .post.diary-post > .content > p:last-child a {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font: 400 11px/1 var(--pt-mono);
+  letter-spacing: 0.14em;
+  color: var(--pt-ink-3);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+body.pt-diary-single .post.diary-post > .content > p:last-child a:hover {
+  color: var(--pt-ink);
+  border: 0;
+  background: none;
+}
+
+/* ---------- 7. 手机端 ---------- */
+@media (max-width: 720px) {
+  body.pt-diary-single .post.diary-post > .content {
+    padding: 56px 20px 44px;
+  }
+  body.pt-diary-single .post.diary-post > .content p,
+  body.pt-diary-single .post.diary-post > .content li,
+  body.pt-diary-single .post.diary-post > .content .cmu-line,
+  body.pt-diary-single .post.diary-post > .content .tj-line,
+  body.pt-diary-single .post.diary-post > .content .ws-line,
+  body.pt-diary-single .post.diary-post > .content .xz-line,
+  body.pt-diary-single .post.diary-post > .content .tt-line,
+  body.pt-diary-single .post.diary-post > .content .bc-line,
+  body.pt-diary-single .post.diary-post > .content .xiuxi-line,
+  body.pt-diary-single .post.diary-post > .content .bf,
+  body.pt-diary-single .post.diary-post > .content .ng-1,
+  body.pt-diary-single .post.diary-post > .content .ng-2 {
+    font-size: 16.5px;
+    line-height: 1.98;
+  }
+  body.pt-diary-single .post.diary-post > .content .lead,
+  body.pt-diary-single .post.diary-post > .content .xue-lead,
+  body.pt-diary-single .post.diary-post > .content .sy-lead,
+  body.pt-diary-single .post.diary-post > .content > p:first-of-type {
+    font-size: 17.5px;
+  }
+  body.pt-diary-single .post.diary-post > .content .xue-img.img-trio,
+  body.pt-diary-single .post.diary-post > .content .tj-imgs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 9. 硬兜底：拆掉主题的外壳网格 + 关掉旧的整块反相 ---------- */
+body.pt-diary-single .content.index,
+body.pt-diary-single .content.index.width{
+  display:block!important; width:auto!important; max-width:none!important;
+  margin:0!important; padding:0!important; background:none!important; box-shadow:none!important;
+}
+body.pt-diary-single article.post.diary-post,
+body.pt-diary-single .post.diary-post{
+  display:block!important; width:auto!important; max-width:none!important;
+  margin:0!important; padding:0!important; border:0!important;
+  background:none!important; box-shadow:none!important;
+}
+body.pt-diary-single article.post.diary-post > .content{
+  display:block!important; width:auto!important; max-width:700px!important;
+  margin:0 auto!important; padding:96px 24px 64px!important;
+  background:none!important; box-shadow:none!important;
+  color:var(--pt-ink)!important; font-family:var(--pt-serif)!important;
+}
+/* 旧机制：按原稿底色把整块 content 反相；统一版式已改用主题 token，必须关掉 */
+html[data-theme] body.pt-diary-single .post.diary-post > .content,
+html[data-theme] body.pt-diary-single .post.diary-post > .content img,
+html[data-theme] body.pt-diary-single .post.diary-post > .content video{
+  filter:none!important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content > h1,
+html[data-theme="light"] body.pt-diary-single .post.diary-post > .content > h1{
+  color:var(--pt-ink)!important;
+}
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content > .diary-date,
+html[data-theme="light"] body.pt-diary-single .post.diary-post > .content > .diary-date{
+  color:var(--pt-ink-3)!important; opacity:1;
+}
+@media (max-width:720px){
+  body.pt-diary-single article.post.diary-post > .content{padding:64px 20px 48px!important;}
+}
+
+/* 旧的 native-light/dark 规则优先级更高（带 .pt-native-*），这里平级压过去 */
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content > h1,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content > h1,
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content > h1.pt-dup-title,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content > h1.pt-dup-title{
+  color:var(--pt-ink)!important;
+}
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content > .diary-date,
+html[data-theme="light"] body.pt-diary-single.pt-native-dark .post.diary-post > .content > .diary-date{
+  color:var(--pt-ink-3)!important; opacity:1!important;
+}
+
+/* 空 front-matter 留下的开头两颗 <hr>：由模板脚本删掉（正文里的 hr 保留，排成短横线） */
+body.pt-diary-single .post.diary-post > .content > hr{
+  width: 44px!important;
+  height: 0!important;
+  margin: 2.8em auto!important;
+  border: 0!important;
+  border-top: 1px solid var(--pt-rule)!important;
+  background: none!important;
+  color: transparent;
+  font-size: 0;
+}
+/* 篇内重复标题（与 h1 同名的那行）：由模板脚本移除，这里给个兜底间距 */
+body.pt-diary-single .post.diary-post > .content .cmu-title,
+body.pt-diary-single .post.diary-post > .content .tj-first,
+body.pt-diary-single .post.diary-post > .content .xiuxi-title,
+body.pt-diary-single .post.diary-post > .content .ws-first,
+body.pt-diary-single .post.diary-post > .content .tt-1{
+  color:var(--pt-ink-2);
+}
+/* 暗色下日期/小字再亮一档，别糊在底色里 */
+html[data-theme="dark"] body.pt-diary-single .post.diary-post > .content > .diary-date,
+html[data-theme="dark"] body.pt-diary-single.pt-native-light .post.diary-post > .content > .diary-date{
+  color:var(--pt-ink-2)!important;
+}
+
+/* ---------- 10. 篇内层级：h2 / h3 / 来源行 / 收束块 ---------- */
+body.pt-diary-single .post.diary-post > .content h2,
+body.pt-diary-single .post.diary-post > .content h3,
+body.pt-diary-single .post.diary-post > .content h2.post-subtitle,
+body.pt-diary-single .post.diary-post > .content h3.sec{
+  margin: 2.6em 0 1em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--pt-serif);
+  font-weight: 600;
+  color: var(--pt-ink);
+  letter-spacing: 0.01em;
+  text-shadow: none;
+  text-align: left;
+}
+body.pt-diary-single .post.diary-post > .content h2,
+body.pt-diary-single .post.diary-post > .content h2.post-subtitle{
+  font-size: 21px;
+  line-height: 1.55;
+}
+body.pt-diary-single .post.diary-post > .content h3,
+body.pt-diary-single .post.diary-post > .content h3.sec{
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--pt-ink-2);
+}
+body.pt-diary-single .post.diary-post > .content .meta,
+body.pt-diary-single .post.diary-post > .content .post-meta{
+  display: block;
+  margin: -6px 0 34px;
+  font: 400 10.5px/1.8 var(--pt-mono);
+  letter-spacing: 0.08em;
+  color: var(--pt-ink-3);
+}
+body.pt-diary-single .post.diary-post > .content .closing{
+  margin: 3em 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+body.pt-diary-single .post.diary-post > .content .closing p,
+body.pt-diary-single .post.diary-post > .content .closing-text{
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--pt-ink-2);
+  letter-spacing: 0.06em;
+}
+/* 对话/旁白标签 */
+body.pt-diary-single .post.diary-post > .content .spk{
+  font-family: var(--pt-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--pt-ink-3);
+}
+body.pt-diary-single .post.diary-post > .content .dlg,
+body.pt-diary-single .post.diary-post > .content .dlg p{
+  color: var(--pt-ink);
+}
+
+/* 篇内强调：只用字重，不再上色（朱色保留给链接与时间戳） */
+body.pt-diary-single .post.diary-post > .content .hl,
+body.pt-diary-single .post.diary-post > .content .hl strong{
+  color: var(--pt-ink)!important;
+  font-weight: 600;
+  background: none!important;
+  border: 0!important;
+  box-shadow: none!important;
+}
+body.pt-diary-single .post.diary-post > .content h2,
+body.pt-diary-single .post.diary-post > .content h3,
+body.pt-diary-single .post.diary-post > .content h2.post-subtitle,
+body.pt-diary-single .post.diary-post > .content h3.sec{
+  border: 0!important;
+  border-bottom: 0!important;
+  border-top: 0!important;
+  background: none!important;
+}
+body.pt-diary-single .post.diary-post > .content h3.sec::before,
+body.pt-diary-single .post.diary-post > .content h3.sec::after{
+  content: none!important;
+  display: none!important;
+}
+
+/* 主题基础层给 h3 加了 text-decoration:underline，这里统一收掉 */
+body.pt-diary-single .post.diary-post > .content h1,
+body.pt-diary-single .post.diary-post > .content h2,
+body.pt-diary-single .post.diary-post > .content h3,
+body.pt-diary-single .post.diary-post > .content h4{
+  text-decoration: none!important;
+}
+
+/* 「本文亦为本站之序 →」：与日期同一档的等宽小字，别糊成灰雾 */
+body.pt-diary-single .post.diary-post > .content > p.xu-link{
+  margin: 16px 0 0!important;
+  font: 400 10.5px/1.6 var(--pt-mono)!important;
+  letter-spacing: 0.14em!important;
+}
+body.pt-diary-single .post.diary-post > .content > p.xu-link a{
+  color: var(--pt-ink-2)!important;
+  border-bottom: 1px solid var(--pt-rule)!important;
+  text-decoration: none!important;
+  padding-bottom: 1px;
+}
+body.pt-diary-single .post.diary-post > .content > p.xu-link a:hover{
+  color: var(--pt-ink)!important;
+  border-bottom-color: var(--pt-accent)!important;
+}
+
+/* 并置小图：figure 不要各自缩水，格子撑满 */
+body.pt-diary-single .post.diary-post > .content .tj-img-row > figure.tj-img,
+body.pt-diary-single .post.diary-post > .content .sy-pair > figure{
+  width: 100%!important;
+  min-width: 0!important;
+  margin: 0!important;
+  padding: 0!important;
+  display: block!important;
+}
+body.pt-diary-single .post.diary-post > .content .tj-img-row img,
+body.pt-diary-single .post.diary-post > .content .sy-pair img{
+  width: 100%!important;
+  height: auto!important;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0!important;
+}
+/* 「进入回忆录」按钮：收成纸上的一个标签，不要棕色实心块 */
+body.pt-diary-single .post.diary-post > .content .memories-entry-btn{
+  display: inline-block!important;
+  margin: 26px 0 12px!important;
+  padding: 11px 18px!important;
+  border: 1px solid var(--pt-rule)!important;
+  border-radius: 0!important;
+  background: none!important;
+  box-shadow: none!important;
+  color: var(--pt-ink-2)!important;
+  font: 400 11px/1 var(--pt-mono)!important;
+  letter-spacing: 0.14em!important;
+  text-decoration: none!important;
+}
+body.pt-diary-single .post.diary-post > .content .memories-entry-btn:hover{
+  color: var(--pt-ink)!important;
+  border-color: var(--pt-accent)!important;
+  background: none!important;
+  transform: none!important;
+}
+body.pt-diary-single .post.diary-post > .content .memories-entry-btn .entry-arrow{
+  margin-left: 10px;
+  transition: none!important;
+  transform: none!important;
+}

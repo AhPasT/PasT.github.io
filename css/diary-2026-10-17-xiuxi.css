@@ -1,6 +1,7 @@
 /* 《休息》松弛夜感专属排版：休盘小醉、收工睡觉的暗暖夜色 */
 .diary-post .content {
-  background: radial-gradient(ellipse at 50% 18%, rgba(214, 164, 106, 0.14) 0%, rgba(28, 23, 18, 0) 62%), #1c1712;
+  /* 2026-12 改版：底色与暖光由 diary-skin.css 的 --dp-bg / --dp-bg-img 铺满整页 */
+  background: none;
   color: #d6c4a8;
   padding: 9.5rem 1.8rem 11rem;
   text-align: center;

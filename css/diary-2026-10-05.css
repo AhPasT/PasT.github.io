@@ -3,9 +3,9 @@
 
 /* 开篇随笔：轻微卡片化，与后文图片拉开层次（与 2026-10-03 日记观感一致） */
 .diary-post .content p.lead {
-  color: #ced0d2;
+  color: var(--pt-ink-2);
   line-height: 2.05;
-  background: rgba(255, 255, 255, 0.035);
+  background: color-mix(in srgb, var(--pt-ink) 6%, transparent);
   border-left: 3px solid rgba(91, 172, 74, 0.55);
   border-radius: 0 6px 6px 0;
   padding: 1em 1.15em;
@@ -33,7 +33,7 @@
 .diary-post .content p.live-caption {
   text-align: center;
   text-indent: 0;
-  color: #c9ccd0;
+  color: var(--pt-ink-3);
   font-size: 0.95em;
   letter-spacing: 0.1em;
   text-indent: 0.1em;

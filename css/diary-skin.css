@@ -1,0 +1,303 @@
+/* ============================================================================
+   diary-skin.css —— 日记单篇「取色层」
+   作用：每篇旧日记的专属排版在 2026-12 改版后只剩半条命——
+         past.css 里的 !important 把它们的整页底色抹成站点纸白，
+         于是深色稿在浅色主题里成了浅底浅字，整页还留着一圈容器接缝。
+   做法：本篇自带一套色阶（--dp-*），整页（含顶栏 / 页脚 / 返回链接）跟着它走。
+         深色稿两种主题下都保持夜感，纸本稿（迟暮 / 三年一序）自己另做明暗两套。
+   载入：diary.ejs 里在每篇专属 css 之前引入（同权重时让专属样式后来居上）。
+   ========================================================================== */
+
+/* ---------- 0. 兜底色阶：没登记的页面等于站点原色 ---------- */
+html {
+  --dp-bg: var(--pt-paper);
+  --dp-ink: var(--pt-ink);
+  --dp-ink-2: var(--pt-ink-2);
+  --dp-ink-3: var(--pt-ink-3);
+  --dp-rule: var(--pt-rule);
+  --dp-accent: var(--pt-accent);
+  --dp-bar: var(--pt-bar);
+}
+
+/* ============================================================================
+   1. 每篇的色阶（深色稿：两种站点主题下都保持自己的夜色）
+   ========================================================================== */
+
+/* 《那条未曾选择的路》平行轨道：深空 #04060b / 青绿 4fd1c5 / 紫罗兰 8c7cff */
+html[data-dp="guidao"] {
+  --dp-bg: #04060b;
+  --dp-ink: #c6ccd8;
+  --dp-ink-2: #8b93a5;
+  --dp-ink-3: #5f6675;
+  --dp-rule: #1a2231;
+  --dp-accent: #4fd1c5;
+  --dp-bar: rgba(4, 6, 11, 0.9);
+}
+
+/* 《小雪》深夜失眠：墨蓝 #04060d / 冷月 a0b8e2 */
+html[data-dp="xiaoxue"] {
+  --dp-bg: #04060d;
+  --dp-ink: #b7becb;
+  --dp-ink-2: #7d8697;
+  --dp-ink-3: #555c6a;
+  --dp-rule: #161d2b;
+  --dp-accent: #a0b8e2;
+  --dp-bar: rgba(4, 6, 13, 0.9);
+}
+
+/* 《不服》红涨绿跌：#0d1117 / 绿 3fb950 */
+html[data-dp="bufu"] {
+  --dp-bg: #0d1117;
+  --dp-ink: #e2e4e8;
+  --dp-ink-2: #98a3ad;
+  --dp-ink-3: #6a747e;
+  --dp-rule: #1e2632;
+  --dp-accent: #3fb950;
+  --dp-bar: rgba(13, 17, 23, 0.9);
+}
+
+/* 《内观》烦躁→自省：#1a1f26 / 橙红 ff7b72 */
+html[data-dp="neiguan"] {
+  --dp-bg: #1a1f26;
+  --dp-ink: #aebcc7;
+  --dp-ink-2: #7f8d99;
+  --dp-ink-3: #5c6873;
+  --dp-rule: #2a313a;
+  --dp-accent: #ff7b72;
+  --dp-bar: rgba(26, 31, 38, 0.9);
+}
+
+/* 《瞎子》纯黑沉浸：#000 / 冷白 f4f6f7 */
+html[data-dp="xiazi"] {
+  --dp-bg: #000000;
+  --dp-ink: #cfd3d6;
+  --dp-ink-2: #8b9195;
+  --dp-ink-3: #6b7074;
+  --dp-rule: #171717;
+  --dp-accent: #f4f6f7;
+  --dp-bar: rgba(0, 0, 0, 0.9);
+}
+
+/* 《休息》松弛夜色：#1c1712 / 琥珀 e2b87e */
+html[data-dp="xiuxi"] {
+  --dp-bg: #1c1712;
+  --dp-bg-img: radial-gradient(ellipse at 50% 18%, rgba(214, 164, 106, 0.14) 0%, rgba(28, 23, 18, 0) 62%);
+  --dp-ink: #d6c4a8;
+  --dp-ink-2: #a08a70;
+  --dp-ink-3: #7a6852;
+  --dp-rule: #382d22;
+  --dp-accent: #e2b87e;
+  --dp-bar: rgba(28, 23, 18, 0.9);
+}
+
+/* 《我没喝多》微醺深夜：#0e0f16 / 琥珀 ead9bd */
+html[data-dp="woheduo"] {
+  --dp-bg: #0e0f16;
+  --dp-bg-img:
+    radial-gradient(ellipse at 50% 12%, rgba(120, 130, 170, 0.16) 0%, rgba(24, 26, 38, 0) 58%),
+    radial-gradient(ellipse at 50% 100%, rgba(190, 140, 90, 0.10) 0%, rgba(24, 26, 38, 0) 42%),
+    linear-gradient(180deg, #14161f 0%, #0e0f16 100%);
+  --dp-ink: #cdd0dd;
+  --dp-ink-2: #8a8fa0;
+  --dp-ink-3: #62677a;
+  --dp-rule: #23252f;
+  --dp-accent: #ead9bd;
+  --dp-bar: rgba(14, 15, 22, 0.9);
+}
+
+/* 《托举》酒色深夜：#171310 / 金 f0c98a */
+html[data-dp="tuoju"] {
+  --dp-bg: #171310;
+  --dp-bg-img: radial-gradient(ellipse at 50% 6%, rgba(214, 164, 106, 0.07) 0%, rgba(23, 19, 16, 0) 58%);
+  --dp-ink: #d9c9b8;
+  --dp-ink-2: #a08f7c;
+  --dp-ink-3: #7a6b5a;
+  --dp-rule: #33291f;
+  --dp-accent: #f0c98a;
+  --dp-bar: rgba(23, 19, 16, 0.9);
+}
+
+/* 《一觉起来天塌了》断崖绿：#0d1117 / 回调绿 7ee2a8 */
+html[data-dp="tianta"] {
+  --dp-bg: #0d1117;
+  --dp-ink: #d8dbd6;
+  --dp-ink-2: #97a09a;
+  --dp-ink-3: #6d766f;
+  --dp-rule: #1e262f;
+  --dp-accent: #7ee2a8;
+  --dp-bar: rgba(13, 17, 23, 0.9);
+}
+
+/* 《同寂》靛蓝夜：#0d1117 / 夜蓝 a8b3d2 */
+html[data-dp="tongji"] {
+  --dp-bg: #0d1117;
+  --dp-ink: #c7d2ea;
+  --dp-ink-2: #8e9ab4;
+  --dp-ink-3: #66708a;
+  --dp-rule: #1e2635;
+  --dp-accent: #a8b3d2;
+  --dp-bar: rgba(13, 17, 23, 0.9);
+}
+
+/* 《为什么》冷灰蓝站台：#0a0f17 / 灯箱 cdd6e6 */
+html[data-dp="weishenme"] {
+  --dp-bg: #0a0f17;
+  --dp-bg-img: radial-gradient(60% 44% at 50% 0%, rgba(120, 148, 190, 0.10) 0%, rgba(10, 15, 23, 0) 70%);
+  --dp-ink: #b8c4d6;
+  --dp-ink-2: #6f7c92;
+  --dp-ink-3: #525d6f;
+  --dp-rule: #1a222e;
+  --dp-accent: #cdd6e6;
+  --dp-bar: rgba(10, 15, 23, 0.9);
+}
+
+/* 《爆仓》低饱和灰蓝：#101218 / 冷白 d5dae2 */
+html[data-dp="baocang"] {
+  --dp-bg: #101218;
+  --dp-bg-img:
+    radial-gradient(ellipse at 50% 0%, rgba(90, 110, 140, 0.12) 0%, rgba(22, 24, 32, 0) 55%),
+    linear-gradient(180deg, #16181f 0%, #101218 100%);
+  --dp-ink: #c9ccd6;
+  --dp-ink-2: #868b99;
+  --dp-ink-3: #5e6373;
+  --dp-rule: #20232c;
+  --dp-accent: #d5dae2;
+  --dp-bar: rgba(16, 18, 24, 0.9);
+}
+
+/* ============================================================================
+   2. 整页铺色：底色一路铺到顶栏与页脚，消掉原来的容器接缝
+   ========================================================================== */
+/* color-scheme 必须落在根元素上：视频未加载时的底色、滚动条、表单控件都看它 */
+html[data-dp] {
+  color-scheme: dark;
+}
+html[data-dp] body.pt-skin {
+  background-color: var(--dp-bg) !important;
+  background-image: var(--dp-bg-img, none) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: var(--dp-ink) !important;
+}
+/* 视频占位 / 未播放状态：跟本篇夜色，不要一块白闪 */
+html[data-dp] body.pt-skin video {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+html[data-dp] body.pt-skin .background {
+  background: none !important;
+}
+html[data-dp] body.pt-skin ::selection {
+  background: var(--dp-accent);
+  color: var(--dp-bg);
+}
+
+/* 顶栏：跟着本篇夜色，不再是突兀的一条白带 */
+html[data-dp] body.pt-skin .pt-bar {
+  background: var(--dp-bar) !important;
+  border-bottom: 1px solid var(--dp-rule) !important;
+  color: var(--dp-ink) !important;
+}
+html[data-dp] body.pt-skin .pt-bar .pt-nav a {
+  color: var(--dp-ink-2) !important;
+}
+html[data-dp] body.pt-skin .pt-bar .pt-nav a:hover {
+  color: var(--dp-ink) !important;
+}
+html[data-dp] body.pt-skin .pt-bar .pt-nav a.on {
+  color: var(--dp-ink) !important;
+  border-bottom-color: var(--dp-accent) !important;
+}
+html[data-dp] body.pt-skin .pt-mark-mini .P,
+html[data-dp] body.pt-skin .pt-mark-mini .T {
+  color: var(--dp-ink) !important;
+}
+html[data-dp] body.pt-skin .pt-mark-mini .as {
+  color: var(--dp-ink-2) !important;
+}
+html[data-dp] body.pt-skin .pt-mark-mini .dot {
+  color: var(--dp-accent) !important;
+}
+html[data-dp] body.pt-skin .pt-theme {
+  color: var(--dp-ink-2) !important;
+  border-color: var(--dp-rule) !important;
+}
+html[data-dp] body.pt-skin .pt-theme:hover {
+  color: var(--dp-ink) !important;
+  border-color: var(--dp-ink-3) !important;
+}
+
+/* 页脚 */
+html[data-dp] body.pt-skin #footer {
+  border-top: 1px solid var(--dp-rule) !important;
+  color: var(--dp-ink-3) !important;
+}
+html[data-dp] body.pt-skin #footer nav a {
+  color: var(--dp-ink-2) !important;
+}
+html[data-dp] body.pt-skin #footer nav a:hover {
+  color: var(--dp-accent) !important;
+}
+
+/* ============================================================================
+   3. 通铺修正：正文容器不再自带底色，宽度交还给各篇自己的设定
+   ========================================================================== */
+body.pt-diary-single .post.diary-post > .content {
+  box-shadow: none;
+}
+
+/* 标题 / 日期：没自己定色的篇目，跟着本篇墨色，不再黑字压在夜色上 */
+body.pt-diary-single .post.diary-post > .content > h1,
+body.pt-diary-single .post.diary-post > .content .diary-date {
+  color: inherit;
+}
+
+/* 「← 返回日记列表」：全站日记统一成一行等宽小字，不用朱色下划线抢戏 */
+body.pt-diary-single .post.diary-post > .content > p:last-child {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 0 1.6rem 3.2rem;
+}
+body.pt-diary-single .post.diary-post > .content > p:last-child a {
+  display: inline-block;
+  color: var(--dp-ink-3) !important;
+  font: 400 11px/1 var(--pt-mono) !important;
+  letter-spacing: 0.14em;
+  text-decoration: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 2px 0;
+  transition: color 0.2s ease;
+}
+body.pt-diary-single .post.diary-post > .content > p:last-child a:hover {
+  color: var(--dp-ink-2) !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+/* 正文里的行内链接：也收回本篇色阶 */
+html[data-dp] body.pt-skin .post.diary-post .content a:not([class]) {
+  color: var(--dp-accent) !important;
+  border-bottom-color: var(--dp-rule) !important;
+}
+
+/* 手机端：各篇自己的内边距优先，别被套版规则压掉 */
+@media (max-width: 720px) {
+  html[data-dp] body.pt-skin.pt-diary-single .content:not(.index) {
+    padding-top: 40px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  body.pt-diary-single .post.diary-post > .content > p:last-child {
+    padding: 0 1.1rem 2.6rem;
+  }
+}
+
+/* ============================================================================
+   4. 关掉旧的「整块反相」兜底
+   原来靠 filter:invert 猜原稿明暗，反相会把琥珀描成青、把照片糊一层灰。
+   现在每篇色阶都显式登记，不再需要猜；未登记的篇目走站点主题色或自带明暗两套。
+   ========================================================================== */
+body.pt-diary-single .post.diary-post > .content {
+  filter: none !important;
+}

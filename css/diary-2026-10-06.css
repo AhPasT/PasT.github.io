@@ -5,7 +5,7 @@
 .diary-post .content p.lead {
   color: #ced0d2;
   line-height: 2.05;
-  background: rgba(255, 255, 255, 0.035);
+  background: color-mix(in srgb, var(--pt-ink) 6%, transparent);
   border-left: 3px solid rgba(91, 172, 74, 0.55);
   border-radius: 0 6px 6px 0;
   padding: 1em 1.15em;
