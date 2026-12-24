@@ -1,0 +1,233 @@
+/* ============================================================================
+   diary-memories.css —— 回忆相册（/diary/memories/）
+   刻意只补日记版式没有的东西：年份分隔、日期行、图片排布、灯箱、配乐行。
+   版面宽度、标题、日期、正文字体、纸白/墨色全部沿用 diary-house.css 与站点 token。
+   选择器统一带 body.pt-diary-single .post.diary-post > .content 前缀，
+   与 diary-house.css 同一层特指度、加载在后，才能压过主题的 h2 / figure 通配规则。
+   ========================================================================== */
+
+/* ---------- 引言 ---------- */
+body.pt-diary-single .post.diary-post > .content .mm-lead {
+  margin: 26px 0 0;
+  font-family: var(--pt-serif);
+  font-size: 17.5px;
+  line-height: 2.02;
+  color: var(--pt-ink-2);
+}
+
+/* ---------- 年份索引：一行等宽小字，像目录 ---------- */
+body.pt-diary-single .post.diary-post > .content .mm-index {
+  display: block;
+  margin: 22px 0 0;
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--pt-rule-soft);
+  font: 400 10.5px/1.8 var(--pt-mono);
+  letter-spacing: 0.16em;
+  color: var(--pt-ink-3);
+  text-align: left;
+}
+body.pt-diary-single .post.diary-post > .content .mm-index a {
+  color: var(--pt-ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  margin-right: 22px;
+}
+body.pt-diary-single .post.diary-post > .content .mm-index a:hover {
+  color: var(--pt-ink);
+  border-bottom-color: var(--pt-rule);
+}
+body.pt-diary-single .post.diary-post > .content .mm-index a span {
+  color: var(--pt-ink-3);
+  margin-left: 5px;
+  font-size: 9.5px;
+}
+
+/* ---------- 年份分隔 ---------- */
+body.pt-diary-single .post.diary-post > .content h2.mm-year {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 58px 0 0;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--pt-rule-soft);
+  background: none;
+  font-family: var(--pt-serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  color: var(--pt-ink);
+  text-align: left;
+  scroll-margin-top: 96px;
+}
+body.pt-diary-single .post.diary-post > .content h2.mm-year em {
+  display: inline;
+  margin: 0 0 0 auto;
+  font: 400 10px/1 var(--pt-mono);
+  font-style: normal;
+  letter-spacing: 0.18em;
+  color: var(--pt-ink-3);
+}
+
+/* ---------- 一天 ---------- */
+body.pt-diary-single .post.diary-post > .content .mm-day {
+  display: block;
+  margin: 32px 0 0;
+  scroll-margin-top: 96px;
+}
+body.pt-diary-single .post.diary-post > .content .mm-day-h {
+  margin: 0 0 9px;
+  font: 400 10.5px/1.6 var(--pt-mono);
+  letter-spacing: 0.18em;
+  color: var(--pt-ink-3);
+}
+body.pt-diary-single .post.diary-post > .content .mm-day-h b {
+  font-weight: 400;
+  color: var(--pt-ink-2);
+}
+
+/* ---------- 图：两列错落，单图满栏 ---------- */
+body.pt-diary-single .post.diary-post > .content .mm-grid {
+  columns: 2;
+  column-gap: 10px;
+}
+body.pt-diary-single .post.diary-post > .content .mm-grid.one {
+  columns: 1;
+}
+body.pt-diary-single .post.diary-post > .content .mm-fig {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  display: block;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  line-height: 0;
+  text-align: center;
+}
+body.pt-diary-single .post.diary-post > .content .mm-fig img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+  margin: 0;
+  background: var(--pt-paper-2);
+  cursor: zoom-in;
+}
+body.pt-diary-single .post.diary-post > .content .mm-grid.one .mm-fig img {
+  width: auto;
+  max-height: 82vh;
+  margin: 0 auto;
+}
+
+/* ---------- 配乐：一行字，不是悬浮按钮 ---------- */
+body.pt-diary-single .post.diary-post > .content .mm-music {
+  margin: 44px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--pt-rule-soft);
+  font: 400 10.5px/1.9 var(--pt-mono);
+  letter-spacing: 0.16em;
+  color: var(--pt-ink-3);
+}
+body.pt-diary-single .post.diary-post > .content .mm-music .mm-track {
+  color: var(--pt-ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+body.pt-diary-single .post.diary-post > .content .mm-music .mm-track:hover,
+body.pt-diary-single .post.diary-post > .content .mm-music .mm-track.on {
+  color: var(--pt-ink);
+  border-bottom-color: var(--pt-rule);
+}
+
+/* ---------- 灯箱：一块墨底，除了图和字什么都没有 ---------- */
+.mm-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 13, 11, 0.94);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.mm-lb.on {
+  display: flex;
+}
+.mm-lb img {
+  max-width: 92vw;
+  max-height: 86vh;
+  object-fit: contain;
+}
+.mm-lb .mm-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  text-align: center;
+  font: 400 10.5px/1.6 var(--pt-mono);
+  letter-spacing: 0.18em;
+  color: rgba(234, 230, 220, 0.62);
+}
+.mm-lb .mm-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 72px;
+  border: 0;
+  background: none;
+  color: rgba(234, 230, 220, 0.55);
+  font: 300 22px/1 var(--pt-serif);
+  cursor: pointer;
+}
+.mm-lb .mm-btn:hover {
+  color: #eae6dc;
+}
+.mm-lb .mm-prev {
+  left: 8px;
+}
+.mm-lb .mm-next {
+  right: 8px;
+}
+.mm-lb .mm-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: rgba(234, 230, 220, 0.55);
+  font: 300 18px/1 var(--pt-serif);
+  cursor: pointer;
+}
+.mm-lb .mm-close:hover {
+  color: #eae6dc;
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 640px) {
+  body.pt-diary-single .post.diary-post > .content .mm-grid {
+    column-gap: 7px;
+  }
+  body.pt-diary-single .post.diary-post > .content .mm-fig {
+    margin-bottom: 7px;
+  }
+  body.pt-diary-single .post.diary-post > .content h2.mm-year {
+    margin-top: 44px;
+    font-size: 19px;
+  }
+  body.pt-diary-single .post.diary-post > .content .mm-day {
+    margin-top: 26px;
+  }
+  body.pt-diary-single .post.diary-post > .content .mm-index a {
+    margin-right: 16px;
+  }
+  .mm-lb .mm-btn {
+    width: 40px;
+    height: 56px;
+  }
+}
