@@ -663,3 +663,13 @@ body.pt-diary-single .post.diary-post.is-center > .content .cmu-body {
   margin-right: auto;
 }
 
+
+/* 竖屏视频（手机录屏）：宽度按列走，高度封顶，不然一屏都放不下一页 */
+body.pt-diary-single .post.diary-post > .content video.v-portrait {
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  margin-left: auto;
+  margin-right: auto;
+}
+
