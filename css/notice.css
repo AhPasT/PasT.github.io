@@ -1,0 +1,166 @@
+/* ============================================================
+   阅读须知 —— 日记之前的准入页
+   体例：单轴、黑体、朱色只做「印」与「门槛线」，不做装饰。
+   入口在 /diary/ 标题上方：一条朱色短竖 + 编号 00（序，不是条目）。
+   ============================================================ */
+
+/* ---------- 列表页入口：一条能看出来的门 ---------- */
+.notice-anchor{margin:0 0 30px;line-height:1;}
+.notice-anchor a{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  box-sizing:border-box;
+  padding:14px 16px;
+  border:1px solid var(--pt-rule)!important;
+  border-bottom:1px solid var(--pt-rule)!important;
+  border-radius:2px;
+  background-image:none!important;
+  box-shadow:none!important;
+  font:600 12.5px/1 var(--pt-sans);
+  letter-spacing:.16em;
+  color:var(--pt-ink);
+  text-decoration:none;
+  transition:border-color .22s ease,color .22s ease,background-color .22s ease;
+}
+.notice-anchor .na-no{
+  font:500 10.5px/1 var(--pt-mono);
+  letter-spacing:.18em;
+  color:var(--pt-accent);
+  padding-right:13px;
+  border-right:1px solid var(--pt-rule);
+  transition:opacity .22s ease;
+}
+.notice-anchor .na-arrow{
+  margin-left:auto;
+  font-size:12px;
+  letter-spacing:0;
+  color:var(--pt-ink-3);
+  transition:transform .22s ease,color .22s ease;
+}
+.notice-anchor a:hover{border-color:var(--pt-ink-3)!important;background-color:rgba(127,127,127,.04);}
+.notice-anchor a:hover .na-arrow{transform:translateX(4px);color:var(--pt-accent);}
+
+/* ---------- 须知页 ---------- */
+/* 须知页自成一栏：解除文章页「正文 + 侧栏」双列栅格，单栏居中 */
+html body.pt-skin.pt-post.pt-notice .content.index{
+  display:block!important;max-width:none!important;
+  margin:0!important;padding:0!important;background:none!important;
+}
+html body.pt-skin.pt-post.pt-notice .post.diary-post.n-page{
+  max-width:688px!important;margin:0 auto!important;float:none!important;
+  padding:56px 24px 72px!important;
+}
+html body.pt-skin.pt-post.pt-notice .post.diary-post.n-page > .content{
+  max-width:none!important;width:100%!important;margin:0!important;padding:0!important;
+}
+body.pt-notice .pt-toc{display:none!important;}
+
+/* 门槛线：一条从标题贯到落款的朱色竖线，替代任何装饰横线 */
+.n-wrap{
+  position:relative;
+  max-width:640px;margin:0 auto;
+  padding:10px 20px 56px 40px;
+  box-sizing:border-box;
+}
+.n-wrap::before{
+  content:"";position:absolute;left:19px;top:16px;bottom:66px;width:2px;
+  background:var(--pt-accent);opacity:.42;
+}
+@media (min-width:721px){
+  .n-wrap{padding:16px 0 66px 46px;}
+  .n-wrap::before{left:0;top:20px;bottom:74px;}
+}
+
+/* 版口：左编号 / 右时间，两端对齐，代替标题上方的装饰线 */
+.n-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin:0 0 28px;
+}
+.n-no{
+  font:500 10.5px/1 var(--pt-mono);
+  letter-spacing:.34em;text-transform:uppercase;
+  color:var(--pt-accent);
+}
+.n-date{
+  font:400 10.5px/1 var(--pt-mono);
+  letter-spacing:.18em;color:var(--pt-ink-3);
+}
+
+.n-title{
+  font:800 44px/1.16 var(--pt-sans);
+  letter-spacing:.005em;
+  color:var(--pt-ink);
+  margin:0;
+}
+.n-sub{
+  margin:16px 0 0;
+  font:500 11px/1.7 var(--pt-mono);
+  letter-spacing:.2em;color:var(--pt-ink-3);
+}
+
+.n-body{margin-top:42px;}
+
+.n-body p{
+  font:400 16.4px/2.05 var(--pt-sans);
+  color:var(--pt-ink);
+  text-indent:2em;
+  text-align:left;
+  margin:0 0 .1em;
+  letter-spacing:.006em;
+}
+
+/* 称呼行：不缩进，略大，字距放开，独占一口气 */
+.n-body p:first-child{
+  text-indent:0;
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:.12em;
+  margin-bottom:1.1em;
+}
+
+/* 重点句只给一道笔痕：朱色细下划线 */
+.n-hl{
+  text-decoration:underline;
+  text-decoration-color:rgba(180,68,44,.30);
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+  text-decoration-skip-ink:auto;
+}
+html[data-theme="dark"] .n-hl{text-decoration-color:rgba(217,97,63,.42);}
+
+.n-body p:last-child{margin-top:1.3em;}
+
+/* 落款：右对齐、字距拉开 */
+.n-sign{
+  display:block;
+  margin-top:1.2em;
+  text-align:right;
+  letter-spacing:.26em;
+  color:var(--pt-ink-2);
+}
+
+.n-back{
+  margin:56px 0 0;
+  font:400 11px/1 var(--pt-mono);
+  letter-spacing:.16em;
+}
+.n-back a{
+  color:var(--pt-ink-3);text-decoration:none;
+  border-bottom:0!important;background-image:none!important;box-shadow:none!important;
+  transition:color .2s ease;
+}
+.n-back a:hover{color:var(--pt-accent);}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:720px){
+  .notice-anchor{padding:13px 14px;gap:11px;}
+  .n-wrap{padding:6px 0 48px 26px;}
+  .n-wrap::before{left:8px;top:12px;bottom:60px;opacity:.4;}
+  .n-head{margin-bottom:22px;}
+  .n-title{font-size:33px;line-height:1.2;}
+  .n-body{margin-top:32px;}
+  .n-body p{font-size:15.6px;line-height:2.0;}
+  .n-body p:first-child{font-size:17px;}
+  .n-sub{letter-spacing:.14em;}
+}
