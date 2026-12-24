@@ -7,9 +7,9 @@
 :root{
   --pt-paper:#f7f5f0; --pt-paper-2:#efebe1; --pt-ink:#1a1916; --pt-ink-2:#57534a; --pt-ink-3:#968f80;
   --pt-rule:#ded8ca; --pt-rule-soft:#e9e4d8; --pt-accent:#b4442c; --pt-bar:rgba(247,245,240,.94);
-  --pt-serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
-  --pt-sans:-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
-  --pt-mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --pt-serif:"PasT Serif","Noto Serif SC","Songti SC","SimSun",serif;
+  --pt-sans:"PasT Inter","PasT Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  --pt-mono:"PasT Mono","SF Mono",Menlo,Consolas,monospace;
   --pt-max:1180px;
   --hl-c:#9c9484; --hl-k:#a8412a; --hl-s:#4b6b3f; --hl-n:#8a5a1f;
   --hl-f:#2f5d7c; --hl-a:#6b4a86; --hl-d:#9b3b3b;
@@ -89,11 +89,11 @@ html[data-theme="dark"] .pt-theme .lbl::after{content:"暗黑";}
 .pt-hero{padding:0 0 44px;}
 .pt-mark{
   position:relative; display:inline-flex; align-items:baseline;
-  font-family:var(--pt-serif); font-weight:600;
+  font-family:var(--pt-serif); font-weight:800;
   font-size:clamp(64px,12.5vw,96px); line-height:.84; letter-spacing:-.015em;
   cursor:pointer; -webkit-user-select:none; user-select:none;
 }
-.pt-mark .P,.pt-mark .T{font-weight:600; opacity:0;
+.pt-mark .P,.pt-mark .T{font-weight:800; opacity:0;
   animation:ptIn .52s cubic-bezier(.2,.7,.2,1) both, ptOpen .70s cubic-bezier(.4,0,.2,1) .92s both;}
 .pt-mark .P{translate:-.50em 0; animation-delay:.10s,.92s;}
 .pt-mark .T{translate:.50em 0;  animation-delay:.34s,.92s;}
@@ -754,7 +754,7 @@ html[data-splash] .pt-mark .dot{animation:none!important;opacity:1!important;tra
 
 #pt-splash .sp-mark{
   position:relative; display:inline-flex; align-items:baseline; white-space:nowrap;
-  font-family:var(--pt-serif); font-weight:600;
+  font-family:var(--pt-serif); font-weight:800;
   font-size:clamp(92px,15vw,148px); line-height:.84; letter-spacing:-.015em;
   transform-origin:50% 50%; will-change:transform;
 }

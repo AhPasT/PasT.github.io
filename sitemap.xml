@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://ahpast.top/diary/notice/index.html</loc>
+    
+    <lastmod>2026-12-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://ahpast.top/2026/12/19/ucampus/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -461,7 +470,7 @@
   </url>
   
   <url>
-    <loc>https://ahpast.top/diary/2026-09-19-%E5%86%8D%E8%A7%81.html</loc>
+    <loc>https://ahpast.top/diary/2026-09-20-%E9%9B%A8.html</loc>
     
     <lastmod>2026-09-24</lastmod>
     
@@ -470,7 +479,7 @@
   </url>
   
   <url>
-    <loc>https://ahpast.top/diary/2026-09-20-%E9%9B%A8.html</loc>
+    <loc>https://ahpast.top/diary/2026-09-19-%E5%86%8D%E8%A7%81.html</loc>
     
     <lastmod>2026-09-24</lastmod>
     
@@ -580,7 +589,7 @@
 
   <url>
     <loc>https://ahpast.top/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -590,35 +599,35 @@
   
   <url>
     <loc>https://ahpast.top/categories/AI/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://ahpast.top/categories/%E9%9A%8F%E7%AC%94/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://ahpast.top/categories/%E6%8A%80%E6%9C%AF/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://ahpast.top/categories/%E7%A7%91%E6%8A%80/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://ahpast.top/categories/%E9%9A%8F%E7%AC%94/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://ahpast.top/categories/%E6%8A%80%E6%9C%AF/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://ahpast.top/categories/%E7%A4%BE%E4%BC%9A/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>

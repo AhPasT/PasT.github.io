@@ -30,8 +30,9 @@
   if (!doc.__ptThemeBound) { doc.__ptThemeBound = 1; doc.addEventListener('click', onTheme); }
 
   /* ---- 2. 全站接管：列表页与阅读页共用顶栏 ---- */
+  if (doc.querySelector('.n-wrap')) doc.body.classList.add('pt-notice');
   var isList = !!doc.querySelector('#writing, .diary-list, .post-list');
-  var isDiarySingle = !isList && /^\/diary\/./.test(location.pathname) && !!doc.querySelector('.diary-post');
+  var isDiarySingle = !isList && /^\/diary\/./.test(location.pathname) && !!doc.querySelector('.diary-post') && !doc.querySelector('.n-wrap');
   doc.body.classList.add('pt-skin');
   var isCustomPost = !isList && !isDiarySingle && !!doc.querySelector('link[href*="/css/post-"]');
   /* 没有专属 CSS 的日记：给一套中性衬线排版，别落到旧主题的绿色标题上 */
