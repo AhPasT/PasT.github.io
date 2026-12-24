@@ -49,6 +49,12 @@
   if (year !== null) html += '</div>';
   box.innerHTML = html;
 
+  /* 深链接：#y2024 / #d2024-04-23 这类锚点要等图排完才存在，这里补一次滚动 */
+  if (location.hash) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 0);
+  }
+
   /* ---------- 2. 灯箱 ---------- */
   var lb = document.createElement('div');
   lb.className = 'mm-lb';
