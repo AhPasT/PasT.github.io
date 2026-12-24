@@ -7,7 +7,7 @@
 :root{
   --pt-paper:#f7f5f0; --pt-paper-2:#efebe1; --pt-ink:#1a1916; --pt-ink-2:#57534a; --pt-ink-3:#968f80;
   --pt-rule:#ded8ca; --pt-rule-soft:#e9e4d8; --pt-accent:#b4442c; --pt-bar:rgba(247,245,240,.94);
-  --pt-serif:"PasT Serif","Noto Serif SC","Songti SC","SimSun",serif;
+  --pt-serif:"PasT Inter","PasT Sans","PingFang SC","Microsoft YaHei",sans-serif;
   --pt-sans:"PasT Inter","PasT Sans","PingFang SC","Microsoft YaHei",sans-serif;
   --pt-mono:"PasT Mono","SF Mono",Menlo,Consolas,monospace;
   --pt-max:1180px;

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/css/font-past.css">
+<style>
+  :root{--ink:#eae6dc;--ink2:#a8a294;--ink3:#726c60;--rule:#2e2b26;--accent:#d9613f;--bg:#12110f;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PasT Inter","PasT Sans",sans-serif;}
+  .wrap{padding:46px 56px 30px;}
+  .row{padding:34px 0 40px;border-bottom:1px solid var(--rule);}
+  .row:last-child{border-bottom:0;}
+  .tag{font-family:"PasT Mono";font-size:10.5px;letter-spacing:.3em;color:var(--ink3);text-transform:uppercase;}
+  .tag b{color:var(--accent);font-weight:500;}
+  .col{width:560px;}
+  .head{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 22px;}
+  .no{font:500 10.5px/1 "PasT Mono";letter-spacing:.34em;text-transform:uppercase;color:var(--accent);}
+  .date{font:400 10.5px/1 "PasT Mono";letter-spacing:.18em;color:var(--ink3);}
+  .title{font:800 44px/1.16 "PasT Sans";letter-spacing:.005em;margin:0;}
+  .sub{margin:14px 0 0;font:500 11px/1.7 "PasT Mono";letter-spacing:.2em;color:var(--ink3);}
+  .p{font:400 16.4px/2.05 "PasT Sans";text-indent:2em;margin:14px 0 0;}
+  .p.first{text-indent:0;font-size:18px;font-weight:500;letter-spacing:.12em;}
+  .note{font-family:"PasT Mono";font-size:10px;letter-spacing:.14em;color:var(--ink3);margin-top:16px;}
+
+  /* B：朱印发端 */
+  .b-head{display:flex;gap:18px;align-items:flex-start;}
+  .seal{flex:0 0 34px;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:2px;
+        display:flex;align-items:center;justify-content:center;
+        font:700 17px/1 "PasT Sans";color:var(--accent);opacity:.92;margin-top:6px;}
+
+  /* C：竖排题签 */
+  .c-head{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:start;}
+  .c-title{writing-mode:vertical-rl;font:800 40px/1.18 "PasT Sans";letter-spacing:.12em;margin:0;white-space:nowrap;}
+  .c-meta{writing-mode:vertical-rl;font:500 10px/1 "PasT Mono";letter-spacing:.4em;color:var(--ink3);align-self:start;}
+
+  /* D：无左侧构件，只靠字号与留白 */
+  .d-title{font:800 52px/1.1 "PasT Sans";letter-spacing:-.005em;margin:6px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="row">
+    <div class="tag"><b>B</b> · 朱印发端 · 左侧一枚印，代替任何线</div>
+    <div class="col">
+      <div class="b-head">
+        <div class="seal">须</div>
+        <div style="flex:1">
+          <div class="head" style="margin-top:0"><span class="no">Notice 00</span><span class="date">二〇二六年冬</span></div>
+          <h1 class="title">阅读须知</h1>
+          <p class="sub">写在所有日记之前</p>
+        </div>
+      </div>
+      <p class="p first">你好，朋友。</p>
+      <p class="p">如果你翻到了这些日记，说明你顺着链接摸到了这个角落。能走到这儿的人不多，谢谢你停下来。</p>
+    </div>
+    <div class="note">印＝作者的记号，本站朱色只做印与标点；这枚「须」是这页的落款位置</div>
+  </div>
+
+  <div class="row">
+    <div class="tag"><b>C</b> · 竖排题签 · 标题竖立在右侧，像线装书封面</div>
+    <div class="col">
+      <div class="c-head">
+        <div>
+          <div class="head"><span class="no">Notice 00</span><span class="date">二〇二六年冬</span></div>
+          <p class="p first" style="font-size:17px">你好，朋友。</p>
+          <p class="p">如果你翻到了这些日记，说明你顺着链接摸到了这个角落。能走到这儿的人不多，谢谢你停下来。</p>
+        </div>
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <div class="c-meta">写在所有日记之前</div>
+          <h1 class="c-title">阅读须知</h1>
+        </div>
+      </div>
+    </div>
+    <div class="note">最不像“网页”、最有版式感，但竖排会让首屏信息顺序反一下（先看到题签再读到正文）</div>
+  </div>
+
+  <div class="row">
+    <div class="tag"><b>D</b> · 无左侧构件 · 只留版口、超大标题与留白</div>
+    <div class="col">
+      <div class="head"><span class="no">Notice 00</span><span class="date">二〇二六年冬</span></div>
+      <h1 class="d-title">阅读须知</h1>
+      <p class="sub">写在所有日记之前</p>
+      <p class="p first" style="margin-top:30px">你好，朋友。</p>
+      <p class="p">如果你翻到了这些日记，说明你顺着链接摸到了这个角落。能走到这儿的人不多，谢谢你停下来。</p>
+    </div>
+    <div class="note">最干净：左边什么都没有，靠 52px 的字压住整页；风险是“不够明显”可能又回来</div>
+  </div>
+
+</div>
+</body>
+</html>
+
