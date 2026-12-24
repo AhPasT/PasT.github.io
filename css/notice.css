@@ -119,7 +119,7 @@ html[data-theme="dark"] .n-hl{text-decoration-color:rgba(217,97,63,.42);}
   font:400 11px/1 var(--pt-mono);
   letter-spacing:.16em;
 }
-.n-back a{color:var(--pt-ink-3);text-decoration:none;transition:color .2s ease;border-bottom:0!important;background-image:none!important;box-shadow:none!important;}
+.n-back a{color:var(--pt-ink-3);text-decoration:none!important;transition:color .2s ease;border-bottom:0!important;background-image:none!important;box-shadow:none!important;}
 .n-back a:hover{color:var(--pt-accent);}
 
 /* ---------- 移动端 ---------- */
