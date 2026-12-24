@@ -5,6 +5,27 @@
    ============================================================ */
 
 /* ---------- 列表页入口：一条能看出来的门 ---------- */
+/* 一行式：占了原来「序」的位置，只留一行，不做框 */
+.notice-anchor.oneline{margin:-4px 0 26px;line-height:1.6;}
+.notice-anchor.oneline a{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;
+  font:500 12.5px/1.6 var(--pt-sans);
+  letter-spacing:.2em;
+  color:var(--pt-ink);
+  text-decoration:none;
+}
+.notice-anchor.oneline a::before{
+  content:"";width:14px;height:1px;background:var(--pt-accent);opacity:.85;
+}
+.notice-anchor.oneline .na-arrow{
+  margin:0;font-size:12px;letter-spacing:0;color:var(--pt-ink-3);
+  transition:transform .22s ease,color .22s ease;
+}
+.notice-anchor.oneline a:hover{color:var(--pt-accent);border:0!important;background:none!important;}
+.notice-anchor.oneline a:hover .na-arrow{transform:translateX(4px);color:var(--pt-accent);}
+
 .notice-anchor{margin:0 0 30px;line-height:1;}
 .notice-anchor a{
   display:flex;
