@@ -629,3 +629,34 @@ body.pt-diary-single .post.diary-post > .content .memories-entry-btn .entry-arro
   transition: none!important;
   transform: none!important;
 }
+
+/* ============================================================================
+   居中变体（2026-12 补）：迟暮 / 休息 / 瞎子 / 爆仓 / 甜酒 这几篇原作是居中排的短句与诗行，
+   统一版式后不能一并左对齐。只改对齐，不改字体、字号、颜色、间距。
+   要再加一篇：在 diary.ejs 顶部的 CENTER_POSTS 里加 slug。
+   ========================================================================== */
+body.pt-diary-single .post.diary-post.is-center > .content {
+  text-align: center;
+}
+body.pt-diary-single .post.diary-post.is-center > .content > h1,
+body.pt-diary-single .post.diary-post.is-center > .content > .diary-date {
+  text-align: center;
+}
+body.pt-diary-single .post.diary-post.is-center > .content p,
+body.pt-diary-single .post.diary-post.is-center > .content li,
+body.pt-diary-single .post.diary-post.is-center > .content .cmu-line,
+body.pt-diary-single .post.diary-post.is-center > .content .xz-line,
+body.pt-diary-single .post.diary-post.is-center > .content .xiuxi-line,
+body.pt-diary-single .post.diary-post.is-center > .content .tj-line,
+body.pt-diary-single .post.diary-post.is-center > .content .bc-line,
+body.pt-diary-single .post.diary-post.is-center > .content .cmu-title,
+body.pt-diary-single .post.diary-post.is-center > .content .xiuxi-title,
+body.pt-diary-single .post.diary-post.is-center > .content .xz-title {
+  text-align: center;
+}
+body.pt-diary-single .post.diary-post.is-center > .content .cmu-body {
+  max-width: 34em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
