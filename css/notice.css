@@ -131,3 +131,7 @@ html[data-theme="dark"] .n-hl{text-decoration-color:rgba(217,97,63,.42);}
   .n-mark{margin:4px 0 20px;}
   .n-sub{letter-spacing:.1em;}
 }
+
+/* 站内链接被主题加了朱色与下划线：这一条压回纸页的灰 */
+html body.pt-skin .n-wrap .n-back a{color:var(--pt-ink-3)!important;text-decoration:none!important;border-bottom:0!important;background:none!important;box-shadow:none!important;}
+html body.pt-skin .n-wrap .n-back a:hover{color:var(--pt-accent)!important;}
