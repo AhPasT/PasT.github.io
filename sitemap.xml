@@ -616,20 +616,6 @@
 
   
   <url>
-    <loc>https://ahpast.top/categories/%E9%9A%8F%E7%AC%94/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://ahpast.top/categories/%E6%8A%80%E6%9C%AF/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://ahpast.top/categories/AI/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -637,7 +623,21 @@
   </url>
   
   <url>
+    <loc>https://ahpast.top/categories/%E9%9A%8F%E7%AC%94/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://ahpast.top/categories/%E7%A7%91%E6%8A%80/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://ahpast.top/categories/%E6%8A%80%E6%9C%AF/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

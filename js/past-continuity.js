@@ -16,13 +16,44 @@
 
   var SITE_VOL = 0.26;
   var ROOT_SEL = '.background';
-  var HOME_TRACK = {
-    src: '/audio/give-me-a-dream.m4a',
-    title: 'Give Me A Dream',
-    artist: 'Strawberry Guy',
-    vol: SITE_VOL,
-    loop: true
-  };
+
+  /* 站点歌单：按顺序循环播放，第一首是第一首听到的 */
+  var SITE_TRACKS = [
+    {
+      src: '/audio/gotta-have-you.mp3',
+      title: 'Gotta Have You',
+      artist: 'The Weepies',
+      vol: SITE_VOL,
+      loop: false
+    },
+    {
+      src: '/audio/give-me-a-dream.m4a',
+      title: 'Give Me A Dream',
+      artist: 'Strawberry Guy',
+      vol: SITE_VOL,
+      loop: false
+    }
+  ];
+
+  function siteIndex(src) {
+    for (var i = 0; i < SITE_TRACKS.length; i++) if (SITE_TRACKS[i].src === src) return i;
+    return -1;
+  }
+  function isSiteSrc(src) { return siteIndex(src) > -1; }
+
+  /* 音量：用户调过就记住，刷新也不跳回去 */
+  var curVol = SITE_VOL;
+  try {
+    var savedVol = parseFloat(localStorage.getItem('pt-vol'));
+    if (savedVol >= 0 && savedVol <= 1) curVol = savedVol;
+  } catch (e0) {}
+
+  var siteIdx = 0;
+  try {
+    var savedIdx = parseInt(sessionStorage.getItem('pt-audio-idx'), 10);
+    if (savedIdx >= 0 && savedIdx < SITE_TRACKS.length) siteIdx = savedIdx;
+  } catch (e1) {}
+  var HOME_TRACK = SITE_TRACKS[siteIdx];
 
   /* ---------------- 0. 样式：进度线 + 线尾键 ---------------- */
   var CSS = [
@@ -48,6 +79,22 @@
     '  border-left:6px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}',
     'body.is-paused .pt-glyph i{opacity:0}',
     'body.is-paused .pt-glyph::after{opacity:1}',
+    /* 音量调节时浮出的那行字 */
+    '.pt-hint{position:fixed;left:50%;z-index:9990;display:flex;align-items:baseline;gap:0;',
+    '  padding:7px 13px 8px;border:1px solid var(--pt-rule);border-radius:2px;',
+    '  background:color-mix(in srgb,var(--pt-paper) 95%,transparent);color:var(--pt-ink);',
+    '  font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;',
+    '  font-size:12px;line-height:1.5;letter-spacing:.06em;white-space:nowrap;',
+    '  backdrop-filter:saturate(120%) blur(2px);',
+    '  box-shadow:0 8px 24px -18px rgba(0,0,0,.6);',
+    '  opacity:0;pointer-events:none;transform:translate(-50%,-6px);',
+    '  transition:opacity .2s ease,transform .2s ease}',
+    '.pt-hint.on{opacity:1;transform:translate(-50%,0)}',
+    '.pt-hint .pt-hint-vol{color:var(--pt-accent);font-variant-numeric:tabular-nums}',
+    '.pt-hint .pt-hint-vol:empty{display:none}',
+    '.pt-hint .pt-hint-vol:not(:empty)::after{content:"·";margin:0 10px;color:var(--pt-ink-3)}',
+    '.pt-hint .pt-hint-tip{color:var(--pt-ink-2)}',
+    '@media (max-width:560px){.pt-hint{font-size:11px;letter-spacing:.03em;padding:6px 10px 7px}}',
     '@media (prefers-reduced-motion:reduce){.pt-prog .pt-fill,.pt-prog .pt-head{transition:none}}'
   ].join('\n');
 
@@ -71,6 +118,55 @@
   (document.body || document.documentElement).appendChild(audio);
   window.__ptAudioEl = audio; /* 排查用：换页后它还是同一个节点，说明没被重建 */
 
+  /* ---------------- 0.5 音量提示浮层 ---------------- */
+  var hintEl = null, hintTimer = null;
+
+  function ensureHint() {
+    if (hintEl && hintEl.parentNode) return hintEl;
+    hintEl = document.createElement('div');
+    hintEl.className = 'pt-hint';
+    hintEl.id = 'pt-hint';
+    hintEl.setAttribute('role', 'status');
+    hintEl.setAttribute('aria-live', 'polite');
+    hintEl.innerHTML = '<span class="pt-hint-vol"></span>' +
+      '<span class="pt-hint-tip">点击上方这条栏可以暂停 / 播放</span>';
+    (document.body || document.documentElement).appendChild(hintEl);
+    return hintEl;
+  }
+
+  /* 一行字：左边报音量，右边告诉他顶栏能点 */
+  function showHint(text, ms) {
+    var el = ensureHint();
+    var volSpan = el.querySelector('.pt-hint-vol');
+    if (volSpan) volSpan.textContent = text || '';
+    var barEl = document.querySelector('.pt-bar');
+    var top = 64;
+    if (barEl) {
+      var r = barEl.getBoundingClientRect();
+      if (r.height) top = Math.round(r.bottom + 12);
+    }
+    el.style.top = top + 'px';
+    el.classList.add('on');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { el.classList.remove('on'); }, ms || 3400);
+  }
+
+  function setVolume(v, opts) {
+    opts = opts || {};
+    v = Math.max(0, Math.min(1, v));
+    curVol = v;
+    try { localStorage.setItem('pt-vol', String(v)); } catch (e) {}
+    if (cur) cur.vol = v;
+    if (active() === audio) {
+      if (audio.muted && v > 0) audio.muted = false;
+      fade(v, 140);
+    }
+    if (!opts.silent) {
+      var pct = Math.round(v * 100);
+      showHint(pct <= 0 ? '已静音' : '音量 ' + pct + '%', opts.ms);
+    }
+  }
+
   var cur = null;
   var foreign = null;
   var mem = {};
@@ -83,9 +179,13 @@
   }
 
   setInterval(function () {
-    if (cur && cur.src === HOME_TRACK.src && !audio.paused && !audio.ended) {
+    if (cur && isSiteSrc(cur.src) && !audio.paused && !audio.ended) {
       sitePos = audio.currentTime;
-      try { sessionStorage.setItem('pt-audio-pos', String(sitePos)); } catch (e) {}
+      siteIdx = siteIndex(cur.src);
+      try {
+        sessionStorage.setItem('pt-audio-pos', String(sitePos));
+        sessionStorage.setItem('pt-audio-idx', String(siteIdx));
+      } catch (e) {}
     }
   }, 2000);
 
@@ -102,6 +202,7 @@
      交互发生后才从 0 秒起播并淡入。此前用「静音先播」绕自动播放限制，
      结果点击时歌已经走到中段，正是要修掉的东西。 */
   var unlocked = false;
+  var unlockedAt = 0;
   var sitePos = 0;
   try {
     unlocked = sessionStorage.getItem('pt-audio-ok') === '1';
@@ -117,6 +218,7 @@
     function unlock() {
       if (unlocked) return;
       unlocked = true;
+      unlockedAt = Date.now();
       loud = true;
       try { sessionStorage.setItem('pt-audio-ok', '1'); } catch (e2) {}
       window.removeEventListener('pointerdown', unlock);
@@ -124,7 +226,7 @@
       window.removeEventListener('touchstart', unlock);
       if (!cur || !audio.src) return;
       audio.muted = false;
-      var from = (cur.src === HOME_TRACK.src && sitePos > 1) ? sitePos : 0;
+      var from = (isSiteSrc(cur.src) && sitePos > 1) ? sitePos : 0;
       try { audio.currentTime = from; } catch (e) {}
       audio.volume = 0;
       var q = audio.play();
@@ -139,7 +241,7 @@
     opts = opts || {};
     if (!t || !t.src) return;
     if (cur && t.src === cur.src && !opts.force) return;
-    if (cur && cur.src === HOME_TRACK.src) mem[cur.src] = audio.currentTime;
+    if (cur && isSiteSrc(cur.src)) mem[cur.src] = audio.currentTime;
 
     var target = {
       src: t.src,
@@ -148,6 +250,8 @@
       vol: (t.vol == null ? SITE_VOL : t.vol),
       loop: !!t.loop
     };
+    /* 站点歌单一律用用户当下调好的音量；页面自带音源才用它自己声明的 */
+    if (isSiteSrc(t.src)) target.vol = curVol;
     cur = target;
 
     function swap() {
@@ -177,6 +281,19 @@
 
     if (audio.src && !audio.paused && !audio.ended) fade(0, 360, swap);
     else swap();
+  }
+
+  /* 一首放完接着放下一首，走到歌单尾巴再绕回第一首 */
+  function nextSite(step) {
+    step = step || 1;
+    siteIdx = (siteIdx + step + SITE_TRACKS.length) % SITE_TRACKS.length;
+    HOME_TRACK = SITE_TRACKS[siteIdx];
+    sitePos = 0;
+    try {
+      sessionStorage.setItem('pt-audio-idx', String(siteIdx));
+      sessionStorage.setItem('pt-audio-pos', '0');
+    } catch (e) {}
+    setTrack(HOME_TRACK, { force: true, startAt: 0 });
   }
 
   /* ---------------- 2. 该放哪首：页面自带优先 ---------------- */
@@ -240,7 +357,7 @@
     releaseForeign(true);
     var own = pageTrack();
     if (own) { setTrack(own); return; }
-    if (cur && cur.src !== HOME_TRACK.src) {
+    if (cur && !isSiteSrc(cur.src)) {
       setTrack(HOME_TRACK, { force: true, startAt: sitePos });
       return;
     }
@@ -319,10 +436,44 @@
       reveal(3600); /* 只负责让方块浮出来，播放与否交给方块本身 */
     });
     hot.addEventListener('pointercancel', function () { pull = null; });
-    tail.addEventListener('click', function (e) { e.preventDefault(); reveal(2600); toggle(); });
+    tail.addEventListener('click', function (e) {
+      e.preventDefault();
+      reveal(2600);
+      if (justUnlocked()) return; /* 这一下只负责开声，不要再翻成暂停 */
+      toggle();
+    });
+
+    /* 顶栏空白处点一下就是播放 / 暂停（链接、按钮、进度线除外） */
+    bar.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('a,button,input,textarea,select,.pt-hot,.pt-tail,.pt-prog')) return;
+      reveal(2600);
+      if (justUnlocked()) return; /* 同一次点击刚把声音放出来，别再关掉 */
+      toggle();
+    });
+
+    /* 鼠标停在顶栏上滚轮 = 调音量；滚一下同时把那行提示浮出来 */
+    bar.addEventListener('wheel', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a')) return;
+      e.preventDefault();
+      var d = e.deltaY > 0 ? -0.04 : 0.04;
+      setVolume(curVol + d);
+    }, { passive: false });
+
     ui();
     return true;
   }
+
+  /* 键盘上下调音量，同上浮提示 */
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (t && t.isContentEditable) return;
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    setVolume(curVol + (e.key === 'ArrowUp' ? 0.04 : -0.04));
+  });
 
   /* 线尾方块常态不出现：点一下顶栏才浮出来，2.6s 后自己收回去 */
   var uiTimer = null, pull = null;
@@ -330,6 +481,11 @@
     document.body.classList.add('pt-ui');
     clearTimeout(uiTimer);
     uiTimer = setTimeout(function () { document.body.classList.remove('pt-ui'); }, ms || 2600);
+  }
+
+  /* 同一次手势里 pointerdown 刚把声音解锁，紧随的 click 不要再翻成暂停 */
+  function justUnlocked() {
+    return unlockedAt > 0 && (Date.now() - unlockedAt) < 500;
   }
 
   function pAt(e) {
@@ -401,8 +557,21 @@
   audio.addEventListener('timeupdate', ui);
   audio.addEventListener('durationchange', ui);
   audio.addEventListener('play', ui);
+  /* 第一次听到歌时，把那句「顶栏能点」的提示露一次（手机上没有滚轮，只有这一次机会） */
+  audio.addEventListener('play', function () {
+    if (!cur || !isSiteSrc(cur.src)) return;
+    try {
+      if (sessionStorage.getItem('pt-hint-shown') === '1') return;
+      sessionStorage.setItem('pt-hint-shown', '1');
+    } catch (e) {}
+    showHint('', 4200);
+  });
   audio.addEventListener('pause', ui);
-  audio.addEventListener('ended', function () { if (cur && cur.loop) audio.play().catch(function () {}); ui(); });
+  audio.addEventListener('ended', function () {
+    if (cur && cur.loop) { audio.play().catch(function () {}); ui(); return; }
+    if (cur && isSiteSrc(cur.src)) { nextSite(1); return; }
+    ui();
+  });
   audio.addEventListener('error', function () {
     if (cur && cur.src !== HOME_TRACK.src) setTrack(HOME_TRACK, { force: true });
   });
@@ -582,6 +751,10 @@
   window.PT_AUDIO = {
     el: audio,
     setTrack: setTrack,
+    next: nextSite,
+    volume: function (v) { setVolume(v); },
+    hint: showHint,
+    tracks: SITE_TRACKS,
     play: function () { audio.play().catch(function () {}); ui(); },
     pause: function () { audio.pause(); ui(); },
     toggle: toggle,
