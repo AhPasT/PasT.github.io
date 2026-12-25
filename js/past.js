@@ -38,6 +38,8 @@
   /* 没有专属 CSS 的日记：给一套中性衬线排版，别落到旧主题的绿色标题上 */
   if (isDiarySingle && !doc.querySelector('link[href*="/css/diary-"]')) doc.body.classList.add('pt-diary-plain');
   if (!isList) doc.body.classList.add(isDiarySingle ? 'pt-diary-single' : (isCustomPost ? 'pt-post-custom' : 'pt-post'));
+  /* 日记里套了专属排版 CSS 的那几篇（如《三年一序》），按专属阅读页处理，别只给日记外壳 */
+  if (isDiarySingle && doc.querySelector('link[href*="/css/post-"]')) doc.body.classList.add('pt-post-custom');
   var isHome = !!doc.querySelector('#writing');
   if (isHome) doc.body.classList.add('pt-home');
   if (/^\/diary(\/|$)/.test(location.pathname)) doc.body.classList.add('pt-on-diary');

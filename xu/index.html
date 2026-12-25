@@ -7,6 +7,10 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
+  <meta name="pt-build" content="1798204694299">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="序   三年一序   2023 — 2026 · ahpast.top         012023.12.31 · 跨年前的雪夜，堵在路上的出租车   一晃眼，竟然已经三年。  记忆仿佛还停留在 2023 年的最后一天。那天下着很大的雪，我坐在出租车后座，赶往跨年的地方。车窗外，满街都是裹紧外套、奔赴新年的人，喧闹欢乐；车流堵得水泄不通，雨刷器在玻璃上有一下没一下地摆动，车子走得很慢。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="序">
@@ -55,10 +59,8 @@
   <!-- rss -->
   
   
-  <!-- jquery -->
-  
-<script src="/lib/jquery/jquery.min.js"></script>
-
+  <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
+  <script src="/lib/jquery/jquery.min.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
@@ -299,12 +301,8 @@
   </div>
 </footer>
 
-      
-<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
-
-
-<script src="/js/main.js"></script>
-
+      <script src="/lib/justified-gallery/jquery.justifiedGallery.min.js" defer></script>
+<script src="/js/main.js" defer></script>
 <!-- Google Analytics -->
 
 <!-- Disqus Comments -->
@@ -313,8 +311,8 @@
     </div>
     <!-- 引入流星雨脚本 -->
     
-    <script src="/js/past.js?v=4" data-pt-skin="1" defer></script>
-    <script src="/js/past-continuity.js?v=14" defer></script>
+    <script src="/js/past.js?v=5" data-pt-skin="1" defer></script>
+    <script src="/js/past-continuity.js?v=15" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
 <script src="/js/pt-cmt.js?v=10" defer></script>
 </body>

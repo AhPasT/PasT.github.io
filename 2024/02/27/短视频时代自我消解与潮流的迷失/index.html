@@ -7,6 +7,10 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
+  <meta name="pt-build" content="1798204694299">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="我统计过自己冬天的一个晚上：原本要查一个路由器的设置，打开手机，四十分钟后抬头，路由器还在桌上，屏幕停在第十五条“沉浸式收纳”。 这不是意志力的问题。我确实想干活，但每一次划动都只花零点三秒，而决定“要不要停下来看”的成本被压到了几乎为零。一个不需要付代价的选择，做上一千次，结果就是必然的。 我想把这件事拆开写：短视频到底改了什么，而不是笼统地说它“消解自我”。 一、它改的是时间的最小单位长视频的">
 <meta property="og:type" content="article">
 <meta property="og:title" content="短视频时代：自我消解与潮流的迷失">
@@ -47,10 +51,8 @@
   <!-- rss -->
   
   
-  <!-- jquery -->
-  
-<script src="/lib/jquery/jquery.min.js"></script>
-
+  <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
+  <script src="/lib/jquery/jquery.min.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
@@ -348,12 +350,8 @@
   </div>
 </footer>
 
-      
-<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
-
-
-<script src="/js/main.js"></script>
-
+      <script src="/lib/justified-gallery/jquery.justifiedGallery.min.js" defer></script>
+<script src="/js/main.js" defer></script>
 <!-- Google Analytics -->
 
 <!-- Disqus Comments -->
@@ -364,8 +362,8 @@
     
     <script src="/js/meteor.js"></script>
     
-    <script src="/js/past.js?v=4" data-pt-skin="1" defer></script>
-    <script src="/js/past-continuity.js?v=14" defer></script>
+    <script src="/js/past.js?v=5" data-pt-skin="1" defer></script>
+    <script src="/js/past-continuity.js?v=15" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
 <script src="/js/pt-cmt.js?v=10" defer></script>
 </body>

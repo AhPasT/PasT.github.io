@@ -7,6 +7,10 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
+  <meta name="pt-build" content="1798204694299">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="2024 年秋天，“规模到头了”成了圈内最流行的一句话。证据是：GPT-4 之后，下一代模型的提升幅度明显变小；几家大厂在训练集群上烧掉的钱以十亿美元计，换来的榜单分数只涨了几个点。 于是“要换路线了”的呼声起来了。因果推理、世界模型、神经符号、具身智能，每个词都被反复许愿。我想说的是：这些批评大多成立，但它们推出的解决方案，一个都还没到能替代现有路线的程度。 一、“只会模式拟合”这个批评，其实很">
 <meta property="og:type" content="article">
 <meta property="og:title" content="超越模式拟合的迷思：人工智能盲目发展的现状">
@@ -47,10 +51,8 @@
   <!-- rss -->
   
   
-  <!-- jquery -->
-  
-<script src="/lib/jquery/jquery.min.js"></script>
-
+  <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
+  <script src="/lib/jquery/jquery.min.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
@@ -348,12 +350,8 @@
   </div>
 </footer>
 
-      
-<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
-
-
-<script src="/js/main.js"></script>
-
+      <script src="/lib/justified-gallery/jquery.justifiedGallery.min.js" defer></script>
+<script src="/js/main.js" defer></script>
 <!-- Google Analytics -->
 
 <!-- Disqus Comments -->
@@ -364,8 +362,8 @@
     
     <script src="/js/meteor.js"></script>
     
-    <script src="/js/past.js?v=4" data-pt-skin="1" defer></script>
-    <script src="/js/past-continuity.js?v=14" defer></script>
+    <script src="/js/past.js?v=5" data-pt-skin="1" defer></script>
+    <script src="/js/past-continuity.js?v=15" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
 <script src="/js/pt-cmt.js?v=10" defer></script>
 </body>

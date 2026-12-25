@@ -7,6 +7,10 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
+  <meta name="pt-build" content="1798204694299">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="2024 年 3 月 17 日，xAI 在 GitHub 上放出了 Grok-1 的权重，Apache 2.0 协议，没有附带任何使用限制说明，也没有配套的推理服务、对话模板和评测报告。这一批东西只有一个含义：参数给你了，剩下的自己想办法。 很多人下载完之后的第一反应是“跑不起来”，第二反应是“跑起来了，但它不聊天”。这篇文章讲清楚这两件事。 它是个什么东西3140 亿参数，混合专家（MoE）结构">
 <meta property="og:type" content="article">
 <meta property="og:title" content="xAI大模型Grok-1使用和下载指南">
@@ -47,10 +51,8 @@
   <!-- rss -->
   
   
-  <!-- jquery -->
-  
-<script src="/lib/jquery/jquery.min.js"></script>
-
+  <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
+  <script src="/lib/jquery/jquery.min.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
@@ -359,12 +361,8 @@
   </div>
 </footer>
 
-      
-<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
-
-
-<script src="/js/main.js"></script>
-
+      <script src="/lib/justified-gallery/jquery.justifiedGallery.min.js" defer></script>
+<script src="/js/main.js" defer></script>
 <!-- Google Analytics -->
 
 <!-- Disqus Comments -->
@@ -375,8 +373,8 @@
     
     <script src="/js/meteor.js"></script>
     
-    <script src="/js/past.js?v=4" data-pt-skin="1" defer></script>
-    <script src="/js/past-continuity.js?v=14" defer></script>
+    <script src="/js/past.js?v=5" data-pt-skin="1" defer></script>
+    <script src="/js/past-continuity.js?v=15" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
 <script src="/js/pt-cmt.js?v=10" defer></script>
 </body>

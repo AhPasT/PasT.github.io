@@ -7,6 +7,10 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
+  <meta name="pt-build" content="1798204694299">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="欢迎来到 PasT.。福建师范大学法学在读，寄居福州。此间是我的一方自留地，所见所感、所想所悟，尽数记于此地。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PasT.">
@@ -45,10 +49,8 @@
   <!-- rss -->
   
   
-  <!-- jquery -->
-  
-<script src="/lib/jquery/jquery.min.js"></script>
-
+  <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
+  <script src="/lib/jquery/jquery.min.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
@@ -327,12 +329,8 @@
   </div>
 </footer>
 
-      
-<script src="/lib/justified-gallery/jquery.justifiedGallery.min.js"></script>
-
-
-<script src="/js/main.js"></script>
-
+      <script src="/lib/justified-gallery/jquery.justifiedGallery.min.js" defer></script>
+<script src="/js/main.js" defer></script>
 <!-- Google Analytics -->
 
 <!-- Disqus Comments -->
@@ -341,8 +339,8 @@
     </div>
     <!-- 引入流星雨脚本 -->
     
-    <script src="/js/past.js?v=4" data-pt-skin="1" defer></script>
-    <script src="/js/past-continuity.js?v=14" defer></script>
+    <script src="/js/past.js?v=5" data-pt-skin="1" defer></script>
+    <script src="/js/past-continuity.js?v=15" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
 <script src="/js/pt-cmt.js?v=10" defer></script>
 </body>

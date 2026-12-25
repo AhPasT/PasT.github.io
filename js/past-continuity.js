@@ -655,6 +655,8 @@
     var isCustomPost = !isList && !isDiarySingle && !!document.querySelector('link[href*="/css/post-"]');
     if (isDiarySingle && !document.querySelector('link[href*="/css/diary-"]')) list.add('pt-diary-plain');
     if (!isList) list.add(isDiarySingle ? 'pt-diary-single' : (isCustomPost ? 'pt-post-custom' : 'pt-post'));
+    /* 日记里带专属排版 CSS 的那几篇（如《三年一序》）也走专属阅读页那套 */
+    if (isDiarySingle && document.querySelector('link[href*="/css/post-"]')) list.add('pt-post-custom');
     if (document.querySelector('#writing')) list.add('pt-home');
     if (/\/diary(\/|$)/.test(url)) list.add('pt-on-diary');
     if (/\/archives(\/|$)/.test(url)) list.add('pt-on-archives');
@@ -702,36 +704,197 @@
   }
 
   var seq = 0;
+
+  /* ---------- 4.1 预取：当前页读完之后，把相邻篇章先拉到手里 ---------- */
+  var BUILD = (function () {
+    var m = document.querySelector('meta[name="pt-build"]');
+    return (m && m.getAttribute('content')) || 'dev';
+  })();
+  var PAGE_MAX = 12;         /* 手里最多压几篇 */
+  var PAGE_TTL = 10 * 60e3;  /* 十分钟后当它旧了 */
+  var pageCache = Object.create(null);   /* key -> {html, at} */
+  var pageLoad = Object.create(null);    /* key -> Promise */
+  var pageFetched = Object.create(null); /* key -> 上次取它时间，防反复回源 */
+
+  /* 省流 / 弱网就别预取了，别拿别人的流量换我这点手感 */
+  function netOk() {
+    try {
+      var c = navigator.connection || navigator.mozConnection || {};
+      if (c.saveData) return false;
+      if (c.effectiveType && /(^|-)2g$/.test(c.effectiveType)) return false;
+    } catch (e) {}
+    return true;
+  }
+
+  function keyOf(url) {
+    try {
+      var u = new URL(url, location.href);
+      return u.pathname + (u.search || '');
+    } catch (e) { return null; }
+  }
+  /* 带着构建号的取页地址：同一版里 CF / 浏览器都能直接命中，换版就自然换号 */
+  function docUrl(url) {
+    try {
+      var u = new URL(url, location.href);
+      var q = u.search ? u.search + '&' : '?';
+      return u.pathname + q + '_pt=' + BUILD;
+    } catch (e) { return url; }
+  }
+  function canDoc(href) {
+    if (!href) return false;
+    var abs;
+    try { abs = new URL(href, location.href); } catch (e) { return false; }
+    if (abs.origin !== location.origin) return false;
+    if (!isDoc(abs.href)) return false;
+    if (abs.pathname.indexOf('/admin') === 0) return false;
+    if (abs.pathname === location.pathname && abs.search === location.search) return false;
+    return true;
+  }
+  function cachePut(k, html) {
+    if (!k || !html || html.indexOf(ROOT_SEL) < 0) return;
+    pageCache[k] = { html: html, at: Date.now() };
+    var keys = Object.keys(pageCache);
+    if (keys.length > PAGE_MAX) {
+      keys.sort(function (a, b) { return pageCache[a].at - pageCache[b].at; });
+      while (keys.length > PAGE_MAX) delete pageCache[keys.shift()];
+    }
+  }
+  function loadDoc(url, force) {
+    var k = keyOf(url);
+    if (!k) return Promise.reject(new Error('bad url'));
+    if (pageLoad[k]) return pageLoad[k];
+    /* 一分钟内取过的，就算被挤出去了也别立刻再要一遍（点进去时 force 跳过这条） */
+    if (!force && pageFetched[k] && Date.now() - pageFetched[k] < 60e3) return Promise.reject(new Error('recent'));
+    pageFetched[k] = Date.now();
+    var p = fetch(docUrl(url), { credentials: 'same-origin', cache: 'default' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) { cachePut(k, html); return html; });
+    pageLoad[k] = p;
+    var done = function () { if (pageLoad[k] === p) delete pageLoad[k]; };
+    p.then(done, done);
+    return p;
+  }
+  /* 顺手把目标页自己的样式表也预热，省得换页那一刻才白一下 */
+  function warmAssets(html) {
+    var re = /href="([^"]*\/css\/(?:post-|diary-)[^"]*\.css[^"]*)"/g, m, n = 0;
+    while ((m = re.exec(html)) && n < 3) {
+      n++;
+      var l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.as = 'style';
+      l.href = m[1];
+      document.head.appendChild(l);
+    }
+  }
+  function prefetch(url) {
+    if (!netOk()) return;
+    if (!canDoc(url)) return;
+    var k = keyOf(url);
+    if (!k || pageCache[k] || pageLoad[k]) return;
+    if (Object.keys(pageCache).length >= PAGE_MAX) return;
+    loadDoc(url).then(warmAssets, function () {});
+  }
+
+  /* 该预取谁：上一篇 / 下一篇、列表前几条、顶栏三个入口 */
+  function prefetchNeighbors() {
+    var list = [], seen = Object.create(null);
+    function add(href) {
+      if (!href || href.charAt(0) === '#') return;
+      if (!canDoc(href)) return;
+      var k = keyOf(href);
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      list.push(href);
+    }
+    [].forEach.call(document.querySelectorAll('#nav a[href], .pager a[href], .post-nav a[href], .pt-next a[href], .pt-prev a[href]'),
+      function (a) { add(a.getAttribute('href')); });
+    [].forEach.call(document.querySelectorAll('.post-list a[href], .diary-list a[href]'), function (a, i) {
+      if (i < 4) add(a.getAttribute('href'));
+    });
+    [].forEach.call(document.querySelectorAll('.pt-nav a[href]'), function (a) { add(a.getAttribute('href')); });
+    if (location.pathname !== '/diary/') add('/diary/');
+    if (location.pathname !== '/archives/') add('/archives/');
+
+    var i = 0;
+    (function step() {
+      if (i >= list.length || i >= 6) return;
+      prefetch(list[i++]);
+      setTimeout(step, 240);
+    })();
+  }
+  function whenIdle(fn, delay) {
+    setTimeout(function () {
+      if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 1500 });
+      else fn();
+    }, delay || 0);
+  }
+
+  /* 鼠标划过 / 手指刚碰到就先拉，点下去时往往已经在手里 */
+  var hoverTimer = 0, hoverKey = '';
+  function armIntent() {
+    document.addEventListener('pointerover', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || skip(a)) return;
+      var k = a.href;
+      if (k === hoverKey) return;
+      hoverKey = k;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function () { prefetch(k); }, 70);
+    }, { passive: true });
+    document.addEventListener('pointerdown', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || skip(a)) return;
+      prefetch(a.href);
+    }, { passive: true });
+    document.addEventListener('focusin', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || skip(a)) return;
+      prefetch(a.href);
+    });
+  }
+
+  function paint(html, url, push) {
+    var here = document.querySelector(ROOT_SEL);
+    if (!here) { location.href = url; return; }
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var next = doc.querySelector(ROOT_SEL);
+    if (!next) { location.href = url; return; }
+    if (push !== false) history.pushState({ pt: 1, url: url }, '', url);
+    syncHead(doc);
+    releaseForeign(true);
+    sweepStale(); /* 先清掉上一页遗留的 body 层播放器，再换内容 */
+    here.innerHTML = next.innerHTML;
+    rerun(here);
+    reskin(url);
+    reloadSkin();
+    window.scrollTo(0, 0);
+    sync();
+    ui();
+    setTimeout(sweepStale, 800); /* 新页脚本若又建了实例，一并清掉 */
+    document.documentElement.classList.remove('pt-nav');
+    document.dispatchEvent(new CustomEvent('pt:navigated', { detail: { url: url } }));
+    whenIdle(prefetchNeighbors, 700);
+  }
+
   function go(url, push) {
     var mine = ++seq;
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
     window.__pageTrack = null; /* 旧页的专属音源声明不能跟着新页活下去 */
+
+    /* 已经预取过：直接换，不发请求 */
+    var k = keyOf(url);
+    var hit = k && pageCache[k];
+    if (hit && Date.now() - hit.at < PAGE_TTL) {
+      delete pageCache[k];
+      paint(hit.html, url, push);
+      return;
+    }
     document.documentElement.classList.add('pt-nav');
-    /* 绕开 Cloudflare 边缘缓存：否则刚部署后换页可能拿到旧版 HTML */
-    var bust = url.split('#')[0];
-    bust += (bust.indexOf('?') > -1 ? '&' : '?') + '_pt=' + Date.now();
-    fetch(bust, { credentials: 'same-origin', cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    loadDoc(url, true)
       .then(function (html) {
         if (mine !== seq) return;
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        var next = doc.querySelector(ROOT_SEL);
-        if (!next) { location.href = url; return; }
-        if (push !== false) history.pushState({ pt: 1, url: url }, '', url);
-        syncHead(doc);
-        releaseForeign(true);
-        sweepStale(); /* 先清掉上一页遗留的 body 层播放器，再换内容 */
-        here.innerHTML = next.innerHTML;
-        rerun(here);
-        reskin(url);
-        reloadSkin();
-        window.scrollTo(0, 0);
-        sync();
-        ui();
-        setTimeout(sweepStale, 800); /* 新页脚本若又建了实例，一并清掉 */
-        document.documentElement.classList.remove('pt-nav');
-        document.dispatchEvent(new CustomEvent('pt:navigated', { detail: { url: url } }));
+        paint(html, url, push);
       })
       .catch(function () { location.href = url; });
   }
@@ -764,9 +927,15 @@
     injectCSS();
     sweepStale(); /* 起手先掐掉同页里可能存在的旧播放器实例 */
     window.addEventListener('load', function () { setTimeout(sweepStale, 300); });
+    armIntent(); /* 划过 / 触到就先取，点击数得着时已经在手里 */
     var tries = 0;
     (function wait() {
-      if (ensureBar()) { sync(); ui(); welcomeHint(); return; }
+      if (ensureBar()) {
+        sync(); ui(); welcomeHint();
+        /* 当前页安顿好之后再预取相邻篇章，不跟首屏抢带宽 */
+        whenIdle(prefetchNeighbors, 1600);
+        return;
+      }
       if (++tries > 60) return;
       setTimeout(wait, 60);
     })();

@@ -666,3 +666,32 @@ body.pt-post-custom .post.xu-page > .xu-rail {
     margin-bottom: 16px !important;
   }
 }
+
+/* ---------------- 日记页里的《三年一序》 ----------------
+   同一张纸，但外壳是日记页：标题颜色、那句小字的位置要单独收一下 */
+html[data-theme] body.pt-post-custom.pt-diary-single .post.diary-post > .content > h1 {
+  color: var(--sy-ink) !important;
+}
+html[data-theme] body.pt-post-custom.pt-diary-single .post.diary-post > .content > .diary-date {
+  color: var(--sy-ink-3) !important;
+}
+body.pt-post-custom .post > .content > p.xu-link {
+  margin: 6px 0 46px !important;
+  text-align: center !important;
+  font-family: var(--sy-mono) !important;
+  font-size: 10.5px !important;
+  line-height: 1.6 !important;
+  letter-spacing: .14em !important;
+  text-indent: .14em !important;
+  color: var(--sy-ink-3) !important;
+}
+body.pt-post-custom .post > .content > p.xu-link a {
+  color: var(--sy-ink-3) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--sy-rule) !important;
+  padding-bottom: 2px !important;
+}
+body.pt-post-custom .post > .content > p.xu-link a:hover {
+  color: var(--sy-accent) !important;
+  border-bottom-color: var(--sy-accent) !important;
+}
