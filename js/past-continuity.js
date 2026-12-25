@@ -751,7 +751,8 @@
     return true;
   }
   function cachePut(k, html) {
-    if (!k || !html || html.indexOf(ROOT_SEL) < 0) return;
+    /* 判断拿到的是不是一页完整 HTML（拿 404 / 空响应就别进缓存） */
+    if (!k || !html || html.indexOf('id="pt-splash"') < 0) return;
     pageCache[k] = { html: html, at: Date.now() };
     var keys = Object.keys(pageCache);
     if (keys.length > PAGE_MAX) {
@@ -821,6 +822,38 @@
       prefetch(list[i++]);
       setTimeout(step, 240);
     })();
+
+    /* 文章页本身没有“上一篇 / 下一篇”的链接，就从列表里认出左右两篇 */
+    setTimeout(neighborFromList, 800);
+  }
+
+  /* 用已经预取到手的列表页，找出当前这篇文章的前后邻居 */
+  function neighborFromList() {
+    var onDiary = /^\/diary\/./.test(location.pathname);
+    var listPath = onDiary ? '/diary/' : '/archives/';
+    var cached = pageCache[listPath];
+    if (!cached) { prefetch(listPath); return; }
+    var doc = new DOMParser().parseFromString(cached.html, 'text/html');
+    var hrefs = [];
+    [].forEach.call(doc.querySelectorAll('.post-list a[href], .diary-list a[href]'), function (a) {
+      var h = a.getAttribute('href');
+      if (!h) return;
+      var abs;
+      try { abs = new URL(h, location.origin); } catch (e) { return; }
+      if (abs.origin !== location.origin) return;
+      if (abs.pathname.indexOf('/admin') === 0) return;
+      if (!isDoc(abs.href)) return;
+      var rel = abs.pathname;
+      if (hrefs.indexOf(rel) < 0) hrefs.push(rel);
+    });
+    var here = decodeURIComponent(location.pathname);
+    var idx = -1;
+    hrefs.forEach(function (h, n) {
+      if (decodeURIComponent(h) === here) idx = n;
+    });
+    if (idx < 0) return;
+    if (idx > 0) prefetch(hrefs[idx - 1]);
+    if (idx < hrefs.length - 1) prefetch(hrefs[idx + 1]);
   }
   function whenIdle(fn, delay) {
     setTimeout(function () {
@@ -853,6 +886,36 @@
     });
   }
 
+  /* 正文里带的样式表（文章私有 css）要搬到 head 才生效，搬完从正文里摘掉 */
+  function adoptStyles(root) {
+    if (!root) return;
+    [].forEach.call(root.querySelectorAll('link[rel="stylesheet"][href], style'), function (n) {
+      if (!n.parentNode) return;
+      if (n.tagName === 'LINK') {
+        var href = n.getAttribute('href') || '';
+        if (!href) { n.parentNode.removeChild(n); return; }
+        var abs = href;
+        try { abs = new URL(href, location.href).href; } catch (e) {}
+        var dup = [].some.call(document.querySelectorAll('head link[rel="stylesheet"]'), function (l) {
+          return l.href === abs;
+        });
+        if (!dup) {
+          var l = document.createElement('link');
+          l.rel = 'stylesheet';
+          l.href = abs;
+          document.head.appendChild(l);
+        }
+        n.parentNode.removeChild(n);
+        return;
+      }
+      var css = n.textContent || '';
+      if (!css.trim()) { n.parentNode.removeChild(n); return; }
+      var s = document.createElement('style');
+      s.textContent = css;
+      document.head.appendChild(s);
+      n.parentNode.removeChild(n);
+    });
+  }
   function paint(html, url, push) {
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
@@ -866,6 +929,7 @@
     here.innerHTML = next.innerHTML;
     rerun(here);
     reskin(url);
+    adoptStyles(here); /* 正文私有样式表挂到 head，否则换了内容也不生效 */
     reloadSkin();
     window.scrollTo(0, 0);
     sync();
