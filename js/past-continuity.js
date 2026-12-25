@@ -557,15 +557,6 @@
   audio.addEventListener('timeupdate', ui);
   audio.addEventListener('durationchange', ui);
   audio.addEventListener('play', ui);
-  /* 第一次听到歌时，把那句「顶栏能点」的提示露一次（手机上没有滚轮，只有这一次机会） */
-  audio.addEventListener('play', function () {
-    if (!cur || !isSiteSrc(cur.src)) return;
-    try {
-      if (sessionStorage.getItem('pt-hint-shown') === '1') return;
-      sessionStorage.setItem('pt-hint-shown', '1');
-    } catch (e) {}
-    showHint('', 4200);
-  });
   audio.addEventListener('pause', ui);
   audio.addEventListener('ended', function () {
     if (cur && cur.loop) { audio.play().catch(function () {}); ui(); return; }
@@ -733,13 +724,24 @@
   });
 
   /* ---------------- 5. 起步 ---------------- */
+  /* 系统音量键、手机侧键这些，网页监听不到，所以第一回进首页先把这句话露一次；
+     之后每次真正动音量（顶栏滚轮 / 上下键）还会再浮一次。每台设备只提示这一回。 */
+  function welcomeHint() {
+    if (!isHome()) return;
+    try {
+      if (localStorage.getItem('pt-hint-home') === '1') return;
+      localStorage.setItem('pt-hint-home', '1');
+    } catch (e) { return; }
+    setTimeout(function () { showHint('', 5600); }, 1200);
+  }
+
   function boot() {
     injectCSS();
     sweepStale(); /* 起手先掐掉同页里可能存在的旧播放器实例 */
     window.addEventListener('load', function () { setTimeout(sweepStale, 300); });
     var tries = 0;
     (function wait() {
-      if (ensureBar()) { sync(); ui(); return; }
+      if (ensureBar()) { sync(); ui(); welcomeHint(); return; }
       if (++tries > 60) return;
       setTimeout(wait, 60);
     })();
