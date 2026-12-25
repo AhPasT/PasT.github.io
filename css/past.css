@@ -7,7 +7,7 @@
 :root{
   --pt-paper:#f7f5f0; --pt-paper-2:#efebe1; --pt-ink:#1a1916; --pt-ink-2:#57534a; --pt-ink-3:#968f80;
   --pt-rule:#ded8ca; --pt-rule-soft:#e9e4d8; --pt-accent:#b4442c; --pt-bar:rgba(247,245,240,.94);
-  --pt-frost:247,245,240; --pt-frost-a:.9;
+  --pt-frost:247,245,240; --pt-frost-a:.93;
   --pt-serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
   --pt-sans:-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --pt-mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
@@ -18,7 +18,7 @@
 html[data-theme="dark"]{
   --pt-paper:#12110f; --pt-paper-2:#1b1a17; --pt-ink:#eae6dc; --pt-ink-2:#a8a294; --pt-ink-3:#726c60;
   --pt-rule:#2e2b26; --pt-rule-soft:#232019; --pt-accent:#d9613f; --pt-bar:rgba(18,17,15,.94);
-  --pt-frost:18,17,15; --pt-frost-a:.88;
+  --pt-frost:18,17,15; --pt-frost-a:.92;
   --hl-c:#6f6a5e; --hl-k:#e0805f; --hl-s:#a7c48c; --hl-n:#d8b06a;
   --hl-f:#8bb8d8; --hl-a:#bda6dc; --hl-d:#d98a8a;
 }
@@ -39,33 +39,32 @@ body.pt-home .background{background:none!important;}
   background:rgba(var(--pt-frost),var(--pt-frost-a)); color:var(--pt-ink);
   border-bottom:1px solid var(--pt-rule);
   box-shadow:0 10px 30px -24px rgba(0,0,0,.45);
-  -webkit-backdrop-filter:blur(14px) saturate(1.5);
-  backdrop-filter:blur(14px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
 }
 /* fixed 之后文档流里留一块同高占位，正文不会钻到栏底下 */
 .pt-bar-gap{height:52px; flex:0 0 auto;}
-/* 栏口高斯带 */
+/* 栏下沿的高斯带：顶栏贴在视口顶，真正能被"抹开"的是栏下面那 40px，
+   内容往上滑到这条带里逐渐失焦、化进纸色，再进栏就被吃掉。
+   位置必须是 top:100%（栏下方），放 bottom:100% 就等于画到屏幕外面了。 */
 .pt-bar::before{
-  content:""; position:absolute; left:0; right:0; bottom:100%; height:44px;
+  content:""; position:absolute; left:0; right:0; top:100%; height:40px;
   pointer-events:none;
-  -webkit-backdrop-filter:blur(16px) saturate(1.35);
-  backdrop-filter:blur(16px) saturate(1.35);
-  -webkit-mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,.5) 46%, transparent 100%);
-  mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,.5) 46%, transparent 100%);
-}
-/* 再往上（状态栏那条缝）不再堆模糊，直接纸色渐隐：字化进纸里，零成本 */
-.pt-bar::after{
-  content:""; position:absolute; left:0; right:0; bottom:100%; height:150px;
-  pointer-events:none;
-  background:linear-gradient(to top, var(--pt-paper) 0%, rgba(var(--pt-frost),.88) 24%, rgba(var(--pt-frost),0) 100%);
+  background:linear-gradient(to bottom, rgba(var(--pt-frost),.5) 0%, rgba(var(--pt-frost),0) 100%);
+  -webkit-backdrop-filter:blur(9px) saturate(1.3);
+  backdrop-filter:blur(9px) saturate(1.3);
+  -webkit-mask-image:linear-gradient(to bottom, #000 0%, rgba(0,0,0,.42) 58%, transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 0%, rgba(0,0,0,.42) 58%, transparent 100%);
 }
 /* 阴影常驻、不做滚动切换：滚动过程中不再触发一次合成重绘，iOS 上不“顿” */
 
-/* 不支持背景模糊的浏览器：退回近实底 + 更浓的纸色渐隐，照样不露字 */
+/* 不支持背景模糊的浏览器：退回近实底 + 栏下纸色渐隐，照样不露字 */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))){
   .pt-bar{background:var(--pt-bar);}
-  .pt-bar::before{display:none;}
-  .pt-bar::after{height:44px; background:linear-gradient(to top, var(--pt-paper) 0%, rgba(var(--pt-frost),.55) 60%, rgba(var(--pt-frost),0) 100%);}
+  .pt-bar::before{
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+    background:linear-gradient(to bottom, rgba(var(--pt-frost),.55) 0%, rgba(var(--pt-frost),0) 100%);
+  }
 }
 .pt-bar-in{
   max-width:var(--pt-max); margin:0 auto; padding:13px 24px;
@@ -750,10 +749,10 @@ body.pt-diary-single.pt-diary-dark{
   --pt-paper:#0b0d10; --pt-paper-2:#12151a; --pt-ink:#eef2f8; --pt-ink-2:#b8c4d6;
   --pt-ink-3:#7d8798; --pt-rule:#232833; --pt-rule-soft:#1a1e25;
   --pt-bar:rgba(11,13,16,.94);
-  --pt-frost:11,13,16; --pt-frost-a:.88;
+  --pt-frost:11,13,16; --pt-frost-a:.92;
 }
 /* 篇目自带深色底的日记页（pt-native-dark）：顶栏跟着用同一底色，别浮出一条浅色带 */
-body.pt-diary-single.pt-native-dark{--pt-frost:11,13,16; --pt-frost-a:.88;}
+body.pt-diary-single.pt-native-dark{--pt-frost:11,13,16; --pt-frost-a:.92;}
 body.pt-diary-single.pt-diary-dark .post.diary-post,
 body.pt-diary-single.pt-diary-dark .content.index{background:transparent!important;}
 body.pt-diary-single .post.diary-post > .content{box-shadow:none!important;}
