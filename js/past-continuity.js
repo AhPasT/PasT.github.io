@@ -132,15 +132,22 @@
     return hintEl;
   }
 
-  /* 摆在顶栏左缘、与 PasT. 字标同一条竖线上 */
+  /* 摆在顶栏左缘、与 PasT. 字标和正文左边缘对齐 */
   function placeHint(el) {
     var barEl = document.querySelector('.pt-bar');
+    var mark = document.querySelector('.pt-bar .pt-mark-mini') ||
+      (barEl && barEl.querySelector('.pt-bar-in a'));
     var inner = document.querySelector('.pt-bar-in') || barEl;
     if (!barEl) { el.style.left = '18px'; el.style.top = '64px'; return; }
     var br = barEl.getBoundingClientRect();
-    var ir = inner.getBoundingClientRect();
+    var left = mark ? mark.getBoundingClientRect().left
+      : (inner ? inner.getBoundingClientRect().left : 18);
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    left = Math.max(left, 18);
+    /* 窄屏放不下就往里收，别贴出屏幕 */
+    if (left + el.offsetWidth > vw - 18) left = Math.max(18, vw - 18 - el.offsetWidth);
     el.style.top = Math.round(br.bottom + 14) + 'px';
-    el.style.left = Math.round(Math.max(ir.left, 18)) + 'px';
+    el.style.left = Math.round(left) + 'px';
   }
 
   /* 一行字：左边报音量，右边告诉他顶栏能点 */
