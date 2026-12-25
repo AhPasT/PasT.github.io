@@ -65,15 +65,28 @@
       d.items.forEach(function (it) {
         var idx = items.length;
         items.push(it);
+        /* 比例只写在 figure 上当“占位”，不写在 img 上：
+           data 里的 w/h 偶尔和实际图不一致（视频帧转过方向、被裁过），
+           写在 img 上就会按错的比例把图拉变形。图一加载完就清掉占位，
+           高度交给图片自己的真实比例。 */
         var ratio = (it.w && it.h) ? ' style="aspect-ratio:' + it.w + '/' + it.h + '"' : '';
-        html += '<figure class="mm-fig"><img src="' + it.poster + '" alt="" loading="lazy"' +
-                ' decoding="async" data-i="' + idx + '"' + ratio + '></figure>';
+        html += '<figure class="mm-fig"' + ratio + '><img src="' + it.poster + '" alt="" loading="lazy"' +
+                ' decoding="async" data-i="' + idx + '"></figure>';
       });
 
       html += '</div></section>';
     });
     if (year !== null) html += '</div>';
     box.innerHTML = html;
+
+    /* 图到位就撤掉占位比例，让真实比例接管 */
+    [].forEach.call(box.querySelectorAll('.mm-fig > img'), function (img) {
+      var fig = img.parentNode;
+      var free = function () { if (fig) fig.style.aspectRatio = ''; };
+      if (img.complete && img.naturalWidth) { free(); return; }
+      img.addEventListener('load', free);
+      img.addEventListener('error', free);
+    });
 
     /* 深链接：#y2024 / #d2024-04-23 这类锚点要等图排完才存在，这里补一次滚动 */
     if (location.hash) {

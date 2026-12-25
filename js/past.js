@@ -113,6 +113,7 @@
       if (done) return; done = true;
       /* 飞行终点已经按落点的真实宽高对齐，这里不再做任何矫正，拆掉纸层就是同一幅画面 */
       if (sp.parentNode) sp.parentNode.removeChild(sp);
+      root.classList.remove('pt-loading');
       root.classList.add('pt-landed');
       setTimeout(function () {
         root.classList.remove('pt-revealing');
@@ -120,6 +121,25 @@
         doc.dispatchEvent(new Event('pt:ready'));
       }, 460);
     }
+
+    /* 加载页只是层纸，不是路障：动画没演完之前也不许挡住点击。
+       任何一次输入都当作“我看见了，快点”，立刻揭纸收尾。 */
+    var skipped = false;
+    function skipNow() {
+      if (skipped || done) return; skipped = true;
+      try { unveil(); } catch (e) {}
+      setTimeout(finish, 90);
+    }
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, skipNow, { passive: true, once: true });
+    });
+    /* 硬兜底：字体、动画任何一环卡住，也不许把整页锁在加载态 */
+    setTimeout(function () {
+      root.classList.remove('pt-loading');
+      root.classList.remove('pt-revealing');
+      if (sp.parentNode) sp.parentNode.removeChild(sp);
+      done = true;
+    }, 4200);
 
     function morph() {
       var target = doc.querySelector('.pt-home .pt-mark') || doc.querySelector('.pt-bar .pt-mark-mini');
@@ -169,7 +189,7 @@
         }
       }
       sp.classList.add('sp-run');
-      setTimeout(morph, 1740);
+      setTimeout(function () { try { morph(); } catch (e) { finish(); } }, 1740);
       setTimeout(finish, 1740 + 1700);
     }
 
@@ -181,6 +201,17 @@
       start();
     }
   })();
+  /* 从 bfcache 回来时，加载态/换页态可能还挂在 html 上：一律清掉，否则整页点不动 */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    root.classList.remove('pt-loading');
+    root.classList.remove('pt-revealing');
+    root.classList.remove('pt-landed');
+    root.classList.remove('pt-nav');
+    var s = doc.getElementById('pt-splash');
+    if (s && s.parentNode) s.parentNode.removeChild(s);
+  });
+
   /* ---- 3. 顶栏：字标 + 导航（从旧 header 搬运）+ 明暗开关 ---- */
   (function buildBar() {
     if (doc.querySelector('.pt-bar')) return; /* 换页重跑时不再建第二个顶栏 */

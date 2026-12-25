@@ -710,21 +710,11 @@
     var m = document.querySelector('meta[name="pt-build"]');
     return (m && m.getAttribute('content')) || 'dev';
   })();
-  var PAGE_MAX = 12;         /* 手里最多压几篇 */
+  var PAGE_MAX = 24;         /* 手里最多压几篇（一篇 HTML ~60KB，压满也才一两兆） */
   var PAGE_TTL = 10 * 60e3;  /* 十分钟后当它旧了 */
   var pageCache = Object.create(null);   /* key -> {html, at} */
   var pageLoad = Object.create(null);    /* key -> Promise */
   var pageFetched = Object.create(null); /* key -> 上次取它时间，防反复回源 */
-
-  /* 省流 / 弱网就别预取了，别拿别人的流量换我这点手感 */
-  function netOk() {
-    try {
-      var c = navigator.connection || navigator.mozConnection || {};
-      if (c.saveData) return false;
-      if (c.effectiveType && /(^|-)2g$/.test(c.effectiveType)) return false;
-    } catch (e) {}
-    return true;
-  }
 
   function keyOf(url) {
     try {
@@ -788,7 +778,6 @@
     }
   }
   function prefetch(url) {
-    if (!netOk()) return;
     if (!canDoc(url)) return;
     var k = keyOf(url);
     if (!k || pageCache[k] || pageLoad[k]) return;
@@ -810,7 +799,7 @@
     [].forEach.call(document.querySelectorAll('#nav a[href], .pager a[href], .post-nav a[href], .pt-next a[href], .pt-prev a[href]'),
       function (a) { add(a.getAttribute('href')); });
     [].forEach.call(document.querySelectorAll('.post-list a[href], .diary-list a[href]'), function (a, i) {
-      if (i < 4) add(a.getAttribute('href'));
+      if (i < 8) add(a.getAttribute('href'));
     });
     [].forEach.call(document.querySelectorAll('.pt-nav a[href]'), function (a) { add(a.getAttribute('href')); });
     if (location.pathname !== '/diary/') add('/diary/');
@@ -818,13 +807,15 @@
 
     var i = 0;
     (function step() {
-      if (i >= list.length || i >= 6) return;
+      if (i >= list.length || i >= 10) return;
       prefetch(list[i++]);
-      setTimeout(step, 240);
+      setTimeout(step, 120);
     })();
 
-    /* 文章页本身没有“上一篇 / 下一篇”的链接，就从列表里认出左右两篇 */
-    setTimeout(neighborFromList, 800);
+    /* 文章页本身没有“上一篇 / 下一篇”的链接，就从列表里认出左右两篇。
+       列表页如果还没到手，这一步会顺手把它拉下来，拉到后 500ms 再认一次 */
+    neighborFromList();
+    setTimeout(neighborFromList, 500);
   }
 
   /* 用已经预取到手的列表页，找出当前这篇文章的前后邻居 */
@@ -872,7 +863,7 @@
       if (k === hoverKey) return;
       hoverKey = k;
       clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(function () { prefetch(k); }, 70);
+      hoverTimer = setTimeout(function () { prefetch(k); }, 40);
     }, { passive: true });
     document.addEventListener('pointerdown', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
@@ -937,9 +928,11 @@
     setTimeout(sweepStale, 800); /* 新页脚本若又建了实例，一并清掉 */
     document.documentElement.classList.remove('pt-nav');
     document.dispatchEvent(new CustomEvent('pt:navigated', { detail: { url: url } }));
-    whenIdle(prefetchNeighbors, 700);
+    prefetchNeighbors(); /* 换完立刻预取，不等空闲；下面再补一次拿后插入的链接 */
+    whenIdle(prefetchNeighbors, 900);
   }
 
+  var NAV_SLOW = 3000; /* 换页最长等这么久，再不走就交给浏览器整页加载 */
   function go(url, push) {
     var mine = ++seq;
     var here = document.querySelector(ROOT_SEL);
@@ -951,16 +944,25 @@
     var hit = k && pageCache[k];
     if (hit && Date.now() - hit.at < PAGE_TTL) {
       delete pageCache[k];
-      paint(hit.html, url, push);
+      try { paint(hit.html, url, push); }
+      catch (e) { location.href = url; }
       return;
     }
     document.documentElement.classList.add('pt-nav');
+    /* 看门狗：换页链路不许把页面锁住。超时或出错都直接交给浏览器，绝不留在原地 */
+    var wd = setTimeout(function () {
+      if (mine !== seq) return;
+      document.documentElement.classList.remove('pt-nav');
+      location.href = url;
+    }, NAV_SLOW);
     loadDoc(url, true)
       .then(function (html) {
+        clearTimeout(wd);
         if (mine !== seq) return;
-        paint(html, url, push);
+        try { paint(html, url, push); }
+        catch (e) { location.href = url; }
       })
-      .catch(function () { location.href = url; });
+      .catch(function () { clearTimeout(wd); location.href = url; });
   }
 
   document.addEventListener('click', function (e) {
@@ -968,7 +970,8 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || skip(a)) return;
     e.preventDefault();
-    go(a.href);
+    try { go(a.href); }
+    catch (err) { location.href = a.href; } /* 脚本哪一步炸了也不能让点击白点 */
   });
 
   window.addEventListener('popstate', function () {
@@ -997,7 +1000,7 @@
       if (ensureBar()) {
         sync(); ui(); welcomeHint();
         /* 当前页安顿好之后再预取相邻篇章，不跟首屏抢带宽 */
-        whenIdle(prefetchNeighbors, 1600);
+        whenIdle(prefetchNeighbors, 500);
         return;
       }
       if (++tries > 60) return;

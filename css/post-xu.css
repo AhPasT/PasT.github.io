@@ -563,7 +563,7 @@ body.pt-post-custom .post.xu-page > .content:not(#_) {
   margin: 0 !important;
   padding: 96px 44px 88px !important;
   box-sizing: border-box !important;
-  background-color: #f7f5f0 !important;
+  background-color: var(--sy-paper) !important;
   background-image: radial-gradient(rgba(120, 108, 88, 0.06) 1px, transparent 1px) !important;
   background-size: 3px 3px !important;
 }
@@ -694,4 +694,40 @@ body.pt-post-custom .post > .content > p.xu-link a {
 body.pt-post-custom .post > .content > p.xu-link a:hover {
   color: var(--sy-accent) !important;
   border-bottom-color: var(--sy-accent) !important;
+}
+
+/* ============================================================
+   暗色：纸面跟着站的明暗走
+   明暗切换时 .content 上的 --sy-* 整组换一套值，
+   标题、正文、图注、时间轴、引线全部由变量带下去，不用逐条重写。
+   照片仍是白框（一张洗出来的相纸），只把投影压深一点。
+   ============================================================ */
+html[data-theme="dark"] body.pt-post-custom .post > .content,
+html[data-theme="dark"] body.pt-post-custom .post > .content:not(#_) {
+  --sy-paper: #171614;
+  --sy-paper-2: #201e1b;
+  --sy-ink: #e9e4d8;
+  --sy-ink-2: #bcb5a5;
+  --sy-ink-3: #877f71;
+  --sy-rule: #35312a;
+  --sy-accent: #c2603c;
+
+  background-color: var(--sy-paper) !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) !important;
+  color: var(--sy-ink) !important;
+}
+
+/* 白框相纸：暗底上要更白一点才立得住，投影换成黑色一档 */
+html[data-theme="dark"] body.pt-post-custom .post > .content figure img {
+  background: #fbf9f3 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* 引句左边那道竖线、时间轴细线在暗底会被吃掉一档，补一点 */
+html[data-theme="dark"] body.pt-post-custom .post > .content .sy-quote {
+  border-left-color: var(--sy-accent) !important;
+}
+html[data-theme="dark"] body.pt-post-custom .post > .content .sy-archive,
+html[data-theme="dark"] body.pt-post-custom .post > .content .sy-year-line {
+  border-color: var(--sy-rule) !important;
 }

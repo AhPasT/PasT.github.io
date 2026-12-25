@@ -728,7 +728,7 @@ body.pt-diary-single .post.diary-post > .content{box-shadow:none!important;}
 /* ============================================================
    首屏：字标加载页 → 落版到正文位置
    ============================================================ */
-#pt-splash{display:none;}
+#pt-splash{display:none;pointer-events:none;}
 html.pt-loading #pt-splash,
 html.pt-revealing #pt-splash{
   display:flex; position:fixed; inset:0; z-index:9999;

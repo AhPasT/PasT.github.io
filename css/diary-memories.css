@@ -105,6 +105,7 @@ body.pt-diary-single .post.diary-post > .content .mm-fig {
   border: 0;
   line-height: 0;
   text-align: center;
+  overflow: hidden; /* figure 上的比例只是占位，图到位后清掉，不留裁切 */
 }
 body.pt-diary-single .post.diary-post > .content .mm-fig img {
   width: 100%;
@@ -114,6 +115,7 @@ body.pt-diary-single .post.diary-post > .content .mm-fig img {
   margin: 0;
   background: var(--pt-paper-2);
   cursor: zoom-in;
+  aspect-ratio: auto; /* 绝不让比例写在图本体上，否则 w/h 一错就把图拉变形 */
 }
 body.pt-diary-single .post.diary-post > .content .mm-grid.one .mm-fig img {
   width: auto;
