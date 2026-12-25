@@ -761,6 +761,11 @@ html #pt-splash.sp-out{background:transparent!important;pointer-events:none;}
 html.pt-loading body > *:not(#pt-splash){opacity:0!important;}
 /* 正文在字标飞行的后半程就开始浮出：落版时页面已经成形，不会“先空一帧再整片冒出来” */
 html.pt-revealing body > *:not(#pt-splash){opacity:1;transition:opacity .40s cubic-bezier(.33,0,.2,1);}
+/* 顶栏这块板不跟着淡：板半透明的那 0.4 秒里，底下的字会从磨砂里透出来。
+   板常亮，只让栏里的字标与导航淡入，视觉上一样是“落版”，但永远不会露出正文。 */
+html.pt-loading .pt-bar,html.pt-revealing .pt-bar{opacity:1!important;}
+html.pt-revealing .pt-bar-in{opacity:0;transition:opacity .40s cubic-bezier(.33,0,.2,1);}
+html.pt-revealing.pt-landed .pt-bar-in{opacity:1;}
 /* 只藏“落点”那一枚：首页藏大标题、子页藏顶栏小字标，另一枚正常跟着淡入 */
 html.pt-revealing body.pt-home .pt-hero .pt-mark{opacity:0!important;}
 html.pt-revealing.pt-landed body.pt-home .pt-hero .pt-mark{opacity:1!important;}
