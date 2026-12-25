@@ -111,6 +111,13 @@
     im.addEventListener('load', function () { finish(im, box); }, { once: true });
     im.addEventListener('error', function () { fail(im, box); }, { once: true });
 
+    /* 挂完监听的这一瞬间图可能正好到手（慢网常见），补一次判定，别让占位一直挂着 */
+    if (im.complete) {
+      if (im.naturalWidth > 0) { finish(im, box); return; }
+      fail(im, box);
+      return;
+    }
+
     /* 兜底：迟迟不来也不能一直空着提示，改口说清楚还在等 */
     setTimeout(function () {
       if (im.complete && im.naturalWidth > 0) return;
