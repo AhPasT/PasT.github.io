@@ -673,3 +673,13 @@ body.pt-diary-single .post.diary-post > .content video.v-portrait {
   margin-right: auto;
 }
 
+
+/* 竖屏截图（手机健康 App 之类）：同样封高度，别一张图占三屏 */
+body.pt-diary-single .post.diary-post > .content img.v-portrait {
+  width: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  margin-left: auto;
+  margin-right: auto;
+}
+
