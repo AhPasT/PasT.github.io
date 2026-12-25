@@ -164,6 +164,18 @@
     hintTimer = setTimeout(function () { el.classList.remove('on'); }, ms || 3400);
   }
 
+  /* 转屏 / 改窗口大小时跟着重排，别停在上一个宽度的位置上 */
+  var reflowRaf = 0;
+  function scheduleReflow() {
+    if (reflowRaf) return;
+    reflowRaf = requestAnimationFrame(function () {
+      reflowRaf = 0;
+      if (hintEl && hintEl.classList.contains('on')) placeHint(hintEl);
+    });
+  }
+  window.addEventListener('resize', scheduleReflow);
+  window.addEventListener('orientationchange', scheduleReflow);
+
   function setVolume(v, opts) {
     opts = opts || {};
     v = Math.max(0, Math.min(1, v));
