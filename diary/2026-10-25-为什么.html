@@ -8,8 +8,7 @@
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
-  <meta name="pt-build" content="1798213401414">
-  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <meta name="pt-build" content="1798214716743">
   <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="在地铁上 我看见了你  我不知道你有没有留意到我 我不知道该不该走向你 只敢远远望着 内心反复拉扯  而你坐了过来 我们之间只隔一条通道  我刚想走向你 涌上来的人群 又把我们隔开  到站 我被拥挤的人流裹挟 一点点的往外挪 你快步冲了出去  我拼命拨开人群 追向出口  可再也没有看见你  我站在地铁站门口 站了很久 一遍一遍望向四周 却再也没找到你  为什么 要这样戏弄我 一次次将我勾起">
 <meta property="og:type" content="website">
@@ -37,16 +36,16 @@
   <title>PasT.</title>
   <!-- styles -->
   
-<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+
 
   
-<link rel="stylesheet" href="/lib/meslo-LG/styles.css">
+
 
   
-<link rel="stylesheet" href="/lib/justified-gallery/justifiedGallery.min.css">
+
 
   
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/base.css?v=1798214716743">
 
   <!-- rss -->
   
@@ -54,18 +53,26 @@
   <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
   <script src="/lib/jquery/jquery.min.js" defer></script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
+  <!-- Google tag (gtag.js)：延到首屏空闲后再拉；国内连不上也不占首屏的连接与主线程 -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-3537B4HZEB');
+    (function () {
+      function boot() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-3537B4HZEB');
+      }
+      if ('requestIdleCallback' in window) window.requestIdleCallback(boot, { timeout: 4000 });
+      else window.addEventListener('load', function () { setTimeout(boot, 1500); });
+    })();
   </script>
   <!-- PasT. redesign : tokens + skin -->
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="/css/past.css?v=34">
+  <link rel="stylesheet" href="/css/past.css?v=37">
   <link rel="stylesheet" href="/css/ptc.css?v=3">
   <link rel="stylesheet" href="/css/past-img.css?v=2">
   <script src="/js/pt-track.js?v=1" defer></script>
@@ -100,6 +107,7 @@
   </style></noscript>
   <meta name="generator" content="Hexo 7.0.0"><script defer src="/t/track.js"></script>
 </head>
+
 
 
 
@@ -265,7 +273,7 @@
     </div>
     <!-- 引入流星雨脚本 -->
     
-    <script src="/js/past.js?v=6" data-pt-skin="1" defer></script>
+    <script src="/js/past.js?v=7" data-pt-skin="1" defer></script>
     <script src="/js/past-continuity.js?v=19" defer></script>
     <script src="/js/past-img.js?v=3" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>

@@ -255,7 +255,21 @@
 
     inn.appendChild(mk); inn.appendChild(nav); inn.appendChild(btn);
     bar.appendChild(inn);
+    var gap = doc.createElement('div');
+    gap.className = 'pt-bar-gap'; gap.setAttribute('aria-hidden', 'true');
+    doc.body.insertBefore(gap, doc.body.firstChild);
     doc.body.insertBefore(bar, doc.body.firstChild);
+    /* 顶栏是 fixed 的（sticky 在 iOS 上滚动会整条被甩出屏幕），用一块占位撑住文档流高度 */
+    var syncGap = function () { gap.style.height = bar.offsetHeight + 'px'; };
+    syncGap();
+    if (!root.__ptGapBound) {
+      root.__ptGapBound = true;
+      window.addEventListener('resize', function () {
+        var g = doc.querySelector('.pt-bar-gap'), b = doc.querySelector('.pt-bar');
+        if (g && b) g.style.height = b.offsetHeight + 'px';
+      }, { passive: true });
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(syncGap).catch(function () {});
+    }
   })();
 
   /* ---- 3.6 阅读页：右侧目录（只在够宽的屏上显示，窄屏由 CSS 收掉） ---- */
@@ -447,14 +461,7 @@
       .catch(function () {});
   }
 
-  /* ---- 7. 吸顶态 + 字标重播 ---- */
-  var lastY = 0;
-  window.addEventListener('scroll', function () {
-    var y = window.scrollY || window.pageYOffset;
-    if ((y > 240) !== (lastY > 240)) doc.body.classList.toggle('scrolled', y > 240);
-    lastY = y;
-  }, { passive: true });
-
+  /* ---- 7. 字标重播（顶栏改成 fixed 常驻，不再需要滚动监听切状态） ---- */
   var mark = doc.querySelector('.pt-mark');
   if (mark) {
     mark.style.cursor = 'pointer';

@@ -8,13 +8,12 @@
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
-  <meta name="pt-build" content="1798213401414">
-  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <meta name="pt-build" content="1798214716743">
   <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="欢迎来到 PasT.。福建师范大学法学在读，寄居福州。此间是我的一方自留地，所见所感、所想所悟，尽数记于此地。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PasT.">
-<meta property="og:url" content="https://ahpast.top/diary/2026-12-25-%E8%A7%81%E5%B7%B1/index.html">
+<meta property="og:url" content="https://ahpast.top/diary/2026-12-26-%E8%A7%81%E5%B7%B1/index.html">
 <meta property="og:site_name" content="PasT.">
 <meta property="og:description" content="欢迎来到 PasT.。福建师范大学法学在读，寄居福州。此间是我的一方自留地，所见所感、所想所悟，尽数记于此地。">
 <meta property="og:locale" content="zh_CN">
@@ -35,16 +34,16 @@
   <title>PasT.</title>
   <!-- styles -->
   
-<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+
 
   
-<link rel="stylesheet" href="/lib/meslo-LG/styles.css">
+
 
   
-<link rel="stylesheet" href="/lib/justified-gallery/justifiedGallery.min.css">
+
 
   
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/base.css?v=1798214716743">
 
   <!-- rss -->
   
@@ -52,18 +51,26 @@
   <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
   <script src="/lib/jquery/jquery.min.js" defer></script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
+  <!-- Google tag (gtag.js)：延到首屏空闲后再拉；国内连不上也不占首屏的连接与主线程 -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-3537B4HZEB');
+    (function () {
+      function boot() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-3537B4HZEB');
+      }
+      if ('requestIdleCallback' in window) window.requestIdleCallback(boot, { timeout: 4000 });
+      else window.addEventListener('load', function () { setTimeout(boot, 1500); });
+    })();
   </script>
   <!-- PasT. redesign : tokens + skin -->
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="/css/past.css?v=34">
+  <link rel="stylesheet" href="/css/past.css?v=37">
   <link rel="stylesheet" href="/css/ptc.css?v=3">
   <link rel="stylesheet" href="/css/past-img.css?v=2">
   <script src="/js/pt-track.js?v=1" defer></script>
@@ -98,6 +105,7 @@
   </style></noscript>
   <meta name="generator" content="Hexo 7.0.0"><script defer src="/t/track.js"></script>
 </head>
+
 
 
 
@@ -181,13 +189,15 @@
     
 <link rel="stylesheet" href="/css/diary-house.css?v=14">
       <h1>见己</h1>
-      <span class="diary-date">2026-12-25</span>
+      <span class="diary-date">2026-12-26</span>
       
-      <p>之前日记停更了一阵子，因为那段日子，我一直在忙着亏钱。</p>
-<p>每天睁眼就是 K 线，闭眼、做梦也在交易；半夜醒来，条件反射般摸出手机看价格。有时候明明已经困得不行，眼皮沉得快要合上，视线还是死死钉在那根线上。价格一反弹，心里立刻升起一点侥幸；再往下走，又开始后悔没有早点离场。整个人像被盘面牵着鼻子走，买也不是，卖也不是。</p>
-<p>我像一棵无根的草，被风裹挟着，无主无知，只能在风中被风摇曳。</p>
-<p>我已经不记得那些天发生了什么，做了什么，见了什么，说了什么，全都不记得了，脑子里只剩下一堆刺眼的红线。真正刺痛我的，不只是账面上的亏空，而是在那一刻，我撞见了另一个自己：满身怯懦与畏惧，心底还翻涌着那些不愿承认的贪婪和无耻幻想。</p>
-<p><video class="v-portrait" src="/videos/diary/2026-12-25-jianji.mp4" poster="/images/diary/2026-12-25/jianji-poster.jpg" controls autoplay muted playsinline preload="metadata"></video></p>
+      <p>网站日记之前停更了一段时间，因为一直在忙着亏钱，哈哈…</p>
+<p>那段时间每天睁眼就是 K 线，闭眼、做梦也在看股票；半夜醒来，眼睛都没睁开就摸出手机看价格。有时候困得不行了，视线还是死死钉在那根线上。价格一反弹，就想着赚更多；一往下走，又开始后悔没有早点离场。</p>
+<p>我觉得我就像一棵无根的草，在风中摇曳，无主无知，只能被风裹挟着游荡。</p>
+<p>我已经不记得那些天发生了什么，做了什么，见了什么，说了什么，全都不记得了，脑子里只剩下一根根红线。但真正让我难受的，不只是账面上的亏空，而是在那一刻，我撞见了另一个自己，一个满身怯懦与畏惧，心底还翻涌着无限贪婪和无耻幻想的自己。</p>
+<p><video class="v-portrait" src="/videos/diary/2026-12-26-jianji.mp4" poster="/images/diary/2026-12-26/jianji-poster.jpg" controls autoplay muted playsinline preload="metadata"></video></p>
+<p class="pt-downlink"><a href="/diary/2026-11-03-苦日子的开始/">前因 · 《苦日子的开始》→</a></p>
+
 <p>风停之后，满盘皆输的那一刻，我才发现这棵草虽然狼狈，却终于开始长出根来。好在，我终于认出了自己。</p>
 <p>观己，见己。</p>
 
@@ -271,7 +281,7 @@
     </div>
     <!-- 引入流星雨脚本 -->
     
-    <script src="/js/past.js?v=6" data-pt-skin="1" defer></script>
+    <script src="/js/past.js?v=7" data-pt-skin="1" defer></script>
     <script src="/js/past-continuity.js?v=19" defer></script>
     <script src="/js/past-img.js?v=3" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>

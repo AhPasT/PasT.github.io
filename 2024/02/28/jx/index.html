@@ -8,8 +8,7 @@
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
-  <meta name="pt-build" content="1798213401414">
-  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <meta name="pt-build" content="1798214716743">
   <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="“信息茧房”这个词是凯斯·桑斯坦 2001 年在《网络共和国》里提出的。他当时的判断是：互联网让人可以只选择自己爱听的话，久而久之，公共讨论的共同基础会被侵蚀。 这个词现在被用得极广，也极含糊。多数文章写到这里就开始喊“算法害人”，但事实层面有三个问题一直没有被认真对待：人的选择本身有多强，算法的实际贡献有多大，以及“茧房”到底有没有被测量到。 一、先说选择偏差2016 年，Facebook 的研">
 <meta property="og:type" content="article">
@@ -37,16 +36,16 @@
   <title>信息茧房：数字化时代下的个人信息困境</title>
   <!-- styles -->
   
-<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+
 
   
-<link rel="stylesheet" href="/lib/meslo-LG/styles.css">
+
 
   
-<link rel="stylesheet" href="/lib/justified-gallery/justifiedGallery.min.css">
+
 
   
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/base.css?v=1798214716743">
 
   <!-- rss -->
   
@@ -54,18 +53,26 @@
   <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
   <script src="/lib/jquery/jquery.min.js" defer></script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB"></script>
+  <!-- Google tag (gtag.js)：延到首屏空闲后再拉；国内连不上也不占首屏的连接与主线程 -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-3537B4HZEB');
+    (function () {
+      function boot() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-3537B4HZEB');
+      }
+      if ('requestIdleCallback' in window) window.requestIdleCallback(boot, { timeout: 4000 });
+      else window.addEventListener('load', function () { setTimeout(boot, 1500); });
+    })();
   </script>
   <!-- PasT. redesign : tokens + skin -->
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="/css/past.css?v=34">
+  <link rel="stylesheet" href="/css/past.css?v=37">
   <link rel="stylesheet" href="/css/ptc.css?v=3">
   <link rel="stylesheet" href="/css/past-img.css?v=2">
   <script src="/js/pt-track.js?v=1" defer></script>
@@ -100,6 +107,7 @@
   </style></noscript>
   <meta name="generator" content="Hexo 7.0.0"><script defer src="/t/track.js"></script>
 </head>
+
 
 
 
@@ -362,7 +370,7 @@
     
     <script src="/js/meteor.js"></script>
     
-    <script src="/js/past.js?v=6" data-pt-skin="1" defer></script>
+    <script src="/js/past.js?v=7" data-pt-skin="1" defer></script>
     <script src="/js/past-continuity.js?v=19" defer></script>
     <script src="/js/past-img.js?v=3" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
