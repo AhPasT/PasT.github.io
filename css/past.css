@@ -752,6 +752,8 @@ body.pt-diary-single.pt-diary-dark{
   --pt-bar:rgba(11,13,16,.94);
   --pt-frost:11,13,16; --pt-frost-a:.88;
 }
+/* 篇目自带深色底的日记页（pt-native-dark）：顶栏跟着用同一底色，别浮出一条浅色带 */
+body.pt-diary-single.pt-native-dark{--pt-frost:11,13,16; --pt-frost-a:.88;}
 body.pt-diary-single.pt-diary-dark .post.diary-post,
 body.pt-diary-single.pt-diary-dark .content.index{background:transparent!important;}
 body.pt-diary-single .post.diary-post > .content{box-shadow:none!important;}
