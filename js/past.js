@@ -258,15 +258,26 @@
     var gap = doc.createElement('div');
     gap.className = 'pt-bar-gap'; gap.setAttribute('aria-hidden', 'true');
     doc.body.insertBefore(gap, doc.body.firstChild);
+    /* 栏下高斯带：必须是顶栏的**兄弟节点**。
+       父级 .pt-bar 自带 backdrop-filter，会形成 backdrop root，
+       它的伪元素再挂 backdrop-filter 在 Chromium 里一律不生效（屏幕上看就是一条空带）。 */
+    var band = doc.createElement('div');
+    band.className = 'pt-bar-blur'; band.setAttribute('aria-hidden', 'true');
+    doc.body.insertBefore(band, doc.body.firstChild);
     doc.body.insertBefore(bar, doc.body.firstChild);
     /* 顶栏是 fixed 的（sticky 在 iOS 上滚动会整条被甩出屏幕），用一块占位撑住文档流高度 */
-    var syncGap = function () { gap.style.height = bar.offsetHeight + 'px'; };
+    var syncGap = function () {
+      var h = bar.offsetHeight;
+      gap.style.height = h + 'px';
+      band.style.top = h + 'px';
+    };
     syncGap();
     if (!root.__ptGapBound) {
       root.__ptGapBound = true;
       window.addEventListener('resize', function () {
-        var g = doc.querySelector('.pt-bar-gap'), b = doc.querySelector('.pt-bar');
+        var g = doc.querySelector('.pt-bar-gap'), b = doc.querySelector('.pt-bar'), bd = doc.querySelector('.pt-bar-blur');
         if (g && b) g.style.height = b.offsetHeight + 'px';
+        if (bd && b) bd.style.top = b.offsetHeight + 'px';
       }, { passive: true });
       if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(syncGap).catch(function () {});
     }

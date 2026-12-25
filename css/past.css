@@ -44,26 +44,27 @@ body.pt-home .background{background:none!important;}
 }
 /* fixed 之后文档流里留一块同高占位，正文不会钻到栏底下 */
 .pt-bar-gap{height:52px; flex:0 0 auto;}
-/* 栏下沿的高斯带：顶栏贴在视口顶，真正能被"抹开"的是栏下面那 40px，
-   内容往上滑到这条带里逐渐失焦、化进纸色，再进栏就被吃掉。
-   位置必须是 top:100%（栏下方），放 bottom:100% 就等于画到屏幕外面了。 */
-.pt-bar::before{
-  content:""; position:absolute; left:0; right:0; top:100%; height:40px;
+/* 栏下沿的高斯带（.pt-bar-blur，由 past.js 插在 body 最前，是顶栏的兄弟节点）。
+   为什么要独立一个 div：.pt-bar 自身带 backdrop-filter，会形成 backdrop root，
+   挂在它伪元素上的 backdrop-filter 在 Chromium 里完全不生效——那条带就是空的。
+   独立成 fixed 层后，它采样的是真实页面，内容往上滑到这里会逐渐失焦、化进纸色。 */
+.pt-bar-blur{
+  position:fixed; left:0; right:0; top:58px; height:36px; z-index:59;
   pointer-events:none;
-  background:linear-gradient(to bottom, rgba(var(--pt-frost),.5) 0%, rgba(var(--pt-frost),0) 100%);
-  -webkit-backdrop-filter:blur(9px) saturate(1.3);
-  backdrop-filter:blur(9px) saturate(1.3);
-  -webkit-mask-image:linear-gradient(to bottom, #000 0%, rgba(0,0,0,.42) 58%, transparent 100%);
-  mask-image:linear-gradient(to bottom, #000 0%, rgba(0,0,0,.42) 58%, transparent 100%);
+  background:linear-gradient(to bottom, rgba(var(--pt-frost),.66) 0%, rgba(var(--pt-frost),.24) 58%, rgba(var(--pt-frost),0) 100%);
+  -webkit-backdrop-filter:blur(11px) saturate(1.3);
+  backdrop-filter:blur(11px) saturate(1.3);
+  -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 28%, rgba(0,0,0,.5) 66%, transparent 100%);
+  mask-image:linear-gradient(to bottom, #000 0%, #000 28%, rgba(0,0,0,.5) 66%, transparent 100%);
 }
 /* 阴影常驻、不做滚动切换：滚动过程中不再触发一次合成重绘，iOS 上不“顿” */
 
 /* 不支持背景模糊的浏览器：退回近实底 + 栏下纸色渐隐，照样不露字 */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))){
   .pt-bar{background:var(--pt-bar);}
-  .pt-bar::before{
+  .pt-bar-blur{
     -webkit-backdrop-filter:none; backdrop-filter:none;
-    background:linear-gradient(to bottom, rgba(var(--pt-frost),.55) 0%, rgba(var(--pt-frost),0) 100%);
+    background:linear-gradient(to bottom, rgba(var(--pt-frost),.62) 0%, rgba(var(--pt-frost),.2) 62%, rgba(var(--pt-frost),0) 100%);
   }
 }
 .pt-bar-in{
@@ -1182,12 +1183,13 @@ body.pt-404 .content.index > .post > .content{max-width:34rem!important; margin:
 }
 /* 底栏上沿同一条高斯带：内容滑到工具栏口上先被抹开，进栏即被吃掉 */
 #footer-post::before{
-  content:""; position:absolute; left:0; right:0; bottom:100%; height:44px;
+  content:""; position:absolute; left:0; right:0; bottom:100%; height:36px;
   pointer-events:none;
-  -webkit-backdrop-filter:blur(16px) saturate(1.35);
-  backdrop-filter:blur(16px) saturate(1.35);
-  -webkit-mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,.5) 46%, transparent 100%);
-  mask-image:linear-gradient(to top, #000 0%, rgba(0,0,0,.5) 46%, transparent 100%);
+  background:linear-gradient(to top, rgba(var(--pt-frost),.72) 0%, rgba(var(--pt-frost),.28) 58%, rgba(var(--pt-frost),0) 100%);
+  -webkit-backdrop-filter:blur(11px) saturate(1.25);
+  backdrop-filter:blur(11px) saturate(1.25);
+  -webkit-mask-image:linear-gradient(to top, #000 0%, #000 30%, rgba(0,0,0,.55) 68%, transparent 100%);
+  mask-image:linear-gradient(to top, #000 0%, #000 30%, rgba(0,0,0,.55) 68%, transparent 100%);
 }
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))){
   #footer-post::before{display:none;}
