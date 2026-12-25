@@ -705,6 +705,13 @@
 
   var seq = 0;
 
+  /* 调预取的次序用 ?dbg=1 打开，平时零开销 */
+  var DBG = /[?&]dbg=1/.test(location.search);
+  function dlog(s) {
+    if (!DBG) return;
+    (window.__ptLog = window.__ptLog || []).push(Math.round(performance.now()) + ' ' + s);
+  }
+
   /* ---------- 4.1 预取：当前页读完之后，把相邻篇章先拉到手里 ---------- */
   var BUILD = (function () {
     var m = document.querySelector('meta[name="pt-build"]');
@@ -757,7 +764,7 @@
     /* 一分钟内取过的，就算被挤出去了也别立刻再要一遍（点进去时 force 跳过这条） */
     if (!force && pageFetched[k] && Date.now() - pageFetched[k] < 60e3) return Promise.reject(new Error('recent'));
     pageFetched[k] = Date.now();
-    var p = fetch(docUrl(url), { credentials: 'same-origin', cache: 'default' })
+    var p = fetch(docUrl(url), { credentials: 'same-origin', cache: 'default', priority: 'low' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (html) { cachePut(k, html); return html; });
     pageLoad[k] = p;
@@ -779,6 +786,7 @@
   }
   function prefetch(url) {
     if (!canDoc(url)) return;
+    dlog('prefetch ' + url);
     var k = keyOf(url);
     if (!k || pageCache[k] || pageLoad[k]) return;
     if (Object.keys(pageCache).length >= PAGE_MAX) return;
@@ -787,6 +795,7 @@
 
   /* 该预取谁：上一篇 / 下一篇、列表前几条、顶栏三个入口 */
   function prefetchNeighbors() {
+    dlog('neighbors quiet=' + pageQuiet());
     var list = [], seen = Object.create(null);
     function add(href) {
       if (!href || href.charAt(0) === '#') return;
@@ -799,7 +808,7 @@
     [].forEach.call(document.querySelectorAll('#nav a[href], .pager a[href], .post-nav a[href], .pt-next a[href], .pt-prev a[href]'),
       function (a) { add(a.getAttribute('href')); });
     [].forEach.call(document.querySelectorAll('.post-list a[href], .diary-list a[href]'), function (a, i) {
-      if (i < 8) add(a.getAttribute('href'));
+      if (i < 5) add(a.getAttribute('href'));
     });
     [].forEach.call(document.querySelectorAll('.pt-nav a[href]'), function (a) { add(a.getAttribute('href')); });
     if (location.pathname !== '/diary/') add('/diary/');
@@ -807,9 +816,9 @@
 
     var i = 0;
     (function step() {
-      if (i >= list.length || i >= 10) return;
+      if (i >= list.length || i >= 8) return;
       prefetch(list[i++]);
-      setTimeout(step, 120);
+      setTimeout(step, 320); /* 放慢：预取是余力活，不能和当前页抢同源那几条连接 */
     })();
 
     /* 文章页本身没有“上一篇 / 下一篇”的链接，就从列表里认出左右两篇。
@@ -851,6 +860,32 @@
       if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 1500 });
       else fn();
     }, delay || 0);
+  }
+
+  /* 当前页安顿好了没有：自己该显示的图都到手了吗。
+     预取只在“安顿好之后”才开始——打开一篇日记，先让这篇的照片下来，别的篇章排队等着。 */
+  function pageQuiet() {
+    if (document.readyState === 'loading') return false;
+    var imgs = document.images, i, im;
+    for (i = 0; i < imgs.length; i++) {
+      im = imgs[i];
+      if (!im.parentNode) continue;
+      /* 懒加载且还没开始拉的图不算数；一旦开始拉了，就是当前页在等的东西 */
+      if (im.loading === 'lazy' && !im.currentSrc) continue;
+      if (!im.complete) return false;
+    }
+    return true;
+  }
+  function prefetchWhenQuiet(delay) {
+    var start = Date.now();
+    (function tick(wait) {
+      setTimeout(function () {
+        if (document.hidden) { if (Date.now() - start < 45000) tick(1200); return; }
+        dlog('gate quiet=' + pageQuiet() + ' t=' + (Date.now() - start));
+        if (pageQuiet() || Date.now() - start > 45000) { prefetchNeighbors(); return; }
+        tick(500);   /* 当前页还有图在路上，再等一等 */
+      }, wait);
+    })(delay || 0);
   }
 
   /* 鼠标划过 / 手指刚碰到就先拉，点下去时往往已经在手里 */
@@ -928,8 +963,8 @@
     setTimeout(sweepStale, 800); /* 新页脚本若又建了实例，一并清掉 */
     document.documentElement.classList.remove('pt-nav');
     document.dispatchEvent(new CustomEvent('pt:navigated', { detail: { url: url } }));
-    prefetchNeighbors(); /* 换完立刻预取，不等空闲；下面再补一次拿后插入的链接 */
-    whenIdle(prefetchNeighbors, 900);
+    prefetchWhenQuiet(400); /* 当前页的图先下来，安顿好了再预取；下面再补一次拿后插入的链接 */
+    whenIdle(function () { if (pageQuiet()) prefetchNeighbors(); }, 2600);
   }
 
   var NAV_SLOW = 3000; /* 换页最长等这么久，再不走就交给浏览器整页加载 */
@@ -999,8 +1034,8 @@
     (function wait() {
       if (ensureBar()) {
         sync(); ui(); welcomeHint();
-        /* 当前页安顿好之后再预取相邻篇章，不跟首屏抢带宽 */
-        whenIdle(prefetchNeighbors, 500);
+        /* 当前页自己的图先下来，再预取相邻篇章，不跟首屏抢带宽 */
+        prefetchWhenQuiet(600);
         return;
       }
       if (++tries > 60) return;

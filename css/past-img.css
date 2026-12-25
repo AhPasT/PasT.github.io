@@ -1,0 +1,129 @@
+/* 图片占位：图还在路上时先把位置站住，访客一眼知道这儿有一张图在加载。
+   只用一层极淡的纸色和一个小方点 + 一行小字，不加边框、不加圆角、不加阴影。 */
+
+.pt-iph {
+  position: relative;
+}
+
+.pt-iph img, .pt-iph video {
+  background-color: rgba(26, 25, 22, .055);
+  background-image: linear-gradient(100deg,
+      rgba(26, 25, 22, 0) 18%,
+      rgba(26, 25, 22, .07) 42%,
+      rgba(26, 25, 22, 0) 66%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: pt-iph-sweep 1.8s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .pt-iph img, .pt-iph video {
+  background-color: rgba(234, 230, 220, .06);
+  background-image: linear-gradient(100deg,
+      rgba(234, 230, 220, 0) 18%,
+      rgba(234, 230, 220, .075) 42%,
+      rgba(234, 230, 220, 0) 66%);
+}
+
+@keyframes pt-iph-sweep {
+  0% { background-position: 130% 0; }
+  100% { background-position: -30% 0; }
+}
+
+.pt-iph-tip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--pt-sans);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: .2em;
+  color: var(--pt-ink-3);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: pt-iph-tip-in .5s ease .35s forwards;
+}
+
+.pt-iph-tip i {
+  width: 4px;
+  height: 4px;
+  background: var(--pt-accent);
+  display: block;
+  flex: 0 0 auto;
+  animation: pt-iph-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pt-iph-tip-in {
+  to { opacity: 1; }
+}
+
+@keyframes pt-iph-pulse {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* 图片出来了：占位连同小字一起淡掉，别硬切 */
+.pt-iph.pt-iph-done img {
+  background: none;
+  animation: none;
+}
+
+.pt-iph.pt-iph-done > .pt-iph-tip {
+  animation: pt-iph-tip-out .28s ease forwards;
+}
+
+@keyframes pt-iph-tip-out {
+  to { opacity: 0; }
+}
+
+/* 没加载出来：允许点一下重试 */
+.pt-iph.pt-iph-fail img {
+  animation: none;
+}
+
+.pt-iph.pt-iph-fail > .pt-iph-tip {
+  pointer-events: auto;
+  cursor: pointer;
+  letter-spacing: .12em;
+  color: var(--pt-ink-2);
+}
+
+.pt-iph.pt-iph-fail > .pt-iph-tip i {
+  animation: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-iph img, .pt-iph video { animation: none; }
+  .pt-iph-tip { animation: none; opacity: 1; }
+  .pt-iph-tip i { animation: none; opacity: .8; }
+}
+
+/* 宽高属性只用来占位：实际高度按容器宽度自适应，别被固定尺寸拉扯 */
+.content img[width][height],
+.post img[width][height],
+.diary-post img[width][height] {
+  height: auto;
+}
+
+/* 万一某张图连尺寸都没读到，占位也得有个高度，不然小字会叠到邻居身上 */
+.pt-iph {
+  min-height: 120px;
+}
+
+/* 不依赖 JS 的底色：样式一到就有，图片解码出来自然盖住 */
+.content img[data-pt-img],
+.post img[data-pt-img],
+.diary-post img[data-pt-img] {
+  background-color: rgba(26, 25, 22, .05);
+}
+
+html[data-theme="dark"] .content img[data-pt-img],
+html[data-theme="dark"] .post img[data-pt-img],
+html[data-theme="dark"] .diary-post img[data-pt-img] {
+  background-color: rgba(234, 230, 220, .055);
+}

@@ -8,7 +8,7 @@
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
-  <meta name="pt-build" content="1798206047471">
+  <meta name="pt-build" content="1798209860816">
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="一场做了三年的梦  :root{   --bg:#181818; --panel:#1e1e1e; --text:#e6e4dc; --dim:#8f8d86;   --green:#5bac4a; --green-dim:rgba(91,172,74,.28);   --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255">
@@ -67,6 +67,7 @@
   <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
   <link rel="stylesheet" href="/css/past.css?v=32">
   <link rel="stylesheet" href="/css/ptc.css?v=3">
+  <link rel="stylesheet" href="/css/past-img.css?v=1">
   <script src="/js/pt-track.js?v=1" defer></script>
     
   <!-- 首屏字标加载：仅整页新进入时启用（站内跳转 / 减弱动效 / ?still=1 跳过） -->
@@ -309,7 +310,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
       html += '<section class="unknown-sec"><h2>时间待补充</h2><div class="hint">以下 ' + DATA.unknown.length + ' 个文件无法读取到可靠拍摄时间，且无相似/序号配对依据，暂不进入主时间轴。点击「设置时间」可手动补录。</div><div class="unknown-grid">';
       DATA.unknown.forEach(function(it, idx){
         html += '<div class="u-card" data-name="' + it.name + '">' +
-          '<img src="' + it.poster + '" alt="' + it.name + '" loading="lazy">' +
+          '<img src="' + it.poster + '" alt="' + it.name + '" data-pt-img="1" decoding="async" loading="eager" fetchpriority="high">' +
           '<div class="nm">' + it.name + '</div>' +
           '<button class="set-btn" data-idx="' + idx + '">设置时间</button></div>';
       });
@@ -339,7 +340,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
     var lazy = first ? '' : ' loading="lazy"';
     var ratio = (it.w && it.h) ? ' style="aspect-ratio:' + it.w + '/' + it.h + '"' : '';
     return '<div class="item">' +
-      '<img class="item-media" src="' + it.poster + '" alt="' + it.name + '"' + lazy + ratio + '>' +
+      '<img class="item-media" src="' + it.poster + '" alt="' + it.name + '"' + lazy + ratio + ' data-pt-img="1" decoding="async" loading="lazy">' +
       '</div>';
   }
 
@@ -457,7 +458,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
     <!-- 引入流星雨脚本 -->
     
     <script src="/js/past.js?v=6" data-pt-skin="1" defer></script>
-    <script src="/js/past-continuity.js?v=18" defer></script>
+    <script src="/js/past-continuity.js?v=19" defer></script>
+    <script src="/js/past-img.js?v=1" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
 <script src="/js/pt-cmt.js?v=10" defer></script>
 </body>
