@@ -55,10 +55,9 @@
   } catch (e1) {}
   var HOME_TRACK = SITE_TRACKS[siteIdx];
 
-  /* ---------------- 0. 样式：进度线 + 线尾键 ---------------- */
+  /* ---------------- 0. 样式：进度线 + 线尾键 + 提示字 ---------------- */
   var CSS = [
-    '.pt-prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;z-index:2}',
-    '.pt-prog .pt-fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);',
+    '.pt-prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;z-index:2}',    '.pt-prog .pt-fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);',
     '  background:linear-gradient(90deg,color-mix(in srgb,var(--pt-accent) 30%,transparent) 0%,var(--pt-accent) 88%);',
     '  transition:width .28s linear,opacity .32s ease}',
     '.pt-prog .pt-head{position:absolute;left:var(--p,0%);top:-2px;width:5px;height:5px;margin-left:-2.5px;',
@@ -79,22 +78,21 @@
     '  border-left:6px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}',
     'body.is-paused .pt-glyph i{opacity:0}',
     'body.is-paused .pt-glyph::after{opacity:1}',
-    /* 音量调节时浮出的那行字 */
-    '.pt-hint{position:fixed;left:50%;z-index:9990;display:flex;align-items:baseline;gap:0;',
-    '  padding:7px 13px 8px;border:1px solid var(--pt-rule);border-radius:2px;',
-    '  background:color-mix(in srgb,var(--pt-paper) 95%,transparent);color:var(--pt-ink);',
+    /* 那行提示：不再套框，就是一小行等宽字，贴在顶栏边上 */
+    '.pt-hint{position:fixed;z-index:9990;display:flex;align-items:baseline;',
     '  font-family:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;',
-    '  font-size:12px;line-height:1.5;letter-spacing:.06em;white-space:nowrap;',
-    '  backdrop-filter:saturate(120%) blur(2px);',
-    '  box-shadow:0 8px 24px -18px rgba(0,0,0,.6);',
-    '  opacity:0;pointer-events:none;transform:translate(-50%,-6px);',
-    '  transition:opacity .2s ease,transform .2s ease}',
-    '.pt-hint.on{opacity:1;transform:translate(-50%,0)}',
+    '  font-size:12px;line-height:1.5;letter-spacing:.05em;white-space:nowrap;',
+    '  color:var(--pt-ink-2);opacity:0;pointer-events:none;',
+    '  transform:translateY(-5px);transition:opacity .24s ease,transform .24s ease}',
+    '.pt-hint.on{opacity:1;transform:translateY(0)}',
     '.pt-hint .pt-hint-vol{color:var(--pt-accent);font-variant-numeric:tabular-nums}',
     '.pt-hint .pt-hint-vol:empty{display:none}',
-    '.pt-hint .pt-hint-vol:not(:empty)::after{content:"·";margin:0 10px;color:var(--pt-ink-3)}',
-    '.pt-hint .pt-hint-tip{color:var(--pt-ink-2)}',
-    '@media (max-width:560px){.pt-hint{font-size:11px;letter-spacing:.03em;padding:6px 10px 7px}}',
+    '.pt-hint .pt-hint-vol:not(:empty)::after{content:"·";margin:0 9px;color:var(--pt-ink-3)}',
+    /* A 版：贴左缘，前面一颗朱色小方点 */
+    '.pt-hint{padding-left:15px}',
+    '.pt-hint::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;',
+    '  margin-top:-3px;background:var(--pt-accent)}',
+    '@media (max-width:560px){.pt-hint{font-size:11px;letter-spacing:.03em}}',
     '@media (prefers-reduced-motion:reduce){.pt-prog .pt-fill,.pt-prog .pt-head{transition:none}}'
   ].join('\n');
 
@@ -134,18 +132,26 @@
     return hintEl;
   }
 
+  /* 摆在顶栏左缘、与 PasT. 字标同一条竖线上 */
+  function placeHint(el) {
+    var barEl = document.querySelector('.pt-bar');
+    var inner = document.querySelector('.pt-bar-in') || barEl;
+    if (!barEl) { el.style.left = '18px'; el.style.top = '64px'; return; }
+    var br = barEl.getBoundingClientRect();
+    var ir = inner.getBoundingClientRect();
+    el.style.top = Math.round(br.bottom + 14) + 'px';
+    el.style.left = Math.round(Math.max(ir.left, 18)) + 'px';
+  }
+
   /* 一行字：左边报音量，右边告诉他顶栏能点 */
   function showHint(text, ms) {
     var el = ensureHint();
     var volSpan = el.querySelector('.pt-hint-vol');
     if (volSpan) volSpan.textContent = text || '';
-    var barEl = document.querySelector('.pt-bar');
-    var top = 64;
-    if (barEl) {
-      var r = barEl.getBoundingClientRect();
-      if (r.height) top = Math.round(r.bottom + 12);
-    }
-    el.style.top = top + 'px';
+    el.classList.remove('on');
+    placeHint(el);
+    /* 先排好位置再淡入，避免从屏幕角落滑过来 */
+    void el.offsetWidth;
     el.classList.add('on');
     clearTimeout(hintTimer);
     hintTimer = setTimeout(function () { el.classList.remove('on'); }, ms || 3400);
