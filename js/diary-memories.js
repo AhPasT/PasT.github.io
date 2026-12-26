@@ -166,16 +166,34 @@
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
     });
 
-    /* ---------- 3. 配乐：交给站点播放器，不另造一个 ---------- */
-    Array.prototype.forEach.call(document.querySelectorAll('.mm-track'), function (a) {
+    /* ---------- 3. 配乐：交给站点播放器，不另造一个 ----------
+       页面在 diary.ejs 里已经用 window.__pageTrack 声明了主配乐，
+       所以进相册就自己响；这里只负责把列表里正在放的那首标出来。 */
+    var tracks = document.querySelectorAll('.mm-track');
+    var pageSrc = window.__pageTrack && window.__pageTrack.src;
+    var markOn = function (src) {
+      Array.prototype.forEach.call(tracks, function (x) {
+        var on = !!src && x.dataset.src === src;
+        x.classList.toggle('on', on);
+      });
+    };
+    if (pageSrc) markOn(pageSrc);
+    if (!window.__ptMmTrackBound) {
+      window.__ptMmTrackBound = true;
+      document.addEventListener('pt:track', function (e) {
+        if (!e.detail || !e.detail.src) return;
+        Array.prototype.forEach.call(document.querySelectorAll('.mm-track'), function (x) {
+          x.classList.toggle('on', x.dataset.src === e.detail.src);
+        });
+      });
+    }
+
+    Array.prototype.forEach.call(tracks, function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var P = window.PT_AUDIO;
         if (!P || !P.setTrack) return;
-        Array.prototype.forEach.call(document.querySelectorAll('.mm-track'), function (x) {
-          x.classList.remove('on');
-        });
-        a.classList.add('on');
+        markOn(a.dataset.src);
         P.setTrack({ src: a.dataset.src, title: a.dataset.title, artist: 'PasT.', vol: 0.4, loop: true });
         P.play();
       });

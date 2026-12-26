@@ -291,7 +291,24 @@
         if (p && p.catch) p.catch(function () { unlocked = false; try { audio.pause(); audio.currentTime = 0; } catch (e) {} armAudible(); });
         fade(target.vol, 900);
       } else {
-        armAudible();
+        /* 还没解锁时先试一次真播：浏览器允许（常来的站、用户放开了自动播放、桌面端）就立刻出声；
+           被策略拦下就退回「首次交互才起播」，进度归零，不偷跑。 */
+        var ap = audio.play();
+        if (ap && ap.then) {
+          ap.then(function () {
+            unlocked = true;
+            unlockedAt = Date.now();
+            loud = true;
+            try { sessionStorage.setItem('pt-audio-ok', '1'); } catch (e2) {}
+            fade(target.vol, 900);
+            ui();
+          }).catch(function () {
+            try { audio.pause(); audio.currentTime = 0; } catch (e3) {}
+            armAudible();
+          });
+        } else {
+          armAudible();
+        }
       }
       if ('mediaSession' in navigator && target.title) {
         try {
