@@ -7,7 +7,7 @@
 :root{
   --pt-paper:#f7f5f0; --pt-paper-2:#efebe1; --pt-ink:#1a1916; --pt-ink-2:#57534a; --pt-ink-3:#968f80;
   --pt-rule:#ded8ca; --pt-rule-soft:#e9e4d8; --pt-accent:#b4442c; --pt-bar:rgba(247,245,240,.94);
-  --pt-frost:247,245,240; --pt-frost-a:.93;
+  --pt-frost:247,245,240; --pt-frost-a:.74;
   --pt-serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
   --pt-sans:-apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --pt-mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
@@ -18,7 +18,7 @@
 html[data-theme="dark"]{
   --pt-paper:#12110f; --pt-paper-2:#1b1a17; --pt-ink:#eae6dc; --pt-ink-2:#a8a294; --pt-ink-3:#726c60;
   --pt-rule:#2e2b26; --pt-rule-soft:#232019; --pt-accent:#d9613f; --pt-bar:rgba(18,17,15,.94);
-  --pt-frost:18,17,15; --pt-frost-a:.92;
+  --pt-frost:18,17,15; --pt-frost-a:.72;
   --hl-c:#6f6a5e; --hl-k:#e0805f; --hl-s:#a7c48c; --hl-n:#d8b06a;
   --hl-f:#8bb8d8; --hl-a:#bda6dc; --hl-d:#d98a8a;
 }
@@ -33,39 +33,23 @@ body.pt-home .background{background:none!important;}
 
 /* ---------- 顶栏：薄磨砂 + 遮挡处高斯 ----------
    栏本体只透一点点（90%/88%），配 14px 模糊，留着玻璃感但不露字；
-   真正被遮住的那 44px 再补一层高斯带，内容滚到栏口先被抹开，进栏即被吃掉。 */
+   栏体本身做磨砂玻璃：底色只给到 .72，靠 28px 的强模糊把栏后的字彻底糊成药水，
+   看得见"有东西在后面"，但一个字都认不出来。 */
 .pt-bar{
   position:fixed; top:0; left:0; right:0; z-index:60;
   background:rgba(var(--pt-frost),var(--pt-frost-a)); color:var(--pt-ink);
   border-bottom:1px solid var(--pt-rule);
-  box-shadow:0 10px 30px -24px rgba(0,0,0,.45);
-  -webkit-backdrop-filter:blur(18px) saturate(1.6);
-  backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:0 12px 32px -26px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.03);
+  backdrop-filter:blur(22px) saturate(1.8) brightness(1.03);
 }
 /* fixed 之后文档流里留一块同高占位，正文不会钻到栏底下 */
 .pt-bar-gap{height:52px; flex:0 0 auto;}
-/* 栏下沿的高斯带（.pt-bar-blur，由 past.js 插在 body 最前，是顶栏的兄弟节点）。
-   为什么要独立一个 div：.pt-bar 自身带 backdrop-filter，会形成 backdrop root，
-   挂在它伪元素上的 backdrop-filter 在 Chromium 里完全不生效——那条带就是空的。
-   独立成 fixed 层后，它采样的是真实页面，内容往上滑到这里会逐渐失焦、化进纸色。 */
-.pt-bar-blur{
-  position:fixed; left:0; right:0; top:58px; height:36px; z-index:59;
-  pointer-events:none;
-  background:linear-gradient(to bottom, rgba(var(--pt-frost),.66) 0%, rgba(var(--pt-frost),.24) 58%, rgba(var(--pt-frost),0) 100%);
-  -webkit-backdrop-filter:blur(11px) saturate(1.3);
-  backdrop-filter:blur(11px) saturate(1.3);
-  -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 28%, rgba(0,0,0,.5) 66%, transparent 100%);
-  mask-image:linear-gradient(to bottom, #000 0%, #000 28%, rgba(0,0,0,.5) 66%, transparent 100%);
-}
 /* 阴影常驻、不做滚动切换：滚动过程中不再触发一次合成重绘，iOS 上不“顿” */
 
-/* 不支持背景模糊的浏览器：退回近实底 + 栏下纸色渐隐，照样不露字 */
+/* 不支持背景模糊的浏览器：退回近实底，照样不露字 */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))){
   .pt-bar{background:var(--pt-bar);}
-  .pt-bar-blur{
-    -webkit-backdrop-filter:none; backdrop-filter:none;
-    background:linear-gradient(to bottom, rgba(var(--pt-frost),.62) 0%, rgba(var(--pt-frost),.2) 62%, rgba(var(--pt-frost),0) 100%);
-  }
 }
 .pt-bar-in{
   max-width:var(--pt-max); margin:0 auto; padding:13px 24px;
@@ -750,10 +734,10 @@ body.pt-diary-single.pt-diary-dark{
   --pt-paper:#0b0d10; --pt-paper-2:#12151a; --pt-ink:#eef2f8; --pt-ink-2:#b8c4d6;
   --pt-ink-3:#7d8798; --pt-rule:#232833; --pt-rule-soft:#1a1e25;
   --pt-bar:rgba(11,13,16,.94);
-  --pt-frost:11,13,16; --pt-frost-a:.92;
+  --pt-frost:11,13,16; --pt-frost-a:.72;
 }
 /* 篇目自带深色底的日记页（pt-native-dark）：顶栏跟着用同一底色，别浮出一条浅色带 */
-body.pt-diary-single.pt-native-dark{--pt-frost:11,13,16; --pt-frost-a:.92;}
+body.pt-diary-single.pt-native-dark{--pt-frost:11,13,16; --pt-frost-a:.72;}
 body.pt-diary-single.pt-diary-dark .post.diary-post,
 body.pt-diary-single.pt-diary-dark .content.index{background:transparent!important;}
 body.pt-diary-single .post.diary-post > .content{box-shadow:none!important;}
@@ -1177,22 +1161,14 @@ body.pt-404 .content.index > .post > .content{max-width:34rem!important; margin:
    改成纸底 + 发丝线 + 大写小字标签，图标降到辅助灰。
    ============================================================ */
 #footer-post{
-  background:var(--pt-paper)!important;
+  background:rgba(var(--pt-frost),.9)!important;
   border-top:1px solid var(--pt-rule)!important;
-  box-shadow:none!important;
-}
-/* 底栏上沿同一条高斯带：内容滑到工具栏口上先被抹开，进栏即被吃掉 */
-#footer-post::before{
-  content:""; position:absolute; left:0; right:0; bottom:100%; height:36px;
-  pointer-events:none;
-  background:linear-gradient(to top, rgba(var(--pt-frost),.72) 0%, rgba(var(--pt-frost),.28) 58%, rgba(var(--pt-frost),0) 100%);
-  -webkit-backdrop-filter:blur(11px) saturate(1.25);
-  backdrop-filter:blur(11px) saturate(1.25);
-  -webkit-mask-image:linear-gradient(to top, #000 0%, #000 30%, rgba(0,0,0,.55) 68%, transparent 100%);
-  mask-image:linear-gradient(to top, #000 0%, #000 30%, rgba(0,0,0,.55) 68%, transparent 100%);
+  box-shadow:0 -12px 32px -26px rgba(0,0,0,.5)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.8) brightness(1.04);
+  backdrop-filter:blur(24px) saturate(1.8) brightness(1.04);
 }
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))){
-  #footer-post::before{display:none;}
+  #footer-post{background:var(--pt-paper)!important;}
 }
 #footer-post #actions-footer ul{border:0!important; margin:0!important; padding:0!important;}
 #footer-post #actions-footer li{border:0!important; background:none!important;}
