@@ -22,53 +22,11 @@
     var t = e.target.closest ? e.target.closest('.pt-theme') : null;
     if (!t) return;
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    paint(next, t);
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    doc.dispatchEvent(new Event('pt:theme'));
   }
 
-  /* ---- 明暗的过渡：新的一层从开关那里散开；不支持就用整体褪色 ---- */
-  function paint(next, origin) {
-    var x = '50%', y = '0%', r = '140vmax';
-    if (origin && origin.getBoundingClientRect) {
-      var b = origin.getBoundingClientRect();
-      var cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-      x = cx + 'px'; y = cy + 'px';
-      var dx = Math.max(cx, innerWidth - cx), dy = Math.max(cy, innerHeight - cy);
-      r = Math.ceil(Math.sqrt(dx * dx + dy * dy) + 2) + 'px';
-    }
-    root.style.setProperty('--pt-vt-x', x);
-    root.style.setProperty('--pt-vt-y', y);
-    root.style.setProperty('--pt-vt-r', r);
-
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function apply() {
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem(KEY, next); } catch (err) {}
-      doc.dispatchEvent(new Event('pt:theme'));
-    }
-
-    if (reduce) { apply(); return; }
-
-    if (!doc.startViewTransition) {
-      root.classList.add('pt-theming');
-      apply();
-      setTimeout(function () { root.classList.remove('pt-theming'); }, 560);
-      return;
-    }
-
-    try {
-      root.classList.add('pt-vt');
-      var vt = doc.startViewTransition(apply);
-      var done = function () { root.classList.remove('pt-vt'); };
-      if (vt && vt.finished && vt.finished.then) vt.finished.then(done, done);
-      setTimeout(done, 1400);
-    } catch (err) {
-      root.classList.remove('pt-vt');
-      root.classList.add('pt-theming');
-      apply();
-      setTimeout(function () { root.classList.remove('pt-theming'); }, 560);
-    }
-  }
   /* 换页会重跑本文件，事件只绑一次 */
   if (!doc.__ptThemeBound) { doc.__ptThemeBound = 1; doc.addEventListener('click', onTheme); }
 
