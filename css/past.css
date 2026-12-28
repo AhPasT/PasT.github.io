@@ -1578,3 +1578,13 @@ body.pt-post .post .meta .pt-mstats{white-space:nowrap!important;}
     transition:background-color .55s ease,border-color .55s ease,color .55s ease !important;
   }
 }
+
+/* 过渡期间把元素自身的颜色过渡按住：否则新一层快照会拍到"旧色尚未褪去"的中间态，
+   在圆形揭开里表现为深底上的隐形文字。 */
+@media (prefers-reduced-motion: no-preference){
+  html.pt-vt,
+  html.pt-vt body,
+  html.pt-vt body *,
+  html.pt-vt body *::before,
+  html.pt-vt body *::after{ transition:none !important; }
+}
