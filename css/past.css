@@ -1552,3 +1552,29 @@ body.pt-post .post .meta .pt-mstats{white-space:nowrap!important;}
   .post .meta .pt-mstats{margin-left:3px;letter-spacing:0;}
   .post .meta .pt-mstats i{margin:0 .24em;}
 }
+
+/* ---------- 明暗过渡：从开关那里散开，像把纸掀起来 ----------
+   支持的浏览器用 View Transition 做圆形揭开（顶点取开关中心，半径到屏幕最远角）；
+   不支持就退回整体褪色，不接受硬切。 */
+@media (prefers-reduced-motion: no-preference){
+  html.pt-vt::view-transition-old(root),
+  html.pt-vt::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
+  html.pt-vt::view-transition-new(root){
+    clip-path:circle(0px at var(--pt-vt-x,50%) var(--pt-vt-y,0%));
+    animation:pt-theme-open .66s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  @keyframes pt-theme-open{
+    from{clip-path:circle(0px at var(--pt-vt-x,50%) var(--pt-vt-y,0%));}
+    to{clip-path:circle(var(--pt-vt-r,140vmax) at var(--pt-vt-x,50%) var(--pt-vt-y,0%));}
+  }
+  html.pt-theming,
+  html.pt-theming body,
+  html.pt-theming body *{
+    transition:background-color .55s ease,color .55s ease,border-color .55s ease,
+               fill .55s ease,stroke .55s ease,box-shadow .55s ease !important;
+  }
+  html.pt-theming body *::before,
+  html.pt-theming body *::after{
+    transition:background-color .55s ease,border-color .55s ease,color .55s ease !important;
+  }
+}
