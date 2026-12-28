@@ -66,8 +66,22 @@ body.pt-diary-single .post.diary-post > .content li {
   text-shadow: none;
 }
 
-/* 开篇一句：略大一档，压住整篇的呼吸 */
-body.pt-diary-single .post.diary-post > .content .lead,
+/* 短句体：篇首的农历 / 天气行，等宽小字，只当引子不抢正文 */
+body.pt-diary-single .post.diary-post > .content .xy-meta {
+  margin: 0 0 1.7em;
+  font-family: var(--pt-mono);
+  font-size: 11.5px;
+  line-height: 1.9;
+  letter-spacing: 0.18em;
+  color: var(--pt-ink-3);
+}
+
+/* 短句体：一节写完后多留一口气 */
+body.pt-diary-single .post.diary-post > .content .xy-stanza {
+  margin-bottom: 2.2em;
+}
+
+/* 开篇一句：略大一档，压住整篇的呼吸 */body.pt-diary-single .post.diary-post > .content .lead,
 body.pt-diary-single .post.diary-post > .content .xue-lead,
 body.pt-diary-single .post.diary-post > .content .sy-lead,
 body.pt-diary-single .post.diary-post > .content > p:first-of-type {
