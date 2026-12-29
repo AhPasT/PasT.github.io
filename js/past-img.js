@@ -1,8 +1,9 @@
-/* 图片占位与加载提示。
-   图没到手：位置先占住（宽高属性已经写好），浮一个小方点 + 一行小字「图片载入中」。
-   图到手：小字淡掉，占位撤走。
-   图挂了：小字变成「图片没出来 · 点一下重试」，点一下重来。
-   只给“快要进视口”的图做占位，长页面（相册）里躺着的图不占着动画不放。
+/* 媒体占位与加载提示。
+   图/视频没到手：位置先占住（宽高属性已经写好），浮一个小方点 + 一行小字「正在加载中」，
+   媒体本身 opacity:0 —— 所以看不到半张图、黑块、或卡住的封面。
+   到手：媒体淡入，占位撤走。
+   挂了：小字变成「没出来 · 点一下重试」，点一下重来。
+   只给“快要进视口”的媒体做占位，长页面里躺着的图不占着动画不放。
    换页（past-continuity 的 pt:navigated）之后重新扫一遍。 */
 (function () {
   'use strict';
@@ -14,8 +15,12 @@
     '.mm-fig img',
     '.mm-body img'
   ].join(',');
-  var TIP = '图片载入中';
-  var FAIL = '图片没出来 · 点一下重试';
+  var TIP_IMG = '图片加载中';
+  var TIP_VID = '视频加载中';
+  var FAIL_IMG = '图没出来 · 点一下重试';
+  var FAIL_VID = '视频没出来 · 点一下重试';
+  var SLOW = '还在加载';
+  var TIPS = [];   /* {tip, host, box}：窗口尺寸一变，全部重新对准正中 */
   var AHEAD = 600;   /* 提前这么多像素就开始准备占位 */
 
   function usable(im) {
@@ -56,10 +61,106 @@
     return io;
   }
 
+  /* 小字必须落在媒体自己的正中间，不是落在包着它的 p / figure 的正中间：
+     带说明的图、p 里还夹着别的节点的图，包盒子的几何中心跟图不一样，直接 50% 会偏。
+     所以按媒体在 box 里的实际位置算绝对坐标。 */
+  function centerOn(tip, host, box) {
+    if (!tip || !host || !box) return;
+    var hr, br;
+    try { hr = host.getBoundingClientRect(); br = box.getBoundingClientRect(); } catch (e) { return; }
+    if (!hr.width || !hr.height) {
+      tip.style.left = '50%';
+      tip.style.top = '50%';
+      return;
+    }
+    var vw = window.innerWidth || 400;
+    var vh = window.innerHeight || 800;
+
+    /* 大字块（一整格相片）比屏幕还高：取“看得见的那一段”的正中，
+       不然小字会停在屏外，人只看见一个空框不知道该等什么。 */
+    var x = hr.left + hr.width / 2;
+    var y = hr.top + hr.height / 2;
+    var top = Math.max(hr.top, 0);
+    var bot = Math.min(hr.bottom, vh);
+    if (bot - top > 60) y = (top + bot) / 2;
+    var lf = Math.max(hr.left, 0);
+    var rt = Math.min(hr.right, vw);
+    if (rt - lf > 60) x = (lf + rt) / 2;
+
+    tip.style.left = (x - br.left - (box.clientLeft || 0)) + 'px';
+    tip.style.top = (y - br.top - (box.clientTop || 0)) + 'px';
+  }
+
+  function recenter() {
+    for (var i = TIPS.length - 1; i >= 0; i--) {
+      var it = TIPS[i];
+      if (!it.tip || !it.tip.parentNode) { TIPS.splice(i, 1); continue; }
+      centerOn(it.tip, it.host, it.box);
+    }
+  }
+  window.addEventListener('resize', recenter, { passive: true });
+  window.addEventListener('orientationchange', recenter, { passive: true });
+
+  /* 滚动时可见区域变了，小字要跟着挪，别跑到屏外去 */
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!TIPS.length || ticking) return;
+    ticking = true;
+    (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () {
+      ticking = false;
+      recenter();
+    });
+  }, { passive: true });
+
+  /* 盒子会自己长个子：封面一到、比例一钉、min-height 一生效，几何中心就换了位置。
+     不跟着改，小字就会“错位”到框外去 —— 所以盯住媒体和盒子，尺寸一变就重新对准。 */
+  var RO = ('ResizeObserver' in window) ? new ResizeObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      var tip = entries[i].target.__ptTip;
+      if (tip && tip.parentNode) centerOn(tip, tip.__host, tip.__box);
+    }
+  }) : null;
+
+  function bindRO(tip, host, box) {
+    if (!RO) return;
+    tip.__host = host;
+    tip.__box = box;
+    host.__ptTip = tip;
+    box.__ptTip = tip;
+    try { RO.observe(host); RO.observe(box); } catch (e) {}
+  }
+
+  function tipIn(box, host) {
+    var tip = box.querySelector('.pt-iph-tip');
+    if (!tip) {
+      tip = document.createElement('span');
+      tip.className = 'pt-iph-tip';
+      box.appendChild(tip);
+    }
+    var seen = false;
+    for (var i = 0; i < TIPS.length; i++) {
+      if (TIPS[i].tip === tip) { TIPS[i].host = host; TIPS[i].box = box; seen = true; }
+    }
+    if (!seen) TIPS.push({ tip: tip, host: host, box: box });
+    bindRO(tip, host, box);
+    centerOn(tip, host, box);
+    return tip;
+  }
+
+  function dropTip(box) {
+    var tip = box && box.querySelector('.pt-iph-tip');
+    if (!tip) return;
+    for (var i = TIPS.length - 1; i >= 0; i--) if (TIPS[i].tip === tip) TIPS.splice(i, 1);
+    if (RO) {
+      try { if (tip.__host) { RO.unobserve(tip.__host); tip.__host.__ptTip = null; } if (tip.__box) { RO.unobserve(tip.__box); tip.__box.__ptTip = null; } } catch (e) {}
+    }
+    return tip;
+  }
+
   function finish(el, box) {
     if (!box) return;
     if (el.style) el.style.aspectRatio = '';
-    var tip = box.querySelector('.pt-iph-tip');
+    var tip = dropTip(box);
     if (tip) {
       tip.style.pointerEvents = 'none';
       setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 320);
@@ -68,24 +169,74 @@
     setTimeout(function () { box.classList.remove('pt-iph', 'pt-iph-done'); }, 340);
   }
 
+  /* 一个盒子里塞着好几张图（.tj-imgs 这种相片格子）：那是整块一起等，
+     不是给每张图各配一行字。小字落在这块的正中，图一张张自己冒出来，
+     最后一张到齐再撤掉这块纸面。 */
+  var GMAP = ('WeakMap' in window) ? new WeakMap() : null;
+
+  function groupOf(box) {
+    if (!GMAP) return null;
+    var g = GMAP.get(box);
+    if (!g) {
+      g = { left: 0, done: false };
+      GMAP.set(box, g);
+      box.classList.add('pt-iph-g');
+      tipIn(box, box).innerHTML = '<i></i>' + TIP_IMG;
+    }
+    return g;
+  }
+
+  function groupFinish(box, g) {
+    var tip = dropTip(box);
+    if (tip) {
+      tip.style.pointerEvents = 'none';
+      setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 320);
+    }
+    box.classList.add('pt-iph-g-done');
+    setTimeout(function () { box.classList.remove('pt-iph-g', 'pt-iph-g-done'); }, 340);
+    g.done = true;
+  }
+
+  function groupWatch(im, box, g) {
+    if (!g || g.done || im.__ptSettled) return;
+    g.left++;
+    var settle = function (ok) {
+      if (im.__ptSettled) return;
+      im.__ptSettled = true;
+      if (ok) im.classList.add('pt-m-shown');
+      g.left--;
+      if (g.left <= 0 && !g.done) groupFinish(box, g);
+    };
+    if (im.complete) { settle(im.naturalWidth > 0); return; }
+    im.addEventListener('load', function () { settle(true); }, { once: true });
+    im.addEventListener('error', function () { settle(false); }, { once: true });
+    setTimeout(function () { if (!im.__ptSettled) settle(im.complete && im.naturalWidth > 0); }, 15000);
+  }
+
   function fail(im, box) {
     if (!box) return;
+    if (box.querySelectorAll('img, video').length > 1) return;  /* 多图格子不挂单张的失败提示 */
+    var isVid = im.tagName === 'VIDEO';
     box.classList.add('pt-iph', 'pt-iph-fail');
-    var tip = box.querySelector('.pt-iph-tip');
-    if (!tip) {
-      tip = document.createElement('span');
-      tip.className = 'pt-iph-tip';
-      box.appendChild(tip);
-    }
-    tip.innerHTML = '<i></i>' + FAIL;
+    var tip = tipIn(box, im);
+    tip.innerHTML = '<i></i>' + (isVid ? FAIL_VID : FAIL_IMG);
     tip.onclick = function (e) {
       e.preventDefault();
       e.stopPropagation();
       box.classList.remove('pt-iph-fail');
-      tip.innerHTML = '<i></i>' + TIP;
+      tip.innerHTML = '<i></i>' + (isVid ? TIP_VID : TIP_IMG);
       tip.style.pointerEvents = 'none';
-      var src = im.getAttribute('src') || '';
-      im.setAttribute('src', src.split('#')[0].split('?')[0] + '?r=' + Date.now());
+      var src = (im.getAttribute('src') || im.getAttribute('poster') || '').split('#')[0].split('?')[0];
+      if (!src) return;
+      if (isVid) {
+        im.removeAttribute('data-pt-iph');
+        if (im.load) im.load();
+        var q = im.play && im.play();
+        if (q && q.catch) q.catch(function () {});
+        watchVideo(im);
+        return;
+      }
+      im.setAttribute('src', src + '?r=' + Date.now());
       watch(im, box, true);
     };
   }
@@ -93,20 +244,17 @@
   /* 真的开始占位：加底色、加小字、按宽高属性把高度占住 */
   function paint(im, box) {
     if (!box) return;
+    if (box.querySelectorAll('img, video').length > 1) { groupWatch(im, box, groupOf(box)); return; }
     if (im.complete) { if (im.naturalWidth > 0) return; fail(im, box); return; }
 
     box.classList.add('pt-iph');
-    if (!box.querySelector('.pt-iph-tip')) {
-      var tip = document.createElement('span');
-      tip.className = 'pt-iph-tip';
-      tip.innerHTML = '<i></i>' + TIP;
-      box.appendChild(tip);
-    }
+    tipIn(box, im).innerHTML = '<i></i>' + TIP_IMG;
+
     /* 宽高属性已在，但样式写的是 height:auto，个别情况下图没到手时盒子会塌掉；
        这里按属性算一次比例，保证“图还在路上”时占位就是照片该有的高度，图来了不跳 */
     var aw = parseInt(im.getAttribute('width'), 10);
     var ah = parseInt(im.getAttribute('height'), 10);
-    if (aw > 1 && ah > 1) im.style.aspectRatio = aw + ' / ' + ah;
+    if (aw > 1 && ah > 1) { im.style.aspectRatio = aw + ' / ' + ah; recenter(); }
 
     im.addEventListener('load', function () { finish(im, box); }, { once: true });
     im.addEventListener('error', function () { fail(im, box); }, { once: true });
@@ -122,7 +270,7 @@
     setTimeout(function () {
       if (im.complete && im.naturalWidth > 0) return;
       var t = box.querySelector('.pt-iph-tip');
-      if (t && !box.classList.contains('pt-iph-fail')) t.innerHTML = '<i></i>图片还在加载';
+      if (t && !box.classList.contains('pt-iph-fail')) t.innerHTML = '<i></i>' + SLOW;
     }, 12000);
   }
 
@@ -143,33 +291,62 @@
     paint(im, box);
   }
 
-  /* 实况照片那种 <video poster=…> ：海报没到手之前也只留占位，不留一块黑洞 */
+  /* 视频：封面（poster）解码完、自动播放的还要等到真有一帧才放出来。
+     在此之前只留占位，绝不让黑块或者“卡在封面”的半成品露在纸面上。 */
   function watchVideo(v) {
     if (!v || v.getAttribute('data-pt-iph')) return;
-    var poster = v.getAttribute('poster');
     var src = v.getAttribute('src');
-    if (!poster && !src) return;
+    var poster = v.getAttribute('poster');
+    if (!src && !poster) return;
     v.setAttribute('data-pt-iph', '1');
+
     var box = boxOf(v);
     if (!box) return;
-    if (v.readyState >= 2) return;
 
-    function done() { finish(v, box); }
+    var autoplay = v.hasAttribute('autoplay') || v.autoplay === true;
+    var posterOk = !poster;
+    var frameOk = v.readyState >= 2;
+    var settled = false;
+
     box.classList.add('pt-iph');
-    if (!box.querySelector('.pt-iph-tip')) {
-      var tip = document.createElement('span');
-      tip.className = 'pt-iph-tip';
-      tip.innerHTML = '<i></i>' + TIP;
-      box.appendChild(tip);
+    tipIn(box, v).innerHTML = '<i></i>' + TIP_VID;
+
+    function check() {
+      if (settled) return;
+      if (posterOk && (!autoplay || frameOk)) { settled = true; finish(v, box); }
     }
-    v.addEventListener('loadeddata', done, { once: true });
-    v.addEventListener('error', done, { once: true });
+
     if (poster) {
       var probe = new Image();
-      probe.onload = done;
-      probe.onerror = done;
+      probe.onload = function () {
+        /* 竖屏视频在读到 metadata 之前是 300×150 的默认框：用封面尺寸先把版面钉住 */
+        if (probe.naturalWidth > 1 && probe.naturalHeight > 1 && !v.videoWidth) {
+          v.style.aspectRatio = probe.naturalWidth + ' / ' + probe.naturalHeight;
+          recenter();
+        }
+        posterOk = true; check();
+      };
+      probe.onerror = function () { posterOk = true; check(); };
       probe.src = poster;
+    } else {
+      /* 没封面的：至少等 metadata 到手，尺寸和控件才站得住 */
+      posterOk = v.readyState >= 1;
+      v.addEventListener('loadedmetadata', function () { posterOk = true; recenter(); check(); });
     }
+
+    v.addEventListener('loadeddata', function () { frameOk = true; check(); });
+    v.addEventListener('error', function () { if (!settled) { settled = true; fail(v, box); } });
+
+    check();
+
+    /* 二十秒还没凑齐：别再让整块空着，先放出来，小字改口 */
+    setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      var t = box.querySelector('.pt-iph-tip');
+      if (t) t.innerHTML = '<i></i>' + SLOW;
+      finish(v, box);
+    }, 20000);
   }
 
   function init(root) {
@@ -184,9 +361,9 @@
 
   function boot() {
     init(document);
-    /* 脚本已经接手，样式兜底那套（画在图片背景上的小字）整体撤掉 */
+    /* 脚本已经接手，样式兜底那套整体撤掉 */
     document.documentElement.classList.add('pt-img-on');
-    /* 相册、懒加载图是后插进来的，隔几拍再看一眼 */
+    /* 相册、懒加载、实况照片替换是后插进来的，隔几拍再看一眼 */
     [300, 900, 1800].forEach(function (d) { setTimeout(function () { init(document); }, d); });
   }
 

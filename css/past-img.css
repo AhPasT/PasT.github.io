@@ -1,32 +1,59 @@
-/* 图片占位：图还在路上时先把位置站住，访客一眼知道这儿有一张图在加载。
-   只用一层极淡的纸色和一个小方点 + 一行小字，不加边框、不加圆角、不加阴影。 */
+/* 媒体占位：图/视频还在路上时，那一块先空着，只放一个小点 + 一行小字「正在加载中」。
+   关键点：媒体在真正可用之前是 opacity:0，所以不会看到半张图、不会看到黑块、也不会看到卡住的封面。 */
 
 .pt-iph {
   position: relative;
+  background-color: rgba(26, 25, 22, .035);
+  box-shadow: inset 0 0 0 1px rgba(26, 25, 22, .055);
 }
 
-.pt-iph img, .pt-iph video {
-  background-color: rgba(26, 25, 22, .055);
-  background-image: linear-gradient(100deg,
-      rgba(26, 25, 22, 0) 18%,
-      rgba(26, 25, 22, .07) 42%,
-      rgba(26, 25, 22, 0) 66%);
-  background-size: 220% 100%;
-  background-repeat: no-repeat;
-  animation: pt-iph-sweep 1.8s ease-in-out infinite;
+html[data-theme="dark"] .pt-iph {
+  background-color: rgba(234, 230, 220, .045);
+  box-shadow: inset 0 0 0 1px rgba(234, 230, 220, .07);
 }
 
-html[data-theme="dark"] .pt-iph img, .pt-iph video {
-  background-color: rgba(234, 230, 220, .06);
-  background-image: linear-gradient(100deg,
-      rgba(234, 230, 220, 0) 18%,
-      rgba(234, 230, 220, .075) 42%,
-      rgba(234, 230, 220, 0) 66%);
+.pt-iph img, .pt-iph video { opacity: 0; }
+
+.pt-iph.pt-iph-done img,
+.pt-iph.pt-iph-done video {
+  opacity: 1;
+  transition: opacity .3s ease;
 }
 
-@keyframes pt-iph-sweep {
-  0% { background-position: 130% 0; }
-  100% { background-position: -30% 0; }
+/* 到手/挂掉之后这块纸面恢复原样，不留空框 */
+.pt-iph.pt-iph-done,
+.pt-iph.pt-iph-fail {
+  background: none;
+  box-shadow: none;
+}
+
+.pt-iph.pt-iph-fail img,
+.pt-iph.pt-iph-fail video { opacity: 0; }
+
+/* 小字由 JS 按媒体的真实几何中心定坐标（left/top 用 px 写入），
+   这里的 50%/50% 只是 JS 缺席时的兜底，所以永远落在正中，不会被图注或段落带偏。 */
+/* 一个盒子里有多张图的相片格子：整块先当纸面，图逐张冒出来，最后再撤 */
+.pt-iph-g {
+  position: relative;
+  background-color: rgba(26, 25, 22, .035);
+  box-shadow: inset 0 0 0 1px rgba(26, 25, 22, .055);
+}
+
+html[data-theme="dark"] .pt-iph-g {
+  background-color: rgba(234, 230, 220, .045);
+  box-shadow: inset 0 0 0 1px rgba(234, 230, 220, .07);
+}
+
+.pt-iph-g img:not(.pt-m-shown) { opacity: 0; }
+
+.pt-iph-g img.pt-m-shown {
+  opacity: 1;
+  transition: opacity .3s ease;
+}
+
+.pt-iph-g.pt-iph-g-done {
+  background: none;
+  box-shadow: none;
 }
 
 .pt-iph-tip {
@@ -36,25 +63,29 @@ html[data-theme="dark"] .pt-iph img, .pt-iph video {
   transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 7px;
+  max-width: calc(100% - 20px);
   font-family: var(--pt-sans);
   font-size: 11px;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: .2em;
+  letter-spacing: .22em;
+  text-indent: .22em;
   color: var(--pt-ink-3);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  animation: pt-iph-tip-in .5s ease .35s forwards;
+  animation: pt-iph-tip-in .55s ease .3s forwards;
 }
 
 .pt-iph-tip i {
-  width: 4px;
-  height: 4px;
+  width: 3px;
+  height: 3px;
   background: var(--pt-accent);
   display: block;
   flex: 0 0 auto;
-  animation: pt-iph-pulse 1.2s ease-in-out infinite;
+  animation: pt-iph-pulse 1.6s ease-in-out infinite;
 }
 
 @keyframes pt-iph-tip-in {
@@ -66,12 +97,6 @@ html[data-theme="dark"] .pt-iph img, .pt-iph video {
   50% { opacity: 1; transform: scale(1); }
 }
 
-/* 图片出来了：占位连同小字一起淡掉，别硬切 */
-.pt-iph.pt-iph-done img {
-  background: none;
-  animation: none;
-}
-
 .pt-iph.pt-iph-done > .pt-iph-tip {
   animation: pt-iph-tip-out .28s ease forwards;
 }
@@ -81,10 +106,6 @@ html[data-theme="dark"] .pt-iph img, .pt-iph video {
 }
 
 /* 没加载出来：允许点一下重试 */
-.pt-iph.pt-iph-fail img {
-  animation: none;
-}
-
 .pt-iph.pt-iph-fail > .pt-iph-tip {
   pointer-events: auto;
   cursor: pointer;
@@ -98,9 +119,9 @@ html[data-theme="dark"] .pt-iph img, .pt-iph video {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pt-iph img, .pt-iph video { animation: none; }
   .pt-iph-tip { animation: none; opacity: 1; }
   .pt-iph-tip i { animation: none; opacity: .8; }
+  .pt-iph img, .pt-iph video { transition: none; }
 }
 
 /* 宽高属性只用来占位：实际高度按容器宽度自适应，别被固定尺寸拉扯 */
