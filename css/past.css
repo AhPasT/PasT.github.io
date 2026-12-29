@@ -1078,6 +1078,53 @@ html.pt-sheet-on{overflow:hidden;}
 html.pt-sheet-on body{overflow:hidden;}
 /* 老模板那套页脚目录折叠：留着就会在页脚甩出一整份目录，直接废掉；底栏那颗钮留着，改成开抽屉 */
 #toc-footer{display:none!important;}
+/* 主题那条吸底工具栏整条退役：三个功能已经收成文章开头的一行 */
+#footer-post-container{display:none!important;}
+body.pt-post{padding-bottom:0!important;}
+/* ---------- 文章开头一行工具条：目录 / 分享 / 菜单 ---------- */
+.pt-tools{
+  position:relative; display:flex; align-items:center; gap:0;
+  margin:26px 0 0; padding:0 0 1px;
+  border-bottom:1px solid var(--pt-rule-soft);
+}
+.pt-tool{
+  appearance:none; background:none!important; border:0!important; box-shadow:none!important;
+  padding:9px 16px; cursor:pointer;
+  font-family:var(--pt-mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--pt-ink-3); transition:color .18s;
+}
+.pt-tool:first-child{padding-left:0;}
+.pt-tool + .pt-tool{border-left:1px solid var(--pt-rule-soft)!important;}
+.pt-tool:hover,.pt-tool:active{color:var(--pt-accent);}
+/* 菜单浮片：贴在这行下面，纸一色，一道发丝线压住 */
+.pt-menu{
+  position:absolute; left:0; top:calc(100% + 8px); z-index:60;
+  display:none; flex-direction:column; min-width:186px; padding:6px 0;
+  background:var(--pt-paper); border:1px solid var(--pt-rule);
+  box-shadow:0 18px 44px rgba(20,18,14,.18);
+}
+.pt-menu.on{display:flex;}
+.pt-menu a,.pt-menu button{
+  display:flex; align-items:baseline; gap:8px;
+  padding:10px 16px; background:none!important; border:0!important; text-align:left; cursor:pointer;
+  font:500 12.5px/1 var(--pt-sans); letter-spacing:.06em; color:var(--pt-ink); text-decoration:none!important;
+}
+.pt-menu a span,.pt-menu button span:last-child{
+  margin-left:auto; font:400 10.5px/1 var(--pt-mono); letter-spacing:.12em; color:var(--pt-ink-3);
+}
+.pt-menu .lb{margin-left:0!important; font:500 12.5px/1 var(--pt-sans)!important; letter-spacing:.06em!important; color:var(--pt-ink)!important;}
+.pt-menu a:hover,.pt-menu button:hover{color:var(--pt-accent);}
+/* 复制提示：一行无框小字浮在下沿 */
+.pt-toast{
+  position:fixed; left:50%; bottom:28px; transform:translate(-50%,10px); z-index:9999;
+  padding:9px 14px; background:rgba(18,17,15,.9); color:#eae6dc;
+  font:400 11.5px/1 var(--pt-mono); letter-spacing:.12em;
+  opacity:0; transition:opacity .24s,transform .24s; pointer-events:none;
+}
+.pt-toast.on{opacity:1; transform:translate(-50%,0);}
+@media (min-width:1280px){
+  .pt-tools{display:none;}
+}
 @media (min-width:1280px){
   .pt-sheet{display:none!important;}
   body.pt-skin.pt-post:not(.pt-diary-single) .content.index{
@@ -1507,16 +1554,14 @@ body.pt-post #valine-comment{margin:24px 0 0!important;}
 body.pt-post #valine-comment .vctrl .vemoji-btn,
 body.pt-post #valine-comment .vctrl .vpreview-btn{opacity:.55;}
 
-/* ⑤ 手机文章页：固定条 65px，正文让位 72px，滚到底页脚整行露出 */
+/* ⑤ 手机文章页：吸底工具栏退役，正文不用再为它让位 */
 @media (max-width:980px){
-  body.pt-post{padding-bottom:72px!important;}
+  body.pt-post{padding-bottom:0!important;}
 }
 
-/* ⑥ 手机文章页：工具条改为常驻，不再随滚动上下藏；
-      正文让位 74px = 条高 65 + 7，滚到底页脚整行露出 */
+/* ⑥ 手机文章页：工具栏已收成篇头一行，底栏整条不再常驻 */
 @media (max-width:980px){
-  body.pt-post #footer-post{display:block!important;}
-  body.pt-post{padding-bottom:74px!important;}
+  body.pt-post #footer-post{display:none!important;}
   body.pt-post #footer{margin-bottom:0!important;}
 }
 

@@ -479,19 +479,8 @@
       });
       doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
-      /* 底栏那颗「目录」换成自己的钮：先剥掉主题自带的内联 onclick，
-         否则它还会去 toggle 页脚里那份老目录 */
-      var old = doc.querySelector('#footer-post #actions-footer #toc a');
-      if (old) {
-        var btn = old.cloneNode(false);
-        btn.removeAttribute('onclick');
-        btn.setAttribute('href', '#');
-        btn.setAttribute('role', 'button');
-        btn.setAttribute('aria-label', '目录');
-        btn.innerHTML = '目录';
-        btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
-        old.parentNode.replaceChild(btn, old);
-      }
+      /* 抽屉的开关交给文章开头那行工具条（固定底栏已经拆掉） */
+      doc.body.__ptSheet = { open: open, close: close, count: count };
     }
 
     /* 用视口上沿当读数线：滚到哪一节，目录就在哪一行点灯 */
@@ -507,6 +496,103 @@
       for (var q = 0; q < hs.length; q++) io.observe(hs[q]);
     }
   })();
+
+  /* ---- 3.7 文章开头一行工具条：目录 / 分享 / 菜单 ----
+     原来这三个功能是一条吸在屏幕底部的固定栏，滚动时一直压着正文。
+     现在收成一行，钉在篇头（标题与元信息之下、正文之上），只在窄屏出现，
+     宽屏右侧本来就常驻一栏目录 */
+  if (!isList && !isDiarySingle) (function buildTools() {
+    var art = doc.querySelector('.content.index > article.post');
+    if (!art) return;
+    var head = art.querySelector('header');
+    var row = doc.createElement('div');
+    row.className = 'pt-tools';
+    row.setAttribute('role', 'toolbar');
+    row.setAttribute('aria-label', '文章工具');
+    row.innerHTML =
+      '<button type="button" class="pt-tool" data-act="toc">目录</button>' +
+      '<button type="button" class="pt-tool" data-act="share">分享</button>' +
+      '<button type="button" class="pt-tool" data-act="menu">菜单</button>';
+    if (head && head.parentNode) head.parentNode.insertBefore(row, head.nextSibling);
+    else art.insertBefore(row, art.firstChild);
+
+    var sheetApi = doc.body.__ptSheet;
+    var tocBtn = row.querySelector('[data-act="toc"]');
+    if (!sheetApi) tocBtn.style.display = 'none';
+    tocBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (doc.body.__ptSheet) doc.body.__ptSheet.open();
+    });
+
+    /* 分享：优先系统分享面板，桌面退回复制链接 */
+    row.querySelector('[data-act="share"]').addEventListener('click', function () {
+      var ti = doc.querySelector('.posttitle');
+      var title = (ti ? ti.textContent : doc.title || '').replace(/\s+/g, ' ').trim();
+      var url = location.href.split('#')[0];
+      if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { ptToast('链接已复制'); },
+          function () { ptToast('长按地址栏复制'); });
+        return;
+      }
+      var ta = doc.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
+      doc.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = doc.execCommand('copy'); } catch (err) { ok = false; }
+      doc.body.removeChild(ta);
+      ptToast(ok ? '链接已复制' : '长按地址栏复制');
+    });
+
+    /* 菜单：一小张浮片，站点三条主路 + 明暗切换 */
+    var pop = doc.createElement('div');
+    pop.className = 'pt-menu';
+    pop.innerHTML =
+      '<a href="/">Home<span>首页</span></a>' +
+      '<a href="/archives/">Writing<span>写作</span></a>' +
+      '<a href="/diary/">Diary<span>日记</span></a>' +
+      '<button type="button" data-act="theme"><span class="lb">Theme</span><span>白昼 / 暗黑</span></button>';
+    row.appendChild(pop);
+    var menuBtn = row.querySelector('[data-act="menu"]');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    function closeMenu() {
+      pop.classList.remove('on');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    menuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var on = pop.classList.toggle('on');
+      menuBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    pop.addEventListener('click', function (e) {
+      if (e.target.closest('[data-act="theme"]')) {
+        var sw = doc.querySelector('.pt-theme');
+        if (sw) sw.click();
+        return;
+      }
+      if (e.target.closest('a')) closeMenu();
+      e.stopPropagation();
+    });
+    doc.addEventListener('click', function (e) {
+      if (!row.contains(e.target)) closeMenu();
+    });
+  })();
+
+  function ptToast(msg) {
+    var old = doc.querySelector('.pt-toast');
+    if (old) old.parentNode.removeChild(old);
+    var t = doc.createElement('div');
+    t.className = 'pt-toast';
+    t.textContent = msg;
+    doc.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add('on'); });
+    setTimeout(function () {
+      t.classList.remove('on');
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 320);
+    }, 1500);
+  }
 
   /* 阅读页到此为止，只需顶栏与主题 */
   if (!isList) return;
