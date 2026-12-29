@@ -356,7 +356,6 @@
 
     var wide = window.matchMedia('(min-width:1280px)').matches;
     var custom = doc.body.classList.contains('pt-post-custom');
-    var folded = (!wide || custom);
 
     var ol = doc.createElement('ol');
     var links = [];
@@ -372,37 +371,77 @@
       links.push({ a: a, h: h });
     }
 
-    var aside = doc.createElement('aside');
-    if (!folded) {
+    var aside;
+    if (wide && !custom) {
+      aside = doc.createElement('aside');
       aside.className = 'pt-toc';
       var cap = doc.createElement('div'); cap.className = 't'; cap.textContent = 'Contents';
       aside.appendChild(cap);
       aside.appendChild(ol);
       host.appendChild(aside);
     } else {
-      aside.className = 'pt-toc pt-toc-inline';
-      var btn = doc.createElement('button');
-      btn.className = 'pt-toc-toggle'; btn.type = 'button';
-      btn.setAttribute('aria-expanded', 'false');
-      btn.innerHTML = '<span class="lab">目录</span><span class="cnt">' + hs.length + ' 节</span><span class="arw" aria-hidden="true"></span>';
-      var panel = doc.createElement('div'); panel.className = 'pt-toc-body';
-      panel.appendChild(ol);
-      aside.appendChild(btn); aside.appendChild(panel);
-      btn.addEventListener('click', function () {
-        var open = aside.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      /* 点完章节就收起来，展开的目录在手机上占掉半屏正文 */
-      ol.addEventListener('click', function (e) {
+      /* 窄屏：底栏那颗「目录」往上拉一张底部抽屉。目录本体固定在抽屉里，
+         不参与正文排版，也就不存在跟着页面滚走、点一下跳位的问题 */
+      buildSheet(ol, hs.length);
+    }
+
+    /* 底部目录抽屉：遮罩 + 面板，点章节自动收 */
+    function buildSheet(list, count) {
+      var sheet = doc.createElement('div');
+      sheet.className = 'pt-sheet';
+      sheet.setAttribute('aria-hidden', 'true');
+      sheet.innerHTML =
+        '<div class="pt-sheet-mask" data-close="1"></div>' +
+        '<div class="pt-sheet-panel" role="dialog" aria-modal="true" aria-label="目录">' +
+          '<div class="pt-sheet-grip" aria-hidden="true"><i></i></div>' +
+          '<div class="pt-sheet-head">' +
+            '<span class="t">目录</span><span class="c">' + count + ' 节</span>' +
+            '<button class="pt-sheet-x" type="button" aria-label="关闭目录">' +
+              '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 3.6l8.8 8.8M12.4 3.6L3.6 12.4"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<div class="pt-sheet-body"></div>' +
+        '</div>';
+      sheet.querySelector('.pt-sheet-body').appendChild(list);
+      doc.body.appendChild(sheet);
+
+      var y0 = 0, isOpen = false;
+      function open() {
+        if (isOpen) return;
+        isOpen = true;
+        y0 = window.pageYOffset || doc.documentElement.scrollTop || 0;
+        sheet.classList.add('open');
+        sheet.setAttribute('aria-hidden', 'false');
+        doc.documentElement.classList.add('pt-sheet-on');
+      }
+      function close() {
+        if (!isOpen) return;
+        isOpen = false;
+        sheet.classList.remove('open');
+        sheet.setAttribute('aria-hidden', 'true');
+        doc.documentElement.classList.remove('pt-sheet-on');
+        window.scrollTo(0, y0);
+      }
+      sheet.addEventListener('click', function (e) {
         var t = e.target;
-        if (t && t.closest && t.closest('a')) {
-          aside.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-        }
+        if (t === sheet || (t.closest && (t.closest('[data-close]') || t.closest('.pt-sheet-x')))) { close(); return; }
+        if (t.closest && t.closest('a')) setTimeout(close, 80);
       });
-      var anchor = art.querySelector('.content');
-      if (anchor && anchor.parentNode === art) art.insertBefore(aside, anchor);
-      else art.appendChild(aside);
+      doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+      /* 底栏那颗「目录」换成自己的钮：先剥掉主题自带的内联 onclick，
+         否则它还会去 toggle 页脚里那份老目录 */
+      var old = doc.querySelector('#footer-post #actions-footer #toc a');
+      if (old) {
+        var btn = old.cloneNode(false);
+        btn.removeAttribute('onclick');
+        btn.setAttribute('href', '#');
+        btn.setAttribute('role', 'button');
+        btn.setAttribute('aria-label', '目录');
+        btn.innerHTML = '目录';
+        btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
+        old.parentNode.replaceChild(btn, old);
+      }
     }
 
     /* 用视口上沿当读数线：滚到哪一节，目录就在哪一行点灯 */
