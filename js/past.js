@@ -30,6 +30,59 @@
   /* 换页会重跑本文件，事件只绑一次 */
   if (!doc.__ptThemeBound) { doc.__ptThemeBound = 1; doc.addEventListener('click', onTheme); }
 
+  /* ---- 版本哨兵：站点一更新，仍开着旧版的页面自己刷一次 ----
+     页面记住自己的构建号（<meta name="pt-build">），线上 /version.json 永远是最新一版；
+     两者不一致就带着新构建号重载，既绕开 CDN 上也已缓存的老 HTML，也保证只刷一次不会打转。 */
+  (function () {
+    var meta = doc.querySelector('meta[name="pt-build"]');
+    if (!meta || !window.fetch) return;
+    var mine = meta.getAttribute('content');
+    if (!mine) return;
+
+    var checking = 0, lastCheck = 0, timer = 0;
+
+    function busy() {
+      var el = doc.activeElement;
+      if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return true;
+      if (el && el.isContentEditable) return true;
+      var fields = doc.querySelectorAll('textarea, input[type="text"], input[type="search"], input:not([type])');
+      for (var i = 0; i < fields.length; i++) if (fields[i].value) return true;
+      return false;
+    }
+
+    function reload(id) {
+      try {
+        if (sessionStorage.getItem('pt-reload') === id) return; /* 这一版已经刷过了 */
+        sessionStorage.setItem('pt-reload', id);
+      } catch (e) {}
+      var u = new URL(location.href);
+      u.searchParams.set('_r', id);
+      location.replace(u.toString());
+    }
+
+    function check() {
+      if (checking) return;
+      lastCheck = Date.now();
+      checking = 1;
+      fetch('/version.json?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          checking = 0;
+          if (!j || !j.id || j.id === mine) return;
+          if (busy()) return; /* 正在写评论/留言：别把字冲掉，等下次 */
+          reload(j.id);
+        })
+        .catch(function () { checking = 0; });
+    }
+
+    /* 首屏稳定后再查，别跟首屏字体与图片抢带宽 */
+    timer = setTimeout(check, 1600);
+    doc.addEventListener('visibilitychange', function () { if (!doc.hidden) check(); });
+    window.addEventListener('focus', check);
+    doc.addEventListener('pt:theme', check);
+    setInterval(check, 600000);
+  })();
+
   /* ---- 2. 全站接管：列表页与阅读页共用顶栏 ---- */
   if (doc.querySelector('.n-wrap')) doc.body.classList.add('pt-notice');
   var isList = !!doc.querySelector('#writing, .diary-list, .post-list');
