@@ -414,73 +414,9 @@
       aside.appendChild(ol);
       host.appendChild(aside);
     } else {
-      /* 窄屏：底栏那颗「目录」往上拉一张底部抽屉。目录本体固定在抽屉里，
+      /* 窄屏：篇头那行「目录」往上拉一张底部抽屉。目录本体固定在抽屉里，
          不参与正文排版，也就不存在跟着页面滚走、点一下跳位的问题 */
-      buildSheet(ol, hs.length);
-    }
-
-    /* 底部目录抽屉：遮罩 + 面板，点章节自动收 */
-    function buildSheet(list, count) {
-      var sheet = doc.createElement('div');
-      sheet.className = 'pt-sheet';
-      sheet.setAttribute('aria-hidden', 'true');
-      sheet.innerHTML =
-        '<div class="pt-sheet-mask" data-close="1"></div>' +
-        '<div class="pt-sheet-panel" role="dialog" aria-modal="true" aria-label="目录">' +
-          '<div class="pt-sheet-grip" aria-hidden="true"><i></i></div>' +
-          '<div class="pt-sheet-head">' +
-            '<span class="t">目录</span><span class="c">' + count + ' 节</span>' +
-            '<button class="pt-sheet-x" type="button" aria-label="关闭目录">' +
-              '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 3.6l8.8 8.8M12.4 3.6L3.6 12.4"/></svg>' +
-            '</button>' +
-          '</div>' +
-          '<div class="pt-sheet-body"></div>' +
-        '</div>';
-      sheet.querySelector('.pt-sheet-body').appendChild(list);
-      doc.body.appendChild(sheet);
-
-      var y0 = 0, isOpen = false;
-      function open() {
-        if (isOpen) return;
-        isOpen = true;
-        y0 = window.pageYOffset || doc.documentElement.scrollTop || 0;
-        sheet.classList.add('open');
-        sheet.setAttribute('aria-hidden', 'false');
-        doc.documentElement.classList.add('pt-sheet-on');
-      }
-      function close(restore) {
-        if (!isOpen) return;
-        isOpen = false;
-        sheet.classList.remove('open');
-        sheet.setAttribute('aria-hidden', 'true');
-        doc.documentElement.classList.remove('pt-sheet-on');
-        /* 点章节跳走时不能再把页面拽回打开抽屉前的原位，否则刚跳过去就被拉回来 */
-        if (restore !== false) window.scrollTo(0, y0);
-      }
-      function jumpTo(target) {
-        if (!target) return;
-        close(false);
-        var bar = doc.querySelector('.pt-bar');
-        var off = (bar ? bar.offsetHeight : 0) + 22;
-        var y = target.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
-        window.scrollTo(0, Math.max(0, y));
-        if (history.replaceState) history.replaceState(null, '', '#' + target.id);
-      }
-      sheet.addEventListener('click', function (e) {
-        var t = e.target;
-        if (!t.closest) return;
-        if (t === sheet || t.closest('[data-close]') || t.closest('.pt-sheet-x')) { close(); return; }
-        var link = t.closest('a[href^="#"]');
-        if (link) {
-          e.preventDefault();
-          var id = (link.getAttribute('href') || '').replace(/^#/, '');
-          jumpTo(id ? doc.getElementById(id) : null);
-        }
-      });
-      doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-
-      /* 抽屉的开关交给文章开头那行工具条（固定底栏已经拆掉） */
-      doc.body.__ptSheet = { open: open, close: close, count: count };
+      ptSheet(ol, links.length, '节');
     }
 
     /* 用视口上沿当读数线：滚到哪一节，目录就在哪一行点灯 */
@@ -497,30 +433,97 @@
     }
   })();
 
-  /* ---- 3.7 文章开头一行工具条：目录 / 分享 / 菜单 ----
+  /* ---- 3.7 篇头一行工具条：目录 / 分享 / 菜单 ----
      原来这三个功能是一条吸在屏幕底部的固定栏，滚动时一直压着正文。
-     现在收成一行，钉在篇头（标题与元信息之下、正文之上），只在窄屏出现，
-     宽屏右侧本来就常驻一栏目录 */
+     现在收成一行，钉在开头（文章的标题元信息之下、首页字标之下），
+     文章页只在窄屏出现（宽屏右侧常驻一栏目录），首页始终给这一行 */
   if (!isList && !isDiarySingle) (function buildTools() {
     var art = doc.querySelector('.content.index > article.post');
     if (!art) return;
     var head = art.querySelector('header');
+    var row = ptToolsRow('文章工具');
+    if (head && head.parentNode) head.parentNode.insertBefore(row, head.nextSibling);
+    else art.insertBefore(row, art.firstChild);
+    if (!doc.body.__ptSheet) row.querySelector('[data-act="toc"]').style.display = 'none';
+  })();
+
+  /* 底部抽屉：正文目录和首页分区共用同一套 */
+  function ptSheet(list, count, unit) {
+    var sheet = doc.createElement('div');
+    sheet.className = 'pt-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+    sheet.innerHTML =
+      '<div class="pt-sheet-mask" data-close="1"></div>' +
+      '<div class="pt-sheet-panel" role="dialog" aria-modal="true" aria-label="目录">' +
+        '<div class="pt-sheet-grip" aria-hidden="true"><i></i></div>' +
+        '<div class="pt-sheet-head">' +
+          '<span class="t">目录</span><span class="c">' + count + ' ' + (unit || '节') + '</span>' +
+          '<button class="pt-sheet-x" type="button" aria-label="关闭目录">' +
+            '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 3.6l8.8 8.8M12.4 3.6L3.6 12.4"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="pt-sheet-body"></div>' +
+      '</div>';
+    sheet.querySelector('.pt-sheet-body').appendChild(list);
+    doc.body.appendChild(sheet);
+
+    var y0 = 0, isOpen = false;
+    function open() {
+      if (isOpen) return;
+      isOpen = true;
+      y0 = window.pageYOffset || doc.documentElement.scrollTop || 0;
+      sheet.classList.add('open');
+      sheet.setAttribute('aria-hidden', 'false');
+      doc.documentElement.classList.add('pt-sheet-on');
+    }
+    function close(restore) {
+      if (!isOpen) return;
+      isOpen = false;
+      sheet.classList.remove('open');
+      sheet.setAttribute('aria-hidden', 'true');
+      doc.documentElement.classList.remove('pt-sheet-on');
+      if (restore !== false) window.scrollTo(0, y0);
+    }
+    function jumpTo(target) {
+      if (!target) return;
+      close(false);
+      var bar = doc.querySelector('.pt-bar');
+      var off = (bar ? bar.offsetHeight : 0) + 22;
+      var y = target.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
+      window.scrollTo(0, Math.max(0, y));
+      if (history.replaceState) history.replaceState(null, '', '#' + target.id);
+    }
+    sheet.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+      if (t === sheet || t.closest('[data-close]') || t.closest('.pt-sheet-x')) { close(); return; }
+      var link = t.closest('a[href^="#"]');
+      if (link) {
+        e.preventDefault();
+        var id = (link.getAttribute('href') || '').replace(/^#/, '');
+        jumpTo(id ? doc.getElementById(id) : null);
+      }
+    });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    doc.body.__ptSheet = { open: open, close: close, count: count };
+    return doc.body.__ptSheet;
+  }
+
+  /* 一行三钮 + 分享 + 菜单浮片；首页和文章页共用 */
+  function ptToolsRow(label) {
     var row = doc.createElement('div');
     row.className = 'pt-tools';
     row.setAttribute('role', 'toolbar');
-    row.setAttribute('aria-label', '文章工具');
+    row.setAttribute('aria-label', label || '工具');
     row.innerHTML =
       '<button type="button" class="pt-tool" data-act="toc">目录</button>' +
       '<button type="button" class="pt-tool" data-act="share">分享</button>' +
       '<button type="button" class="pt-tool" data-act="menu">菜单</button>';
-    if (head && head.parentNode) head.parentNode.insertBefore(row, head.nextSibling);
-    else art.insertBefore(row, art.firstChild);
 
-    var sheetApi = doc.body.__ptSheet;
-    var tocBtn = row.querySelector('[data-act="toc"]');
-    if (!sheetApi) tocBtn.style.display = 'none';
-    tocBtn.addEventListener('click', function (e) {
+    row.querySelector('[data-act="toc"]').addEventListener('click', function (e) {
       e.preventDefault();
+      row.querySelector('.pt-menu').classList.remove('on');
+      row.querySelector('[data-act="menu"]').setAttribute('aria-expanded', 'false');
       if (doc.body.__ptSheet) doc.body.__ptSheet.open();
     });
 
@@ -578,7 +581,8 @@
     doc.addEventListener('click', function (e) {
       if (!row.contains(e.target)) closeMenu();
     });
-  })();
+    return row;
+  }
 
   function ptToast(msg) {
     var old = doc.querySelector('.pt-toast');

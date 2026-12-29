@@ -1081,27 +1081,45 @@ html.pt-sheet-on body{overflow:hidden;}
 /* 主题那条吸底工具栏整条退役：三个功能已经收成文章开头的一行 */
 #footer-post-container{display:none!important;}
 body.pt-post{padding-bottom:0!important;}
-/* ---------- 文章开头一行工具条：目录 / 分享 / 菜单 ---------- */
+/* ---------- 篇头一行工具条：目录 / 分享 / 菜单 ----------
+   不用框、不用下划线、不用按钮底板：三个词靠字距与发丝分隔线站成一行小注，
+   左对齐压在元信息下面，跟标题、正文共用同一条左边界 */
 .pt-tools{
-  position:relative; display:flex; align-items:center; gap:0;
-  margin:26px 0 0; padding:0 0 1px;
-  border-bottom:1px solid var(--pt-rule-soft);
+  position:relative; display:flex; justify-content:flex-start; align-items:center;
+  gap:0; margin:15px 0 0; padding:0;
 }
+/* 这一行接管了原本正文顶部的留白，省掉那块空洞 */
+body.pt-post .pt-tools + .content{margin-top:20px!important; padding-top:6px!important;}
+/* 篇头整块压在一条中轴上：大标题、小字、工具行一起居中，正文仍旧左对齐 */
+body.pt-post .post > header,
+body.pt-post-custom .post > header{text-align:center!important;}
+body.pt-post .post > header .meta,
+body.pt-post-custom .post > header .meta{justify-content:center!important;}
+body.pt-post .post > header .posttitle,
+body.pt-post-custom .post > header .posttitle,
+body.pt-post .post > header h1,
+body.pt-post-custom .post > header h1{text-align:center!important;}
+body.pt-post .pt-tools,
+body.pt-post-custom .pt-tools{justify-content:center!important;}
 .pt-tool{
   appearance:none; background:none!important; border:0!important; box-shadow:none!important;
-  padding:9px 16px; cursor:pointer;
-  font-family:var(--pt-mono); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--pt-ink-3); transition:color .18s;
+  padding:5px 0; margin:0; cursor:pointer;
+  font-family:var(--pt-mono); font-size:9.5px; letter-spacing:.26em; line-height:1;
+  text-transform:uppercase; color:var(--pt-ink-3);
+  transition:color .18s ease, letter-spacing .3s cubic-bezier(.33,0,.2,1);
 }
-.pt-tool:first-child{padding-left:0;}
-.pt-tool + .pt-tool{border-left:1px solid var(--pt-rule-soft)!important;}
-.pt-tool:hover,.pt-tool:active{color:var(--pt-accent);}
-/* 菜单浮片：贴在这行下面，纸一色，一道发丝线压住 */
+.pt-tool + .pt-tool{position:relative; margin-left:15px;}
+.pt-tool + .pt-tool::before{
+  content:""; position:absolute; left:-8px; top:50%; width:1px; height:8px;
+  transform:translateY(-50%); background:var(--pt-rule);
+}
+.pt-tool:hover,.pt-tool:active{color:var(--pt-accent); letter-spacing:.3em;}
+/* 菜单浮片：居中掉在这行下面 */
 .pt-menu{
-  position:absolute; left:0; top:calc(100% + 8px); z-index:60;
-  display:none; flex-direction:column; min-width:186px; padding:6px 0;
+  position:absolute; left:50%; transform:translateX(-50%); top:calc(100% + 6px); z-index:60;
+  display:none; flex-direction:column; min-width:186px; padding:5px 0;
   background:var(--pt-paper); border:1px solid var(--pt-rule);
-  box-shadow:0 18px 44px rgba(20,18,14,.18);
+  box-shadow:0 16px 40px rgba(20,18,14,.16);
 }
 .pt-menu.on{display:flex;}
 .pt-menu a,.pt-menu button{
