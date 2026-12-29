@@ -1541,15 +1541,37 @@ body.pt-post .post .meta .pt-mstats{white-space:nowrap!important;}
   margin:0 .5em;
   opacity:.42;
 }
+/* 自带设计稿的文章（body.pt-post-custom）里 .postdate / .article-tag 是 div，
+   块级默认会把 作者 / 日期 / 字数·时长·阅读 / 标签 竖成三四行；这里一并收成横排一行 */
+body.pt-post-custom .post > header .meta{
+  display:flex!important; flex-wrap:nowrap!important; align-items:baseline!important;
+  column-gap:10px;
+}
+body.pt-post-custom .post > header .meta > *{flex:0 0 auto;}
+body.pt-post-custom .post > header .meta .author,
+body.pt-post-custom .post > header .meta .postdate,
+body.pt-post-custom .post > header .meta .pt-mstats,
+body.pt-post-custom .post > header .meta .article-tag{
+  display:inline-flex!important; align-items:baseline; margin:0!important;
+  white-space:nowrap!important; overflow:visible;
+}
+body.pt-post-custom .post > header .meta .postdate time{display:inline!important;}
+body.pt-post-custom .post > header .meta .article-tag i{opacity:.42; margin-right:.4em;}
+
 @media (max-width:560px){
-  body.pt-post .post .meta{letter-spacing:.08em!important;}
+  body.pt-post .post .meta,
+  body.pt-post-custom .post > header .meta{letter-spacing:.08em!important;}
   .post .meta .pt-mstats{margin-left:4px;letter-spacing:.04em;}
+  body.pt-post-custom .post > header .meta .pt-mstats{margin-left:0!important;}
   .post .meta .pt-mstats b{letter-spacing:.02em!important;}
   .post .meta .pt-mstats i{margin:0 .3em;}
 }
 @media (max-width:380px){
   body.pt-post .post .meta *{font-size:10px!important;}
+  body.pt-post-custom .post > header .meta{column-gap:8px;}
+  body.pt-post-custom .post > header .meta *{font-size:10px!important;}
   .post .meta .pt-mstats{margin-left:3px;letter-spacing:0;}
+  body.pt-post-custom .post > header .meta .pt-mstats{margin-left:0!important;}
   .post .meta .pt-mstats i{margin:0 .24em;}
 }
 
