@@ -8,7 +8,49 @@
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
-  <meta name="pt-build" content="1798533103236">
+  <meta name="pt-build" content="1798534182833">
+  <!-- 首帧底色：样式还没到手的那几十毫秒里，别先甩出一张白纸蓝字的原始页面 -->
+  <script>
+  (function(){
+    var d=document.documentElement;
+    d.classList.add('pt-boot');
+    var t0=Date.now(), off=false;
+    function unlock(){ if(off)return; off=true; d.classList.remove('pt-boot'); }
+    function reveal(){ unlock(); }
+    function stylesReady(){
+      var ls=document.querySelectorAll('link[rel="stylesheet"]');
+      if(!ls.length) return false;   /* 还没解析到样式表，别急着撤 */
+      for(var i=0;i<ls.length;i++){ if(!ls[i].sheet) return false; }
+      return true;
+    }
+    /* 每 60ms 看一眼样式表是否全到位；到位就撤，慢网最多压到 3.5s，7s 再兜一层 */
+    var iv=setInterval(function(){
+      if(stylesReady()){ clearInterval(iv); reveal(); }
+      else if(Date.now()-t0>3500){ clearInterval(iv); reveal(); }
+    },60);
+    document.addEventListener('DOMContentLoaded', function(){ if(stylesReady()){ clearInterval(iv); reveal(); } });
+    setTimeout(function(){ clearInterval(iv); reveal(); }, 7000);
+  })();
+  </script>
+  <style>
+    html.pt-boot{background:#f7f5f0;color:#1a1916}
+    html.pt-boot[data-theme="dark"]{background:#12110f;color:#eae6dc}
+    /* 只摁住正文，留一个不带样式的字标当占位 */
+    html.pt-boot body>*:not(#pt-bootmark){visibility:hidden!important}
+    html.pt-boot a{color:inherit;text-decoration:none}
+    #pt-bootmark{
+      display:none;
+      position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+      font:600 19px/1 ui-serif,Georgia,"Times New Roman",serif;letter-spacing:.06em;
+      color:rgba(26,25,22,.5);
+    }
+    html.pt-boot #pt-bootmark{display:block}
+    html.pt-boot[data-theme="dark"] #pt-bootmark{color:rgba(234,230,220,.5)}
+    @media (prefers-color-scheme: dark){
+      html.pt-boot:not([data-theme="light"]){background:#12110f}
+      html.pt-boot:not([data-theme="light"]) #pt-bootmark{color:rgba(234,230,220,.5)}
+    }
+  </style>
   <link rel="dns-prefetch" href="//aka.doubaocdn.com">
   <meta name="description" content="十月九日，晚上十点 我僵直地躺在床上。 心情烦闷。  窗帘外的宿舍如同战场一般回荡着疯狗一般的嘶吼声。  我睡眠极浅，有着严重的睡眠焦虑。 前一晚就已经被吵的没有睡好，我已经在崩溃的边缘。  我没有说话，没有抱怨。 是我睡得太早，是我活该，没有任何可以抱怨的资格。  我戴上耳机，打开降噪模式。打开睡前故事搜索结果的第一个。 手机放在一旁，闭上眼，一动不动，盼望着快点死去。 我本以为我应该听着听">
 <meta property="og:type" content="website">
@@ -51,7 +93,7 @@
 
 
   
-<link rel="stylesheet" href="/css/base.css?v=1798533103235">
+<link rel="stylesheet" href="/css/base.css?v=1798534182833">
 
   <!-- rss -->
   
@@ -130,6 +172,7 @@
 
 </head>
 <body>
+    <div id="pt-bootmark" aria-hidden="true">PasT.</div>
     <noscript><img src="/c/px.gif" width="1" height="1" alt="" style="position:absolute;left:-9999px;top:-9999px;opacity:0"></noscript>
     <div id="pt-splash" aria-hidden="true">
       <div class="sp-mark"><span class="sp-P">P</span><span class="sp-as">as</span><span class="sp-T">T</span><span class="sp-dot">.</span></div>
@@ -274,11 +317,13 @@
     
     <script src="/js/past.js?v=14" data-pt-skin="1" defer></script>
     <script src="/js/past-continuity.js?v=20" defer></script>
-    <script src="/js/past-img.js?v=10" defer></script>
+    <script src="/js/past-img.js?v=11" defer></script>
 <script src="/js/pt-secret.js?v=4" defer></script>
 <script src="/js/pt-cmt.js?v=10" defer></script>
 </body>
 </html>
+
+
 
 
 

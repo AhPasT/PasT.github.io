@@ -73,22 +73,20 @@
       tip.style.top = '50%';
       return;
     }
-    var vw = window.innerWidth || 400;
     var vh = window.innerHeight || 800;
 
     /* 媒体还没撑开（video 在 metadata 之前可能只有 2×2）：那时以它为准会把字推到框外，
-       改成以盒子为准，字才落在人看见的那块纸面上 */
+       改成以盒子为准，字才落在人看见的那块纸面上。
+       坐标一进页面就写死，之后滚到天边也不动 —— 跟着“可见区域”对位会让那行字上下跑。 */
     var tiny = hr.width < 40 || hr.height < 40;
     var base = tiny ? br : hr;
 
     var x = base.left + base.width / 2;
     var y = base.top + base.height / 2;
-    var top = Math.max(base.top, 0);
-    var bot = Math.min(base.bottom, vh);
-    if (bot - top > 60) y = (top + bot) / 2;
-    var lf = Math.max(base.left, 0);
-    var rt = Math.min(base.right, vw);
-    if (rt - lf > 60) x = (lf + rt) / 2;
+
+    /* 一整格相片比屏幕还高时，字放中间就落到屏外，人只看见空框：
+       压到这块的上三分之一处，位置仍然是死的，不随滚动移动。 */
+    if (base.height > vh * 1.15) y = base.top + Math.min(base.height / 2, vh * 0.38);
 
     tip.style.left = (x - br.left - (box.clientLeft || 0)) + 'px';
     tip.style.top = (y - br.top - (box.clientTop || 0)) + 'px';
@@ -103,21 +101,6 @@
   }
   window.addEventListener('resize', recenter, { passive: true });
   window.addEventListener('orientationchange', recenter, { passive: true });
-
-  /* 滚动时可见区域变了，小字要跟着挪，别跑到屏外去 */
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (!TIPS.length || ticking) return;
-    ticking = true;
-    (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () {
-      ticking = false;
-      recenter();
-    });
-  }, { passive: true });
-
-  /* 站点有阅读进度恢复、进场位移、懒加载重排，滚动事件不一定全收得到：
-     只要还有小字挂着，就低频对一次账，谁都别想把它挪到框外。 */
-  setInterval(function () { if (TIPS.length) recenter(); }, 400);
 
   /* 盒子会自己长个子：封面一到、比例一钉、min-height 一生效，几何中心就换了位置。
      不跟着改，小字就会“错位”到框外去 —— 所以盯住媒体和盒子，尺寸一变就重新对准。 */
@@ -349,12 +332,37 @@
     }
 
     v.addEventListener('loadeddata', function () { if (v.videoWidth > 0) frameOk = true; check(); });
+    v.addEventListener('canplay', function () { if (v.videoWidth > 0) frameOk = true; check(); });
+    v.addEventListener('playing', function () { if (v.videoWidth > 0) frameOk = true; check(); });
     v.addEventListener('error', function () { if (!settled) { settled = true; fail(v, box); } });
+
+    /* 自动播放的视频自己推一把：手机端 border 里被拦了自动播放时，
+       光等首帧会永远等不到，占位就一直挂着“视频加载中”，人还得点一下才动。 */
+    function kick() {
+      if (settled || !autoplay || v.readyState >= 2) return;
+      try {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+    setTimeout(kick, 900);
+    setTimeout(kick, 2200);
 
     check();
 
-    /* 二十秒还没凑齐：小字先改口说清楚在等，但别把没尺寸的空壳放出来；
-       真等不到（四十秒）才认命放出来，免得整块永远空着。 */
+    /* 自动播放被系统拦下（省电模式 / 后台标签 / 数据保护）：
+       只要尺寸和封面都已就绪，就别再卡着占位，四点五秒放出来，
+       让人看见封面和控制条自己点一下；尺寸都没到就继续等，露个空壳更难看。 */
+    if (autoplay) {
+      setTimeout(function () {
+        if (settled || !frameOk) return;
+        settled = true;
+        finish(v, box);
+        try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }, 4500);
+    }
+
+    /* 其余情况：小字先改口说清楚在等；二十秒后还没齐就认命放出来，别整块永远空着 */
     setTimeout(function () {
       if (settled) return;
       var t = box.querySelector('.pt-iph-tip');
