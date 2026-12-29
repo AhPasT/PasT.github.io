@@ -76,15 +76,18 @@
     var vw = window.innerWidth || 400;
     var vh = window.innerHeight || 800;
 
-    /* 大字块（一整格相片）比屏幕还高：取“看得见的那一段”的正中，
-       不然小字会停在屏外，人只看见一个空框不知道该等什么。 */
-    var x = hr.left + hr.width / 2;
-    var y = hr.top + hr.height / 2;
-    var top = Math.max(hr.top, 0);
-    var bot = Math.min(hr.bottom, vh);
+    /* 媒体还没撑开（video 在 metadata 之前可能只有 2×2）：那时以它为准会把字推到框外，
+       改成以盒子为准，字才落在人看见的那块纸面上 */
+    var tiny = hr.width < 40 || hr.height < 40;
+    var base = tiny ? br : hr;
+
+    var x = base.left + base.width / 2;
+    var y = base.top + base.height / 2;
+    var top = Math.max(base.top, 0);
+    var bot = Math.min(base.bottom, vh);
     if (bot - top > 60) y = (top + bot) / 2;
-    var lf = Math.max(hr.left, 0);
-    var rt = Math.min(hr.right, vw);
+    var lf = Math.max(base.left, 0);
+    var rt = Math.min(base.right, vw);
     if (rt - lf > 60) x = (lf + rt) / 2;
 
     tip.style.left = (x - br.left - (box.clientLeft || 0)) + 'px';
@@ -111,6 +114,10 @@
       recenter();
     });
   }, { passive: true });
+
+  /* 站点有阅读进度恢复、进场位移、懒加载重排，滚动事件不一定全收得到：
+     只要还有小字挂着，就低频对一次账，谁都别想把它挪到框外。 */
+  setInterval(function () { if (TIPS.length) recenter(); }, 400);
 
   /* 盒子会自己长个子：封面一到、比例一钉、min-height 一生效，几何中心就换了位置。
      不跟着改，小字就会“错位”到框外去 —— 所以盯住媒体和盒子，尺寸一变就重新对准。 */
@@ -160,6 +167,7 @@
   function finish(el, box) {
     if (!box) return;
     if (el.style) el.style.aspectRatio = '';
+    if (box.style && box.style.minHeight) box.style.minHeight = '';
     var tip = dropTip(box);
     if (tip) {
       tip.style.pointerEvents = 'none';
@@ -305,7 +313,7 @@
 
     var autoplay = v.hasAttribute('autoplay') || v.autoplay === true;
     var posterOk = !poster;
-    var frameOk = v.readyState >= 2;
+    var frameOk = v.videoWidth > 0;
     var settled = false;
 
     box.classList.add('pt-iph');
@@ -313,16 +321,22 @@
 
     function check() {
       if (settled) return;
-      if (posterOk && (!autoplay || frameOk)) { settled = true; finish(v, box); }
+      /* 尺寸到手之前不放出来：否则 video 还是 300×150（甚至 2×2）的空壳，露出来更难看 */
+      if (posterOk && frameOk && (!autoplay || v.readyState >= 2)) { settled = true; finish(v, box); }
     }
 
     if (poster) {
       var probe = new Image();
       probe.onload = function () {
-        /* 竖屏视频在读到 metadata 之前是 300×150 的默认框：用封面尺寸先把版面钉住 */
-        if (probe.naturalWidth > 1 && probe.naturalHeight > 1 && !v.videoWidth) {
-          v.style.aspectRatio = probe.naturalWidth + ' / ' + probe.naturalHeight;
-          recenter();
+        /* 按封面的比例先把这块占住：既不让竖屏视频等到 300×150 才跳，
+           也不让加载提示落在一个跟最终版面不一样的框里。 */
+        if (probe.naturalWidth > 1 && probe.naturalHeight > 1) {
+          var bw = box.clientWidth || 360;
+          var h = bw * probe.naturalHeight / probe.naturalWidth;
+          if (probe.naturalHeight > probe.naturalWidth) {
+            h = Math.min(h, (window.innerHeight || 800) * 0.78);
+          }
+          if (h > 60) { box.style.minHeight = Math.round(h) + 'px'; recenter(); }
         }
         posterOk = true; check();
       };
@@ -331,21 +345,25 @@
     } else {
       /* 没封面的：至少等 metadata 到手，尺寸和控件才站得住 */
       posterOk = v.readyState >= 1;
-      v.addEventListener('loadedmetadata', function () { posterOk = true; recenter(); check(); });
+      v.addEventListener('loadedmetadata', function () { posterOk = true; frameOk = v.videoWidth > 0; recenter(); check(); });
     }
 
-    v.addEventListener('loadeddata', function () { frameOk = true; check(); });
+    v.addEventListener('loadeddata', function () { if (v.videoWidth > 0) frameOk = true; check(); });
     v.addEventListener('error', function () { if (!settled) { settled = true; fail(v, box); } });
 
     check();
 
-    /* 二十秒还没凑齐：别再让整块空着，先放出来，小字改口 */
+    /* 二十秒还没凑齐：小字先改口说清楚在等，但别把没尺寸的空壳放出来；
+       真等不到（四十秒）才认命放出来，免得整块永远空着。 */
     setTimeout(function () {
       if (settled) return;
-      settled = true;
       var t = box.querySelector('.pt-iph-tip');
       if (t) t.innerHTML = '<i></i>' + SLOW;
-      finish(v, box);
+      setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        finish(v, box);
+      }, 20000);
     }, 20000);
   }
 
