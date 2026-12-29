@@ -39,7 +39,7 @@
     var mine = meta.getAttribute('content');
     if (!mine) return;
 
-    var checking = 0, lastCheck = 0, timer = 0;
+    var checking = 0;
 
     function busy() {
       var el = doc.activeElement;
@@ -60,9 +60,20 @@
       location.replace(u.toString());
     }
 
+    /* 先探一探新版的 HTML 到底下发了没有：CDN 上老 HTML 还有残影时别白刷一遍让人干等 */
+    function probeThenReload(id) {
+      fetch('/?_pt=' + encodeURIComponent(id), { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          var m = t.match(/name="pt-build"\s+content="([^"]+)"/);
+          if (m && m[1] === id) reload(id);
+          else setTimeout(check, 60000); /* 新 HTML 还没到边缘：一分钟后再看 */
+        })
+        .catch(function () { setTimeout(check, 60000); });
+    }
+
     function check() {
       if (checking) return;
-      lastCheck = Date.now();
       checking = 1;
       fetch('/version.json?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -71,13 +82,13 @@
           if (!j || !j.id || j.id === mine) return;
           if (busy()) return; /* 正在写评论/留言：别把字冲掉，等下次 */
           if ((window.scrollY || 0) > 60) return; /* 正在读长文：别把人从半篇里拽走，回到顶部或切回来再刷 */
-          reload(j.id);
+          probeThenReload(j.id);
         })
         .catch(function () { checking = 0; });
     }
 
     /* 首屏稳定后再查，别跟首屏字体与图片抢带宽 */
-    timer = setTimeout(check, 1600);
+    setTimeout(check, 1600);
     doc.addEventListener('visibilitychange', function () { if (!doc.hidden) check(); });
     window.addEventListener('focus', check);
     doc.addEventListener('pt:theme', check);
