@@ -983,6 +983,42 @@ body.pt-skin #valine-comment .vbtn{border-radius:2px;}
 
 /* ---------- 阅读页右侧目录：只在大屏出现，小屏整块不渲染 ---------- */
 .pt-toc{display:none;}
+/* 窄屏 / 自带设计稿的篇目：目录收成标题下一行，点开才铺开，不往正文末尾甩 */
+.pt-toc-inline{
+  display:block; margin:16px 0 2px; padding:0;
+  border-top:1px solid var(--pt-rule); border-bottom:1px solid var(--pt-rule);
+}
+.pt-toc-inline .pt-toc-toggle{
+  display:flex; align-items:center; gap:9px; width:100%;
+  background:none!important; border:0!important; padding:13px 2px!important; margin:0;
+  cursor:pointer; text-align:left;
+  font-family:var(--pt-mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--pt-ink-3);
+}
+.pt-toc-inline .pt-toc-toggle .cnt{
+  margin-left:auto; font-family:var(--pt-sans); font-size:11px; letter-spacing:.04em;
+  color:var(--pt-ink-3);
+}
+.pt-toc-inline .pt-toc-toggle .arw{
+  width:7px; height:7px; margin-top:-3px; flex:none;
+  border-right:1.4px solid var(--pt-ink-3); border-bottom:1.4px solid var(--pt-ink-3);
+  transform:rotate(45deg); transition:transform .22s cubic-bezier(.33,0,.2,1),margin .22s;
+}
+.pt-toc-inline.open .pt-toc-toggle .arw{transform:rotate(-135deg); margin-top:3px;}
+.pt-toc-inline .pt-toc-body{display:none; padding:0 0 10px;}
+.pt-toc-inline.open .pt-toc-body{display:block;}
+.pt-toc-inline ol{list-style:none!important; margin:0!important; padding:0!important; border:0!important; background:none!important;}
+.pt-toc-inline li{margin:0!important; padding:0!important; list-style:none!important; background:none!important;}
+.pt-toc-inline a{
+  display:block; padding:8px 0 8px 12px;
+  border-left:2px solid transparent;
+  font-family:var(--pt-sans); font-size:14px; line-height:1.5;
+  color:var(--pt-ink-2); text-decoration:none!important; background:none!important;
+}
+.pt-toc-inline li.lv3 a{padding-left:24px; font-size:12.5px; color:var(--pt-ink-3);}
+.pt-toc-inline a.on{color:var(--pt-accent)!important; border-left-color:var(--pt-accent);}
+/* 老模板那套底部目录折叠：留着就会在页脚甩出一整份目录，直接废掉 */
+#toc-footer,#footer-post #toc{display:none!important;}
 @media (min-width:1280px){
   body.pt-skin.pt-post:not(.pt-diary-single) .content.index{
     display:grid!important;
@@ -990,7 +1026,7 @@ body.pt-skin #valine-comment .vbtn{border-radius:2px;}
     column-gap:clamp(48px,5vw,110px); justify-content:start; align-items:start;
   }
   body.pt-skin.pt-post:not(.pt-diary-single) .content.index > *{grid-column:1;}
-  body.pt-skin .pt-toc{
+  body.pt-skin .pt-toc:not(.pt-toc-inline){
     grid-column:2!important; grid-row:1; display:block;
     position:sticky; top:108px; align-self:start;
     font-family:var(--pt-sans); font-size:12px; line-height:1.55;
@@ -1217,7 +1253,7 @@ body.pt-404 .content.index > .post > .content{max-width:34rem!important; margin:
    所以 1) 不再生成右侧自动目录（会掉到文末变成一堵清单）
         2) 外层容器收回标准版心，让它的中轴与顶栏一致
    ============================================================ */
-body.pt-skin.pt-post-custom .pt-toc{display:none!important;}
+body.pt-skin.pt-post-custom .pt-toc:not(.pt-toc-inline){display:none!important;}
 body.pt-skin.pt-post-custom .content.index{
   max-width:var(--pt-max)!important;
   margin-left:auto!important; margin-right:auto!important;

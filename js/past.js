@@ -338,7 +338,9 @@
     }
   })();
 
-  /* ---- 3.6 阅读页：右侧目录（只在够宽的屏上显示，窄屏由 CSS 收掉） ---- */
+  /* ---- 3.6 阅读页目录：宽屏常驻右侧；窄屏和自带设计稿的篇目收成标题下方一行 ----
+     两种落位都贴着标题走。目录绝不能追加到 .content.index 末尾——那里是页面底部，
+     没人会滚到底下找章节 */
   if (!isList && !isDiarySingle) (function buildToc() {
     var art = doc.querySelector('.content.index > article.post');
     var body = art && art.querySelector('.content');
@@ -349,11 +351,13 @@
     if (hs.length < 2) return;
     var host = doc.querySelector('.content.index');
     if (!host) return;
+    /* 自带设计稿的篇目里已经有手写目录卡（.lsj-toc 那种），别再叠一份自动目录 */
+    if (body.querySelector('.lsj-toc')) return;
 
-    var aside = doc.createElement('aside');
-    aside.className = 'pt-toc';
-    var cap = doc.createElement('div'); cap.className = 't'; cap.textContent = 'Contents';
-    aside.appendChild(cap);
+    var wide = window.matchMedia('(min-width:1280px)').matches;
+    var custom = doc.body.classList.contains('pt-post-custom');
+    var folded = (!wide || custom);
+
     var ol = doc.createElement('ol');
     var links = [];
     for (var i = 0; i < hs.length; i++) {
@@ -367,8 +371,39 @@
       li.appendChild(a); ol.appendChild(li);
       links.push({ a: a, h: h });
     }
-    aside.appendChild(ol);
-    host.appendChild(aside);
+
+    var aside = doc.createElement('aside');
+    if (!folded) {
+      aside.className = 'pt-toc';
+      var cap = doc.createElement('div'); cap.className = 't'; cap.textContent = 'Contents';
+      aside.appendChild(cap);
+      aside.appendChild(ol);
+      host.appendChild(aside);
+    } else {
+      aside.className = 'pt-toc pt-toc-inline';
+      var btn = doc.createElement('button');
+      btn.className = 'pt-toc-toggle'; btn.type = 'button';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<span class="lab">目录</span><span class="cnt">' + hs.length + ' 节</span><span class="arw" aria-hidden="true"></span>';
+      var panel = doc.createElement('div'); panel.className = 'pt-toc-body';
+      panel.appendChild(ol);
+      aside.appendChild(btn); aside.appendChild(panel);
+      btn.addEventListener('click', function () {
+        var open = aside.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      /* 点完章节就收起来，展开的目录在手机上占掉半屏正文 */
+      ol.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.closest && t.closest('a')) {
+          aside.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      var anchor = art.querySelector('.content');
+      if (anchor && anchor.parentNode === art) art.insertBefore(aside, anchor);
+      else art.appendChild(aside);
+    }
 
     /* 用视口上沿当读数线：滚到哪一节，目录就在哪一行点灯 */
     if ('IntersectionObserver' in window) {
