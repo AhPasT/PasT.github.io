@@ -8,7 +8,7 @@
   <meta name="HandheldFriendly" content="True">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
-  <meta name="pt-build" content="1798540785447">
+  <meta name="pt-build" content="1798540925820">
   <!-- 首帧底色：样式还没到手的那几十毫秒里，别先甩出一张白纸蓝字的原始页面 -->
   <script>
   (function(){
@@ -33,22 +33,15 @@
   })();
   </script>
   <style>
+    /* 首帧只铺底色：样式没到之前先把白纸蓝字的原始页面摁住 */
     html.pt-boot{background:#f7f5f0;color:#1a1916}
     html.pt-boot[data-theme="dark"]{background:#12110f;color:#eae6dc}
-    /* 只摁住正文，留一个不带样式的字标当占位 */
-    html.pt-boot body>*:not(#pt-bootmark){visibility:hidden!important}
+    html.pt-boot body>*:not(#pt-splash){visibility:hidden!important}
     html.pt-boot a{color:inherit;text-decoration:none}
-    #pt-bootmark{
-      display:none;
-      position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
-      font:600 19px/1 ui-serif,Georgia,"Times New Roman",serif;letter-spacing:.06em;
-      color:rgba(26,25,22,.5);
-    }
-    html.pt-boot #pt-bootmark{display:block}
-    html.pt-boot[data-theme="dark"] #pt-bootmark{color:rgba(234,230,220,.5)}
+    /* 加载页本身不能藏：藏了就等于把开场动画切掉一半，只留一片空纸 */
+    #pt-splash{display:none}
     @media (prefers-color-scheme: dark){
       html.pt-boot:not([data-theme="light"]){background:#12110f}
-      html.pt-boot:not([data-theme="light"]) #pt-bootmark{color:rgba(234,230,220,.5)}
     }
   </style>
   <link rel="dns-prefetch" href="//aka.doubaocdn.com">
@@ -97,7 +90,7 @@
 
 
   
-<link rel="stylesheet" href="/css/base.css?v=1798540785447">
+<link rel="stylesheet" href="/css/base.css?v=1798540925820">
 
   <!-- rss -->
   
@@ -176,7 +169,6 @@
 
 </head>
 <body>
-    <div id="pt-bootmark" aria-hidden="true">PasT.</div>
     <noscript><img src="/c/px.gif" width="1" height="1" alt="" style="position:absolute;left:-9999px;top:-9999px;opacity:0"></noscript>
     <div id="pt-splash" aria-hidden="true">
       <div class="sp-mark"><span class="sp-P">P</span><span class="sp-as">as</span><span class="sp-T">T</span><span class="sp-dot">.</span></div>
