@@ -67,6 +67,7 @@ body.pt-home .background{background:none!important;}
 /* 顶栏缩小字标：静态，与页面大标题不重复 */
 .pt-mark-mini{
   display:inline-flex; align-items:baseline; text-decoration:none;
+  color:var(--pt-ink); /* 兜住没有内层 span 的降级渲染，否则是浏览器默认链接蓝 */
   font-family:var(--pt-serif); font-size:19px; line-height:1; letter-spacing:-.01em;
 }
 .pt-mark-mini .P,.pt-mark-mini .T{font-weight:600; color:var(--pt-ink);}
@@ -354,8 +355,9 @@ body.pt-skin .update-notice-date{margin-left:auto;font:400 12px/1 var(--pt-mono)
 /* 分区标题 */
 body.pt-skin #writing{margin-bottom:56px;}
 body.pt-skin #writing .h1{display:flex;align-items:baseline;gap:14px;
-  padding-bottom:12px;border-bottom:1px solid var(--pt-rule);}
-body.pt-skin #writing .h1 span{font:400 11.5px/1 var(--pt-mono); color:var(--pt-ink-3);}
+  padding-bottom:12px;border-bottom:1px solid var(--pt-rule);color:var(--pt-ink)!important;}
+body.pt-skin #writing .h1 a{color:var(--pt-ink)!important;}
+body.pt-skin #writing .h1 span{font:400 11.5px/1 var(--pt-mono); color:var(--pt-ink-3)!important;}
 body.pt-skin .pt-all,
 body.pt-skin .pt-sec-head a{
   position:relative;display:inline-flex;align-items:center;
@@ -537,6 +539,23 @@ body.pt-post .posttitle{
   font-size:clamp(27px,3.6vw,42px)!important; line-height:1.3!important;
   letter-spacing:-.01em!important; color:var(--pt-ink)!important; margin:0 0 16px!important;
 }
+/* 文章大标题：四种篇目（普通 / 自带设计稿 / 日记单篇 / 独立页）只认站点墨色，
+   顶掉主题遗留的灰字与浏览器默认链接蓝，明暗两套各自锁死 */
+body.pt-skin .posttitle,
+body.pt-skin .post > header h1,
+body.pt-skin .post .content > h1:first-child,
+body.pt-skin .post.diary-post > .content > h1,
+body.pt-skin article.post > header .posttitle{color:var(--pt-ink)!important;}
+html[data-theme="light"] body.pt-skin .posttitle,
+html[data-theme="light"] body.pt-skin .post > header h1,
+html[data-theme="light"] body.pt-skin .post .content > h1:first-child,
+html[data-theme="light"] body.pt-skin .post.diary-post > .content > h1{color:#1a1916!important;}
+html[data-theme="dark"] body.pt-skin .posttitle,
+html[data-theme="dark"] body.pt-skin .post > header h1,
+html[data-theme="dark"] body.pt-skin .post .content > h1:first-child,
+html[data-theme="dark"] body.pt-skin .post.diary-post > .content > h1{color:#eae6dc!important;}
+/* 主题自带的那枚 <h1>PasT.</h1>（灰色 #b9babc）在篇目里只剩一个不可见节点，直接收掉 */
+body.pt-skin #header h1{display:none!important;}
 body.pt-post .post > header .meta,
 body.pt-post .post .meta{
   font-family:var(--pt-sans)!important; font-size:11px!important; letter-spacing:.14em;
@@ -861,7 +880,12 @@ html[data-theme="light"] body.pt-post-custom .lsj-toc li{border-color:var(--pt-r
 html[data-theme="light"] body.pt-post-custom .lsj-toc .toc-page{color:var(--pt-ink-3)!important;}
 html[data-theme="light"] body.pt-post-custom .lsj-article h1{border-top-color:var(--pt-rule)!important;}
 html[data-theme="light"] body.pt-post-custom .lsj-article h1::after{background:var(--pt-ink-3)!important;}
-html[data-theme="light"] body.pt-post-custom .lsj-article h2{border-left-color:var(--lsj-def)!important;}
+/* 白昼里那套冷蓝的章节标题跟纸墨打架：章节题头收回墨色，冷蓝只留给内文标签 */
+html[data-theme="light"] body.pt-post-custom .lsj-article h2,
+html[data-theme="light"] body.pt-post-custom .lsj-article h2 a,
+html[data-theme="light"] body.pt-post-custom .lsj-article h3,
+html[data-theme="light"] body.pt-post-custom .lsj-article h3 a{color:var(--pt-ink)!important;}
+html[data-theme="light"] body.pt-post-custom .lsj-article h2{border-left-color:var(--pt-ink)!important;}
 html[data-theme="light"] body.pt-post-custom .lsj-article .sblock{background:rgba(120,110,90,.06)!important;}
 
 /* 日记详情：旧主题给内容 h1 上的绿色标题要收掉，正文排版交回各篇自己的 CSS */
@@ -1043,6 +1067,10 @@ body.pt-skin #valine-comment .vbtn{border-radius:2px;}
   color:var(--pt-ink-3); transform:translateY(-1px);
 }
 .pt-sheet-body li.lv3 > a{padding-left:36px; font-size:13px; color:var(--pt-ink-3);}
+/* 手写目录卡里的章级条目：比小节重一档，四十条并排时也能一眼分章 */
+.pt-sheet-body li.grp > a{color:var(--pt-ink); font-weight:600;}
+.pt-sheet-body li.grp > a::before{color:var(--pt-ink-2);}
+.pt-sheet-body li.grp{border-bottom-color:var(--pt-rule);}
 .pt-sheet-body a.on{color:var(--pt-accent);}
 .pt-sheet-body li.lv2 > a.on::before{color:var(--pt-accent);}
 .pt-sheet-body a:active{color:var(--pt-accent);}

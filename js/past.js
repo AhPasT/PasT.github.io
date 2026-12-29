@@ -348,28 +348,62 @@
     var hs = [].slice.call(body.querySelectorAll('h2')).filter(function (h) {
       return !h.classList.contains('pt-dup-title') && h.offsetParent !== null;
     });
-    if (hs.length < 2) return;
+    /* 自带设计稿的篇目里已经有手写目录卡（.lsj-toc 那种）：不叠自动目录，
+       但底栏那颗「目录」也不能是个死钮——改成从卡片里读条目，照样拉抽屉 */
+    var card = body.querySelector('.lsj-toc');
     var host = doc.querySelector('.content.index');
     if (!host) return;
-    /* 自带设计稿的篇目里已经有手写目录卡（.lsj-toc 那种），别再叠一份自动目录 */
-    if (body.querySelector('.lsj-toc')) return;
+    /* 既没有可自动生成的章节、也没有手写目录卡：把这颗钮收起来，
+       留着一个点不动的「目录」比没有更糟 */
+    if (hs.length < 2 && !card) {
+      var slot = doc.querySelector('#footer-post #actions-footer #toc');
+      if (slot) slot.style.cssText += ';display:none!important;';
+      return;
+    }
 
     var wide = window.matchMedia('(min-width:1280px)').matches;
     var custom = doc.body.classList.contains('pt-post-custom');
 
     var ol = doc.createElement('ol');
     var links = [];
-    for (var i = 0; i < hs.length; i++) {
-      var h = hs[i];
-      if (!h.id) h.id = 'sec-' + (i + 1);
-      var li = doc.createElement('li');
-      li.className = h.tagName === 'H3' ? 'lv3' : 'lv2';
-      var a = doc.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = (h.textContent || '').replace(/^#+\s*/, '').trim() || ('§' + (i + 1));
-      li.appendChild(a); ol.appendChild(li);
-      links.push({ a: a, h: h });
+    if (card) {
+      var cas = [].slice.call(card.querySelectorAll('a[href^="#"]'));
+      for (var ci = 0; ci < cas.length; ci++) {
+        var ca = cas[ci];
+        var cid = (ca.getAttribute('href') || '').replace(/^#/, '');
+        var ct = cid ? doc.getElementById(cid) : null;
+        if (!ct) continue;
+        var depth = 0, pn = ca;
+        while (pn && pn !== card) { if (pn.tagName === 'LI') depth++; pn = pn.parentElement; }
+        var cli = doc.createElement('li');
+        cli.className = depth > 1 ? 'lv3' : 'lv2';
+        var cl = doc.createElement('a');
+        cl.href = '#' + cid;
+        cl.textContent = (ca.textContent || '').replace(/\s+/g, ' ').trim() || ('§' + (ci + 1));
+        if (depth <= 1 && /^(写在前面|写在最后|第[一二三四五六七八九十百0-9]+章)/.test(cl.textContent)) cli.className = 'lv2 grp';
+        cli.appendChild(cl); ol.appendChild(cli);
+        links.push({ a: cl, h: ct });
+      }
+      hs = links.map(function (o) { return o.h; });
+    } else {
+      for (var i = 0; i < hs.length; i++) {
+        var h = hs[i];
+        if (!h.id) h.id = 'sec-' + (i + 1);
+        var li = doc.createElement('li');
+        li.className = h.tagName === 'H3' ? 'lv3' : 'lv2';
+        var a = doc.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = (h.textContent || '').replace(/^#+\s*/, '').trim() || ('§' + (i + 1));
+        li.appendChild(a); ol.appendChild(li);
+        links.push({ a: a, h: h });
+      }
     }
+    if (!links.length) {
+      var slot2 = doc.querySelector('#footer-post #actions-footer #toc');
+      if (slot2) slot2.style.cssText += ';display:none!important;';
+      return;
+    }
+    if (card) hs = links.map(function (o) { return o.h; });
 
     var aside;
     if (wide && !custom) {
@@ -414,18 +448,34 @@
         sheet.setAttribute('aria-hidden', 'false');
         doc.documentElement.classList.add('pt-sheet-on');
       }
-      function close() {
+      function close(restore) {
         if (!isOpen) return;
         isOpen = false;
         sheet.classList.remove('open');
         sheet.setAttribute('aria-hidden', 'true');
         doc.documentElement.classList.remove('pt-sheet-on');
-        window.scrollTo(0, y0);
+        /* 点章节跳走时不能再把页面拽回打开抽屉前的原位，否则刚跳过去就被拉回来 */
+        if (restore !== false) window.scrollTo(0, y0);
+      }
+      function jumpTo(target) {
+        if (!target) return;
+        close(false);
+        var bar = doc.querySelector('.pt-bar');
+        var off = (bar ? bar.offsetHeight : 0) + 22;
+        var y = target.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
+        window.scrollTo(0, Math.max(0, y));
+        if (history.replaceState) history.replaceState(null, '', '#' + target.id);
       }
       sheet.addEventListener('click', function (e) {
         var t = e.target;
-        if (t === sheet || (t.closest && (t.closest('[data-close]') || t.closest('.pt-sheet-x')))) { close(); return; }
-        if (t.closest && t.closest('a')) setTimeout(close, 80);
+        if (!t.closest) return;
+        if (t === sheet || t.closest('[data-close]') || t.closest('.pt-sheet-x')) { close(); return; }
+        var link = t.closest('a[href^="#"]');
+        if (link) {
+          e.preventDefault();
+          var id = (link.getAttribute('href') || '').replace(/^#/, '');
+          jumpTo(id ? doc.getElementById(id) : null);
+        }
       });
       doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
