@@ -70,6 +70,7 @@
           checking = 0;
           if (!j || !j.id || j.id === mine) return;
           if (busy()) return; /* 正在写评论/留言：别把字冲掉，等下次 */
+          if ((window.scrollY || 0) > 60) return; /* 正在读长文：别把人从半篇里拽走，回到顶部或切回来再刷 */
           reload(j.id);
         })
         .catch(function () { checking = 0; });
