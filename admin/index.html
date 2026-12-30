@@ -320,11 +320,6 @@
     <div class="alt" id="d-alt"></div>
   </div>
 
-  <div class="gate" id="dgate" hidden style="margin:5vh auto 0;max-width:300px">
-    <input id="dpass" type="password" placeholder="门槛上的口令" autocomplete="off">
-    <button id="dgo">看账</button>
-  </div>
-
   <div id="dwrap" hidden>
     <div class="bar">
       <button id="drefresh">刷新</button>
@@ -351,14 +346,13 @@
 (function(){
   var API='/c';
   var T=sessionStorage.getItem('ptc-admin')||'';
-  var DK=sessionStorage.getItem('gx-door-k')||'';
   var view=location.hash==='#door'?'door':'vis';
-  /* 老书签 /door-admin?k=… 会被重定向到这里，口令顺手收下，别让人再输一遍 */
+  /* 老书签 /door-admin?k=… 会被重定向到这里，那串口令已经没用了，清掉别留在地址栏 */
   (function(){
-    var m=(location.search.match(/[?&]k=([^&]+)/)||[])[1];
+    var m=location.search.match(/[?&]k=([^&]+)/);
     if(!m) return;
-    DK=decodeURIComponent(m); sessionStorage.setItem('gx-door-k',DK); view='door';
-    try{ history.replaceState(null,'',location.pathname+'#door'); }catch(e){}
+    try{ history.replaceState(null,'',location.pathname+(location.hash||'#door')); }catch(e){}
+    sessionStorage.removeItem('gx-door-k');
   })();
   var page=1,total=0,size=50;
   var vpage=1,vtotal=0,vsize=20,vdays=1,vdev='';
@@ -598,7 +592,13 @@
   }
 
   /* ---------- 门 · 账：/admin 里的第三个板块，不再单开一个页面 ---------- */
-  function doorFetch(qs){ return fetch('/api/door-log'+qs).then(function(r){return r.json();}); }
+  /* 人已经用一句话登进控制台了，这里就用那张 token 取数，不再问第二遍口令 */
+  function doorFetch(qs){
+    return fetch('/api/door-log'+qs,{headers:{authorization:'Bearer '+T}}).then(function(r){
+      if(r.status===403) return {err:'forbidden'};
+      return r.json();
+    });
+  }
   function dev(u){
     if(!u) return '—';
     var os=/iPhone|iPad|iPod/.test(u)?'iOS':(/Android/.test(u)?'Android':(/Mac OS X/.test(u)?'macOS':(/Windows/.test(u)?'Windows':'其他')));
@@ -606,17 +606,17 @@
     return os+' · '+br;
   }
   function loadDoor(){
-    var g=$('#dgate'), w=$('#dwrap');
-    if(!DK){ g.hidden=false; w.hidden=true; return; }
-    g.hidden=true; w.hidden=false;
-    doorFetch('?stat=1&k='+encodeURIComponent(DK)).then(function(d){
-      if(d.err==='forbidden'){ DK=''; sessionStorage.removeItem('gx-door-k'); g.hidden=false; w.hidden=true; toast('口令不对'); return; }
+    var w=$('#dwrap');
+    if(!T){ w.hidden=true; return; }
+    w.hidden=false;
+    doorFetch('?stat=1').then(function(d){
+      if(d.err==='forbidden'){ toast('登录过期了，重新登一下'); T=''; sessionStorage.removeItem('ptc-admin'); show(); return; }
       if(d.err){ toast(d.err); return; }
       $('#d-open').textContent=d.open||0;
       $('#d-ent').textContent=d.entered||0;
       $('#d-word').textContent=d.words||0;
     });
-    doorFetch('?k='+encodeURIComponent(DK)).then(function(list){
+    doorFetch('').then(function(list){
       if(!Array.isArray(list)) return;
       var evn={open:'看过',enter:'进来',word:'留下'}, uniq={}, uv=0;
       list.forEach(function(x){ if(x&&x.id&&!uniq[x.id]){uniq[x.id]=1;uv++;} });
@@ -635,11 +635,6 @@
       $('#dsay').textContent='更新 '+pad(now.getHours())+':'+pad(now.getMinutes());
     }).catch(function(){});
   }
-  $('#dgo').onclick=function(){
-    var v=$('#dpass').value.trim(); if(!v) return;
-    DK=v; sessionStorage.setItem('gx-door-k',v); loadDoor();
-  };
-  $('#dpass').addEventListener('keydown',function(e){if(e.key==='Enter')$('#dgo').click();});
   $('#drefresh').onclick=function(){loadDoor();};
 
   $('#go').onclick=function(){
