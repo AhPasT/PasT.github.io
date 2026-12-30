@@ -1075,4 +1075,178 @@
     toggle: toggle,
     current: function () { return cur; }
   };
+
+  /* ---------------- 篇首播放器：一篇挂多首，点一下换下一首 ---------------- */
+  (function pageBgm() {
+    function box() {
+      var el = document.querySelector('.gx-bgm[data-list]');
+      if (!el || el.__ptList) return el;
+      try { el.__ptList = JSON.parse(el.getAttribute('data-list')) || []; } catch (e) { el.__ptList = []; }
+      return el;
+    }
+    function listOf(el) { return (el && el.__ptList) || []; }
+    function idxOf(el, src) {
+      var l = listOf(el), i;
+      for (i = 0; i < l.length; i++) if (l[i].src === src) return i;
+      return -1;
+    }
+    function paint(el, i) {
+      var l = listOf(el), t = el.querySelector('.gx-bgm-t'), n = el.querySelector('.gx-bgm-n');
+      if (t && l[i]) t.textContent = l[i].title || '';
+      if (n) n.textContent = ('0' + (i + 1)).slice(-2) + ' / 0' + l.length;
+    }
+    document.addEventListener('pt:track', function (e) {
+      var el = box();
+      if (!el || !e.detail || !e.detail.src) return;
+      var i = idxOf(el, e.detail.src);
+      if (i >= 0) paint(el, i);
+    });
+    /* 一首放完自动接下一首，回到第一首继续，整组循环 */
+    audio.addEventListener('ended', function () {
+      var el = box();
+      if (!el) return;
+      var l = listOf(el);
+      if (l.length < 2) return;
+      var i = idxOf(el, cur && cur.src);
+      if (i < 0) return;
+      i = (i + 1) % l.length;
+      setTrack({ src: l[i].src, title: l[i].title || '', artist: l[i].artist || '', vol: 0.26, loop: false });
+      paint(el, i);
+      unlocked = true;
+      audio.play().catch(function () {});
+      ui();
+    });
+    document.addEventListener('click', function (e) {
+      var el = box();
+      if (!el || !el.contains(e.target)) return;
+      var l = listOf(el);
+      if (l.length < 2) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var i = idxOf(el, cur && cur.src);
+      i = (i + 1) % l.length;
+      setTrack({ src: l[i].src, title: l[i].title || '', artist: l[i].artist || '', vol: 0.26, loop: false });
+      paint(el, i);
+      unlocked = true;
+      audio.muted = false;
+      audio.play().catch(function () {});
+      ui();
+      showHint(1200);
+    });
+  })();
+
+  /* ---------------- 影像段动图：停在成品 → 放一遍 → 回到成品 → 再放 ----------------
+     两处老毛病：
+     1) 一次几十个 video 同时 play()，浏览器解码器有上限，超出的被静默挡掉；
+     2) 脚本只在首屏跑一次，站内换页（pt:navigated）之后新页面上的 video 根本没人接，
+        整片影像段全是死图 —— 这就是「动图没有播放」的主因。
+     现在：小池子轮流放，每次换页重新绑定；刚滚到的那张先放一遍，不让人第一眼看到死图。 */
+  var gxLive = (function () {
+    var HOLD = 900;      /* 停在成品上的时间 */
+    var MAX = 4;         /* 同屏最多几张同时在走 */
+    var items = [], timer = 0;
+
+    function bind() {
+      if (timer) { clearTimeout(timer); timer = 0; }
+      items = [];
+      var arr = [].slice.call(document.querySelectorAll('.gx-th video, .content video[data-live]'));
+      if (!arr.length) return;
+      arr.forEach(function (v) {
+        v.autoplay = false;
+        v.loop = false;
+        v.muted = true;
+        var it = { el: v, next: 0, seen: false };
+        items.push(it);
+        v.__gxIt = it;
+        if (v.__gxLive) return;                 /* 事件只挂一次，重绑只换状态 */
+        v.__gxLive = 1;
+        v.addEventListener('ended', function () {
+          try { v.currentTime = 0; } catch (e) {}
+          if (v.__gxIt) v.__gxIt.next = Date.now() + HOLD;
+        });
+        v.addEventListener('pointerdown', function () { if (v.__gxIt) play(v.__gxIt); });
+      });
+      tick();
+    }
+
+    function play(it) {
+      var v = it.el, p, wrap = v.closest ? v.closest('.gx-live') : null;
+      it.seen = true;
+      it.next = Date.now() + HOLD;
+      if (!v.muted) v.muted = true;
+      try { p = v.play(); } catch (e) { it.next = Date.now() + 500; return; }
+      if (p && p.catch) p.catch(function () { it.next = Date.now() + 700; });
+      /* 真出画了才把上面那张照片抽掉：抽早了就是黑闪，抽晚了是影子上盖了张照片 */
+      if (wrap) reveal(v, wrap);
+    }
+    function reveal(v, wrap) {
+      if (wrap.classList.contains('playing')) return;
+      var done = function () { wrap.classList.add('playing'); };
+      if (v.requestVideoFrameCallback) {
+        try { v.requestVideoFrameCallback(function () { done(); }); return; } catch (e) {}
+      }
+      setTimeout(done, 130);
+    }
+    function park(it) {
+      try { it.el.pause(); } catch (e) {}
+      try { it.el.currentTime = 0; } catch (e) {}
+      /* 退回静止时把照片盖回去：要不看到的是还没解出来的黑帧 */
+      var wrap = it.el.closest ? it.el.closest('.gx-live') : null;
+      if (wrap) wrap.classList.remove('playing');
+      it.next = Date.now() + HOLD;
+    }
+
+    function tick() {
+      var vh = window.innerHeight || 800, focus = vh * 0.42, now = Date.now(), seen = [], i, it, r, wrap;
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        if (!it.el.isConnected) continue;
+        r = it.el.getBoundingClientRect();
+        if (!r.height || r.bottom < 40 || r.top > vh - 40) {
+          if (!it.el.paused) park(it);
+          else {                                 /* 已经停了好一会儿的，照片要盖回去 */
+            wrap = it.el.closest ? it.el.closest('.gx-live') : null;
+            if (wrap && wrap.classList.contains('playing')) wrap.classList.remove('playing');
+          }
+          continue;
+        }
+        it.d = Math.abs((r.top + r.bottom) / 2 - focus);
+        seen.push(it);
+      }
+      seen.sort(function (a, b) { return a.d - b.d; });
+      for (i = 0; i < seen.length; i++) {
+        it = seen[i];
+        if (i >= MAX) {
+          if (!it.el.paused) park(it);
+          else {
+            wrap = it.el.closest ? it.el.closest('.gx-live') : null;
+            if (wrap && wrap.classList.contains('playing')) wrap.classList.remove('playing');
+          }
+          continue;
+        }
+        if (it.el.ended) {
+          try { it.el.currentTime = 0; } catch (e) {}
+          it.next = now + HOLD;
+          wrap = it.el.closest ? it.el.closest('.gx-live') : null;
+          if (wrap) wrap.classList.remove('playing');
+        } else if (it.el.paused) {
+          if (now >= it.next || !it.seen) {
+            play(it);                          /* 刚滚到的先放一遍；放完停够了再放 */
+          } else {                             /* 停着的时候让人看见那张照片，不是一帧模糊 */
+            wrap = it.el.closest ? it.el.closest('.gx-live') : null;
+            if (wrap && wrap.classList.contains('playing')) wrap.classList.remove('playing');
+          }
+        }
+      }
+      timer = setTimeout(tick, 380);           /* 轮询兜底：事件漏了也能接上 */
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) items.forEach(function (it) { park(it); });
+    });
+    /* 站内换页：脚本只加载一次，必须自己重新接上 */
+    document.addEventListener('pt:navigated', function () { setTimeout(bind, 140); });
+    return { bind: bind };
+  })();
+  gxLive.bind();
 })();

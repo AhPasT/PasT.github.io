@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <head>
+  <!-- so meta -->
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <!-- 本次构建号：站内跳转与预取靠它绕缓存，改版后自动失效 -->
+  <meta name="pt-build" content="1798616120050">
+  <!-- 首帧底色：样式还没到手的那几十毫秒里，别先甩出一张白纸蓝字的原始页面 -->
+  <script>
+  (function(){
+    var d=document.documentElement;
+    d.classList.add('pt-boot');
+    var t0=Date.now(), off=false;
+    function unlock(){ if(off)return; off=true; d.classList.remove('pt-boot'); }
+    function reveal(){ unlock(); }
+    function stylesReady(){
+      var ls=document.querySelectorAll('link[rel="stylesheet"]');
+      if(!ls.length) return false;   /* 还没解析到样式表，别急着撤 */
+      for(var i=0;i<ls.length;i++){ if(!ls[i].sheet) return false; }
+      return true;
+    }
+    /* 每 60ms 看一眼样式表是否全到位；到位就撤，慢网最多压到 3.5s，7s 再兜一层 */
+    var iv=setInterval(function(){
+      if(stylesReady()){ clearInterval(iv); reveal(); }
+      else if(Date.now()-t0>3500){ clearInterval(iv); reveal(); }
+    },60);
+    document.addEventListener('DOMContentLoaded', function(){ if(stylesReady()){ clearInterval(iv); reveal(); } });
+    setTimeout(function(){ clearInterval(iv); reveal(); }, 7000);
+  })();
+  </script>
+  <style>
+    /* 首帧只铺底色：样式没到之前先把白纸蓝字的原始页面摁住 */
+    html.pt-boot{background:#f7f5f0;color:#1a1916}
+    html.pt-boot[data-theme="dark"]{background:#12110f;color:#eae6dc}
+    html.pt-boot body>*:not(#pt-splash){visibility:hidden!important}
+    html.pt-boot a{color:inherit;text-decoration:none}
+    /* 加载页本身不能藏：藏了就等于把开场动画切掉一半，只留一片空纸 */
+    #pt-splash{display:none}
+    @media (prefers-color-scheme: dark){
+      html.pt-boot:not([data-theme="light"]){background:#12110f}
+    }
+  </style>
+  <link rel="dns-prefetch" href="//aka.doubaocdn.com">
+  <meta name="description" content="NO.40 · THE LAST NOTE OF 2026 —感谢，亦感念   这是PasT.的第40篇日记，也是2026年的最后两天。  说起来挺有意思的，我潜意识里一直觉得今年是2025年，明年才是2026年。每次填日期的时候，都得先愣一下，在心里确认半天，发现自己根本拿不准今年到底是哪一年，最后还得摸出手机看一眼确认一下。  我不太确定这算不算活在过去，更像是一种对时间的钝感。以前">
+<meta property="og:type" content="website">
+<meta property="og:title" content="感谢，亦感念">
+<meta property="og:url" content="https://ahpast.top/diary/2026-12-30-%E6%84%9F%E8%B0%A2%E4%BA%A6%E6%84%9F%E5%BF%B5.html">
+<meta property="og:site_name" content="PasT.">
+<meta property="og:description" content="NO.40 · THE LAST NOTE OF 2026 —感谢，亦感念   这是PasT.的第40篇日记，也是2026年的最后两天。  说起来挺有意思的，我潜意识里一直觉得今年是2025年，明年才是2026年。每次填日期的时候，都得先愣一下，在心里确认半天，发现自己根本拿不准今年到底是哪一年，最后还得摸出手机看一眼确认一下。  我不太确定这算不算活在过去，更像是一种对时间的钝感。以前">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p042.jpg?h=974d0af813">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p049.jpg?h=efed35152a">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p055.jpg?h=dcea273567">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p006.jpg?h=514d13f8e9">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p005.jpg?h=57bbbf35e3">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p004.jpg?h=ae5cc6d700">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p002.jpg?h=141ee67f89">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p045.jpg?h=5eae18c0fb">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p056.jpg?h=233b161585">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p050.jpg?h=f6f26ab101">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p014.jpg?h=5cadb4e436">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p061.jpg?h=86703b531c">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p060.jpg?h=ed8826a062">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p027.jpg?h=7dab60c3de">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p040.jpg?h=9445b57623">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p017.jpg?h=961e7c7958">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p041.jpg?h=0d0eb0b307">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p016.jpg?h=4aa4f975be">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p009.jpg?h=fee8f8a445">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p015.jpg?h=fa6de91831">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p000.jpg?h=196bfeb4d3">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p008.jpg?h=d21f5b0c6b">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p047.jpg?h=b20c66800b">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p046.jpg?h=ba1252df04">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p020.jpg?h=9c14215c76">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p021.jpg?h=5ec3192080">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p019.jpg?h=9f983bd3df">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p018.jpg?h=739252ab7e">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p023.jpg?h=9fcdaa2f00">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p022.jpg?h=421020a9c4">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p013.jpg?h=3441f97afa">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p029.jpg?h=a3d021310b">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p034.jpg?h=cc105468c5">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p010.jpg?h=018be89097">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p011.jpg?h=2378bc0be2">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p024.jpg?h=9ed3dca410">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p051.jpg?h=392b063bb7">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p052.jpg?h=15f8e77eae">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p043.jpg?h=d2d5113384">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p025.jpg?h=2b3106fbaf">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p028.jpg?h=4b324cd380">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p030.jpg?h=11ec6d265f">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p031.jpg?h=c10b9af50c">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p053.jpg?h=fb596977c4">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p059.jpg?h=2d59b7422a">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p063.jpg?h=17e035c7b0">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p012.jpg?h=724fd80de1">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p048.jpg?h=f9e0cc70d8">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p007.jpg?h=8183264b1d">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p033.jpg?h=5f857ee46c">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p069.jpg?h=a01f0e249a">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p068.jpg?h=a641c52970">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p026.jpg?h=b4a065d501">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p067.jpg?h=d32c6a1532">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p058.jpg?h=600ecd7133">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p035.jpg?h=cd825e52ee">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p036.jpg?h=2205d61bcf">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p062.jpg?h=763c251eb1">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p057.jpg?h=3b9cbcab56">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p001.jpg?h=e38c9233fa">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p038.jpg?h=ef33b79bd5">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p054.jpg?h=73afbe275b">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p066.jpg?h=cf3cad24ef">
+<meta property="og:image" content="https://ahpast.top/images/diary/2026-12-30/p037.jpg?h=019d064801">
+<meta property="article:published_time" content="2026-12-30T14:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T07:06:06.327Z">
+<meta property="article:author" content="PasT.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ahpast.top/images/diary/2026-12-30/p042.jpg?h=974d0af813">
+  
+  <!-- PasT. site icons -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#14120f">
+  <meta name="msapplication-TileColor" content="#14120f">
+  <!-- title -->
+  <title>感谢，亦感念</title>
+  <!-- styles -->
+  
+
+
+  
+
+
+  
+
+
+  
+<link rel="stylesheet" href="/css/base.css?v=1798616120051">
+
+  <!-- rss -->
+  
+  
+  <!-- jquery：不再挡首屏，和后面的 main.js 一起按顺序延后执行 -->
+  <script src="/lib/jquery/jquery.min.js" defer></script>
+
+  <!-- Google tag (gtag.js)：延到首屏空闲后再拉；国内连不上也不占首屏的连接与主线程 -->
+  <script>
+    (function () {
+      function boot() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3537B4HZEB';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-3537B4HZEB');
+      }
+      if ('requestIdleCallback' in window) window.requestIdleCallback(boot, { timeout: 4000 });
+      else window.addEventListener('load', function () { setTimeout(boot, 1500); });
+    })();
+  </script>
+  <!-- PasT. redesign : tokens + skin -->
+  <script>(function(){var t=null;try{t=localStorage.getItem('past-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href="/css/past.css?v=58">
+  <link rel="stylesheet" href="/css/ptc.css?v=3">
+  <link rel="stylesheet" href="/css/past-img.css?v=5">
+  <script src="/js/pt-track.js?v=1" defer></script>
+    
+  <!-- 首屏字标加载：仅整页新进入时启用（站内跳转 / 减弱动效 / ?still=1 跳过） -->
+  <script>
+  (function(){
+    try{
+      var d=document.documentElement;
+      var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var fromSite=document.referrer&&document.referrer.indexOf(location.origin)===0;
+      if(rm||fromSite||/[?&](still=1|nosplash=1)/.test(location.search))return;
+      d.classList.add('pt-loading');
+      d.setAttribute('data-splash','');
+      d.setAttribute('data-still','');
+      /* 兜底：脚本异常时 7s 后强制放行，绝不让站点停在加载页 */
+      setTimeout(function(){
+        if(!d.classList.contains('pt-loading'))return;
+        var s=document.getElementById('pt-splash');
+        if(s&&s.parentNode)s.parentNode.removeChild(s);
+        d.classList.add('pt-revealing');
+        d.classList.remove('pt-loading');
+        setTimeout(function(){d.classList.remove('pt-revealing');},600);
+      },7000);
+    }catch(e){}
+  })();
+  </script>
+  <noscript><style>
+    html.pt-loading{overflow:auto!important}
+    html.pt-loading #pt-splash{display:none!important}
+    html.pt-loading body>*:not(#pt-splash){opacity:1!important}
+  </style></noscript>
+  <meta name="generator" content="Hexo 7.0.0"><script defer src="/t/track.js"></script>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body>
+    <noscript><img src="/c/px.gif" width="1" height="1" alt="" style="position:absolute;left:-9999px;top:-9999px;opacity:0"></noscript>
+    <div id="pt-splash" aria-hidden="true">
+      <div class="sp-mark"><span class="sp-P">P</span><span class="sp-as">as</span><span class="sp-T">T</span><span class="sp-dot">.</span></div>
+    </div>
+    <div class="banner">
+<div id="blogtitel" class="blogtitel">PasT.</div>
+<ul id="wrapper" class="wrapper">
+  <div class="sun">
+    <div class="star"></div>
+  </div>
+  <div class="mercury">
+    <div class="planet">
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="venus">
+    <div class="planet">
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="earth">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+  <div class="mars">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+  <div class="jupiter">
+    <div class="planet"><div class="shadow"></div></div>
+  </div>
+</ul>
+</div>
+
+    <!-- 流星雨背景容器 -->
+    <div id="starfield"></div>
+    <div class="background">
+      
+      <div class="content index width mx-auto px2 my4">
+          
+            <header id="header">
+  <a href="/">
+  
+    
+      <div id="logo" style="background-image: url(/images/logo.png);"></div>
+    
+  
+    <div id="title">
+      <h1>PasT.</h1>
+    </div>
+  </a>
+  <div id="nav">
+    <ul>
+      <li class="icon">
+        <a href="#"><i class="fa fa-bars fa-2x"></i></a>
+      </li>
+       
+        <li><a href="/">Home</a></li>
+       
+        <li><a href="/archives/">Writing</a></li>
+       
+        <li><a href="/diary/">Diary</a></li>
+      
+    </ul>
+  </div>
+</header>
+
+          
+          <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+  
+
+  <div class="content" itemprop="articleBody">
+    <div class="gx-body">
+
+<div class="gx-bgm" data-pt-audio="/audio/diary/2026-12-30/01-2021-lucy.mp3" data-title="2021 - LÜCY" data-artist="LÜCY" data-vol="0.26" data-list='[{"src":"/audio/diary/2026-12-30/01-2021-lucy.mp3","title":"2021 - LÜCY","artist":"LÜCY"},{"src":"/audio/diary/2026-12-30/02-untitled.mp3","title":"未命名","artist":""}]'></div>
+
+<div class="gx-epi">
+<p class="gx-epi-k">NO.40 · THE LAST NOTE OF 2026</p>
+<p class="gx-epi-t"><span class="gx-epi-1"><i class="gx-epi-d">—</i>感谢，</span><span class="gx-epi-2">亦感念</span></p>
+</div>
+
+<p>这是PasT.的第40篇日记，也是2026年的最后两天。</p>
+
+<p>说起来挺有意思的，我潜意识里一直觉得今年是2025年，明年才是2026年。每次填日期的时候，都得先愣一下，在心里确认半天，发现自己根本拿不准今年到底是哪一年，最后还得摸出手机看一眼确认一下。</p>
+
+<p>我不太确定这算不算活在过去，更像是一种对时间的钝感。以前的日子总有锚点，也总有盼头。小时候掰着手指等过年，盼着爸妈回到身边，盼着快点长大；后来到了爸妈跟前，又盼着回老家见爷爷奶奶，盼着放假，盼着毕业。那时候时间是有形状的，每一个期待都像一枚铆，钉住了时间，让我知道自己正往哪儿走。而如今，我还在盼望着什么呢？好像没有一个非要等到的节点了。一旦失去了那个把握时间的铆，时间亦不复存在了。</p>
+
+<p>今年好像经历了很多，多到我此刻回头去看，竟抓不住什么具体的画面。它们像极了我六年级时那些曾以为过不去的痛苦，我知道自己真切地熬过来了，但具体的细节早已风化，连痛感都记不清了。或许记忆本身就是这样，它会删减掉多余的注脚，只把那些经历过、痛过、承受过的重量，悄悄沉进骨头里，融筑成今天的我。</p>
+
+<p>所以我向来习惯说谢谢。无论何时何地，无论是以善意还是以难堪的方式出现的人，都在某个切面里塑造了我，也成就了我。如果非要给2026年一个注脚，我想不出比“感谢”更贴切的词；如果把视角拉长到这一生，大抵也还是这两个字——感谢，亦感念。</p>
+
+<p class="gx-last">感谢所有路过我的时间与人，让我在失去时间感的同时，依然能摸到自己活过的痕迹。</p>
+
+<div class="gx-cluster gx-c4"><figure class="gx-c"><img src="/images/diary/2026-12-30/p042.jpg?h=974d0af813" alt="" data-pt-img="1" width="1050" height="1400" decoding="async" loading="eager" fetchpriority="high"></figure><figure class="gx-c"><img src="/images/diary/2026-12-30/p049.jpg?h=efed35152a" alt="" data-pt-img="1" width="1050" height="1400" decoding="async" loading="lazy"></figure><figure class="gx-c"><img src="/images/diary/2026-12-30/p055.jpg?h=dcea273567" alt="" data-pt-img="1" width="1050" height="1400" decoding="async" loading="lazy"></figure><figure class="gx-c"><img src="/images/diary/2026-12-30/p006.jpg?h=514d13f8e9" alt="" data-pt-img="1" width="1050" height="1400" decoding="async" loading="lazy"></figure></div>
+
+</div>
+
+<div class="gx-trail">
+
+<div class="gx-sec">
+<p class="gx-tlabel"><span>少年</span></p>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p005.jpg?h=57bbbf35e3" alt="" data-pt-img="1" width="1400" height="932" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p004.jpg?h=ae5cc6d700" alt="" data-pt-img="1" width="1400" height="1056" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p002.jpg?h=141ee67f89" alt="" data-pt-img="1" width="1400" height="1049" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v045.mp4?h=ff48a9fb34" poster="/images/diary/2026-12-30/p045.jpg?h=5eae18c0fb" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p045.jpg?h=5eae18c0fb" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v056.mp4?h=e4dcb0708a" poster="/images/diary/2026-12-30/p056.jpg?h=233b161585" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p056.jpg?h=233b161585" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v050.mp4?h=a3c4080294" poster="/images/diary/2026-12-30/p050.jpg?h=f6f26ab101" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p050.jpg?h=f6f26ab101" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v014.mp4?h=aa67300529" poster="/images/diary/2026-12-30/p014.jpg?h=5cadb4e436" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p014.jpg?h=5cadb4e436" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p061.jpg?h=86703b531c" alt="" data-pt-img="1" width="1400" height="789" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p060.jpg?h=ed8826a062" alt="" data-pt-img="1" width="960" height="1280" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v027.mp4?h=bc265b0781" poster="/images/diary/2026-12-30/p027.jpg?h=7dab60c3de" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p027.jpg?h=7dab60c3de" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v040.mp4?h=19e470a319" poster="/images/diary/2026-12-30/p040.jpg?h=9445b57623" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p040.jpg?h=9445b57623" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v017.mp4?h=913e43dc8d" poster="/images/diary/2026-12-30/p017.jpg?h=961e7c7958" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p017.jpg?h=961e7c7958" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v041.mp4?h=7817187f9e" poster="/images/diary/2026-12-30/p041.jpg?h=0d0eb0b307" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p041.jpg?h=0d0eb0b307" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v016.mp4?h=195743fe60" poster="/images/diary/2026-12-30/p016.jpg?h=4aa4f975be" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p016.jpg?h=4aa4f975be" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v009.mp4?h=fea2213ec8" poster="/images/diary/2026-12-30/p009.jpg?h=fee8f8a445" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p009.jpg?h=fee8f8a445" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v015.mp4?h=d2a1fad56c" poster="/images/diary/2026-12-30/p015.jpg?h=fa6de91831" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p015.jpg?h=fa6de91831" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p000.jpg?h=196bfeb4d3" alt="" data-pt-img="1" width="1400" height="1049" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v008.mp4?h=8c575f6873" poster="/images/diary/2026-12-30/p008.jpg?h=d21f5b0c6b" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p008.jpg?h=d21f5b0c6b" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v047.mp4?h=24d246e8e4" poster="/images/diary/2026-12-30/p047.jpg?h=b20c66800b" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p047.jpg?h=b20c66800b" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v046.mp4?h=29a2001225" poster="/images/diary/2026-12-30/p046.jpg?h=ba1252df04" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p046.jpg?h=ba1252df04" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v020.mp4?h=4a88dac642" poster="/images/diary/2026-12-30/p020.jpg?h=9c14215c76" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p020.jpg?h=9c14215c76" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v021.mp4?h=0de0e18ed4" poster="/images/diary/2026-12-30/p021.jpg?h=5ec3192080" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p021.jpg?h=5ec3192080" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v019.mp4?h=cb339bc77d" poster="/images/diary/2026-12-30/p019.jpg?h=9f983bd3df" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p019.jpg?h=9f983bd3df" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v018.mp4?h=0550497c12" poster="/images/diary/2026-12-30/p018.jpg?h=739252ab7e" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p018.jpg?h=739252ab7e" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v023.mp4?h=627beca3c6" poster="/images/diary/2026-12-30/p023.jpg?h=9fcdaa2f00" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p023.jpg?h=9fcdaa2f00" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v022.mp4?h=9a36e0eea9" poster="/images/diary/2026-12-30/p022.jpg?h=421020a9c4" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p022.jpg?h=421020a9c4" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+</div>
+<div class="gx-sec">
+<p class="gx-tlabel"><span>夜</span></p>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v013.mp4?h=c2c50e0f6c" poster="/images/diary/2026-12-30/p013.jpg?h=3441f97afa" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p013.jpg?h=3441f97afa" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p029.jpg?h=a3d021310b" alt="" data-pt-img="1" width="787" height="1400" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v034.mp4?h=0f4cce7367" poster="/images/diary/2026-12-30/p034.jpg?h=cc105468c5" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p034.jpg?h=cc105468c5" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v010.mp4?h=cabc3902f9" poster="/images/diary/2026-12-30/p010.jpg?h=018be89097" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p010.jpg?h=018be89097" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v011.mp4?h=b0442c8e8e" poster="/images/diary/2026-12-30/p011.jpg?h=2378bc0be2" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p011.jpg?h=2378bc0be2" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v024.mp4?h=c7c16d23aa" poster="/images/diary/2026-12-30/p024.jpg?h=9ed3dca410" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p024.jpg?h=9ed3dca410" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v051.mp4?h=5ee7612ee4" poster="/images/diary/2026-12-30/p051.jpg?h=392b063bb7" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p051.jpg?h=392b063bb7" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v052.mp4?h=52d09bbf54" poster="/images/diary/2026-12-30/p052.jpg?h=15f8e77eae" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p052.jpg?h=15f8e77eae" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v043.mp4?h=4c0ba78b05" poster="/images/diary/2026-12-30/p043.jpg?h=d2d5113384" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p043.jpg?h=d2d5113384" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p025.jpg?h=2b3106fbaf" alt="" data-pt-img="1" width="787" height="1400" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p028.jpg?h=4b324cd380" alt="" data-pt-img="1" width="787" height="1400" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v030.mp4?h=62a063f5c2" poster="/images/diary/2026-12-30/p030.jpg?h=11ec6d265f" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p030.jpg?h=11ec6d265f" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p031.jpg?h=c10b9af50c" alt="" data-pt-img="1" width="787" height="1400" decoding="async" loading="lazy"></figure>
+</div>
+<div class="gx-sec">
+<p class="gx-tlabel"><span>路</span></p>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v053.mp4?h=823e93fe11" poster="/images/diary/2026-12-30/p053.jpg?h=fb596977c4" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p053.jpg?h=fb596977c4" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v059.mp4?h=1f08f43884" poster="/images/diary/2026-12-30/p059.jpg?h=2d59b7422a" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p059.jpg?h=2d59b7422a" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v063.mp4?h=2e7fa51bb7" poster="/images/diary/2026-12-30/p063.jpg?h=17e035c7b0" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p063.jpg?h=17e035c7b0" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p012.jpg?h=724fd80de1" alt="" data-pt-img="1" width="1400" height="787" decoding="async" loading="lazy"></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v048.mp4?h=4ff9e42ba1" poster="/images/diary/2026-12-30/p048.jpg?h=f9e0cc70d8" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p048.jpg?h=f9e0cc70d8" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v007.mp4?h=f8ad4eda0a" poster="/images/diary/2026-12-30/p007.jpg?h=8183264b1d" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p007.jpg?h=8183264b1d" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v033.mp4?h=5bdca351aa" poster="/images/diary/2026-12-30/p033.jpg?h=5f857ee46c" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p033.jpg?h=5f857ee46c" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v069.mp4?h=b8c4a0f0a6" poster="/images/diary/2026-12-30/p069.jpg?h=a01f0e249a" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p069.jpg?h=a01f0e249a" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v068.mp4?h=1b9ff709e0" poster="/images/diary/2026-12-30/p068.jpg?h=a641c52970" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p068.jpg?h=a641c52970" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v026.mp4?h=568cd7184b" poster="/images/diary/2026-12-30/p026.jpg?h=b4a065d501" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p026.jpg?h=b4a065d501" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v067.mp4?h=7984ead18e" poster="/images/diary/2026-12-30/p067.jpg?h=d32c6a1532" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p067.jpg?h=d32c6a1532" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v058.mp4?h=99b968e0c1" poster="/images/diary/2026-12-30/p058.jpg?h=600ecd7133" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p058.jpg?h=600ecd7133" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+</div>
+<div class="gx-sec">
+<p class="gx-tlabel"><span>岸</span></p>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v035.mp4?h=3b1768bf01" poster="/images/diary/2026-12-30/p035.jpg?h=cd825e52ee" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p035.jpg?h=cd825e52ee" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v036.mp4?h=ed1c6de581" poster="/images/diary/2026-12-30/p036.jpg?h=2205d61bcf" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p036.jpg?h=2205d61bcf" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v062.mp4?h=fed8227404" poster="/images/diary/2026-12-30/p062.jpg?h=763c251eb1" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p062.jpg?h=763c251eb1" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v057.mp4?h=fbec69aeaf" poster="/images/diary/2026-12-30/p057.jpg?h=3b9cbcab56" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p057.jpg?h=3b9cbcab56" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v001.mp4?h=ee8e71ccf5" poster="/images/diary/2026-12-30/p001.jpg?h=e38c9233fa" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p001.jpg?h=e38c9233fa" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v038.mp4?h=01fdfdd892" poster="/images/diary/2026-12-30/p038.jpg?h=ef33b79bd5" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p038.jpg?h=ef33b79bd5" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v054.mp4?h=f9b8f44f6c" poster="/images/diary/2026-12-30/p054.jpg?h=73afbe275b" width="1400" height="1050" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p054.jpg?h=73afbe275b" alt="" width="1400" height="1050" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><span class="gx-live"><video src="/images/diary/2026-12-30/v066.mp4?h=43e2a0e2e5" poster="/images/diary/2026-12-30/p066.jpg?h=cf3cad24ef" width="1050" height="1400" muted playsinline preload="metadata" data-live="1"></video><img class="gx-live-im" src="/images/diary/2026-12-30/p066.jpg?h=cf3cad24ef" alt="" width="1050" height="1400" data-pt-img="1" decoding="async" loading="lazy"></span></figure>
+<figure class="gx-th"><img src="/images/diary/2026-12-30/p037.jpg?h=019d064801" alt="" data-pt-img="1" width="1050" height="1400" decoding="async" loading="lazy"></figure>
+</div>
+
+</div>
+
+<p class="gx-end"><button class="gx-door-in" type="button" data-door><span class="gx-end-s">感谢，亦感念</span><span class="gx-end-rule" aria-hidden="true"></span><span class="gx-end-dot" aria-hidden="true"></span></button></p>
+
+<p class="gx-sign">二〇二六 · 十二月三十日</p>
+
+<div id="gxDoor" class="gx-door" aria-hidden="true">
+<div class="gx-door-veil" data-shut></div>
+<div class="gx-door-sweep" data-sweep aria-hidden="true"></div>
+<div class="gx-door-lock" data-lock>
+<div class="gx-door-tl"><span>二〇二六</span><span>二〇二七</span></div>
+<div class="gx-door-axis" data-axis role="slider" tabindex="0" aria-label="年份" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<i class="gx-door-lit" aria-hidden="true"></i>
+<i class="gx-door-knob" data-knob></i>
+<span class="gx-door-mo" style="left:4.167%">1</span><span class="gx-door-mo" style="left:12.500%">2</span><span class="gx-door-mo" style="left:20.833%">3</span><span class="gx-door-mo" style="left:29.167%">4</span><span class="gx-door-mo" style="left:37.500%">5</span><span class="gx-door-mo" style="left:45.833%">6</span><span class="gx-door-mo" style="left:54.167%">7</span><span class="gx-door-mo" style="left:62.500%">8</span><span class="gx-door-mo" style="left:70.833%">9</span><span class="gx-door-mo" style="left:79.167%">10</span><span class="gx-door-mo" style="left:87.500%">11</span><span class="gx-door-mo" style="left:95.833%">12</span>
+</div>
+</div>
+<p class="gx-door-via" data-via><span class="gx-via-l">因为你的滑动，时间才有了刻度。</span><span class="gx-via-l">既然停下来了，就留点什么吧。</span></p>
+<div class="gx-door-board" data-board>
+<p class="gx-door-k"><i></i>留言 · A WORD LEFT HERE</p>
+<div class="gx-door-form">
+<input class="gx-door-name" data-name maxlength="12" placeholder="署名（可不填）" aria-label="署名">
+<textarea class="gx-door-txt" data-text rows="3" maxlength="200" placeholder="写点什么" aria-label="留言"></textarea>
+<div class="gx-door-foot"><span class="gx-door-hint" data-hint></span><button class="gx-door-send" data-send type="button">丢下</button></div>
+</div>
+<ul class="gx-door-list" data-list></ul>
+</div>
+<button class="gx-door-x" type="button" data-shut aria-label="收起">×</button>
+</div>
+
+  </div>
+</article>
+
+      </div>
+      
+      <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy; 2026 PasT.
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <li><a href="/xu/">序</a></li>
+         
+          <li><a href="/">Home</a></li>
+         
+          <li><a href="/archives/">Writing</a></li>
+         
+          <li><a href="/diary/">Diary</a></li>
+        
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+      <script src="/lib/justified-gallery/jquery.justifiedGallery.min.js" defer></script>
+<script src="/js/main.js" defer></script>
+<!-- Google Analytics -->
+
+<!-- Disqus Comments -->
+
+
+    </div>
+    <!-- 引入流星雨脚本 -->
+    
+    <script src="/js/past.js?v=25" data-pt-skin="1" defer></script>
+    <script src="/js/past-continuity.js?v=31" defer></script>
+    <script src="/js/past-img.js?v=11" defer></script>
+<script src="/js/pt-secret.js?v=4" defer></script>
+<script src="/js/pt-cmt.js?v=10" defer></script>
+<script src="/js/pt-door.js?v=25" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

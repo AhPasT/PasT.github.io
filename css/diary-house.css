@@ -697,3 +697,666 @@ body.pt-diary-single .post.diary-post > .content img.v-portrait {
   margin-right: auto;
 }
 
+
+/* ============================================================
+   《感谢，亦感念》—— 岁末这一篇的版面
+   卷首小字、卷首一句、正文首行缩进两字、末尾一条发丝线接一段影像
+   （选择器都带足前缀，压过日记正文的默认段落规则）
+   ============================================================ */
+body.pt-diary-single .post.diary-post > .content .gx-body{margin-top:4px;}
+body.pt-diary-single .post.diary-post > .content .gx-kicker{
+  margin:0 0 30px!important; padding:0!important; text-align:center!important;
+  font-family:var(--pt-mono)!important; font-size:9.5px!important; line-height:1!important;
+  letter-spacing:.34em!important; text-transform:uppercase; color:var(--pt-ink-3)!important;
+  text-indent:0!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-epigraph{
+  position:relative; margin:0 0 34px!important; padding:20px 0 0!important; text-indent:0!important;
+  font-family:var(--pt-serif)!important; font-size:20px!important; line-height:1.75!important;
+  letter-spacing:.2em!important; color:var(--pt-ink)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-epigraph::before{
+  content:""; position:absolute; left:0; top:0; width:26px; height:1px; background:var(--pt-rule);
+}
+body.pt-diary-single .post.diary-post > .content .gx-body p{text-indent:2em!important;}
+body.pt-diary-single .post.diary-post > .content .gx-body p.gx-last{
+  margin:2.2em 0 0!important; text-indent:0!important;
+  font-size:18px!important; letter-spacing:.02em!important; color:var(--pt-ink)!important;
+}
+
+/* 影像段 */
+body.pt-diary-single .post.diary-post > .content .gx-trail{margin:62px 0 0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-trail-label{
+  display:flex!important; align-items:center!important; gap:16px!important;
+  margin:0 0 30px!important; text-indent:0!important;
+  font-family:var(--pt-mono)!important; font-size:9.5px!important; line-height:1!important;
+  letter-spacing:.34em!important; text-transform:uppercase; color:var(--pt-ink-3)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-trail-label::before,
+body.pt-diary-single .post.diary-post > .content .gx-trail-label::after{
+  content:""; flex:1; height:1px; background:var(--pt-rule);
+}
+body.pt-diary-single .post.diary-post > .content .gx-trail-label span{padding:0 2px;}
+body.pt-diary-single .post.diary-post > .content .gx-f{margin:0 0 34px!important; text-indent:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-f img{
+  display:block; width:100%!important; max-width:100%!important; height:auto!important;
+  margin:0!important; border:0; box-shadow:none;
+}
+body.pt-diary-single .post.diary-post > .content .gx-f figcaption{
+  margin-top:8px!important; text-align:right!important; text-indent:0!important;
+  font-family:var(--pt-mono)!important; font-size:9px!important; line-height:1!important;
+  letter-spacing:.3em!important; color:var(--pt-ink-3)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-f figcaption i{font-style:normal;}
+body.pt-diary-single .post.diary-post > .content .gx-f-narrow{width:74%!important; margin-left:auto!important; margin-right:auto!important;}
+body.pt-diary-single .post.diary-post > .content .gx-sign{
+  margin:52px 0 6px!important; text-align:center!important; text-indent:0!important;
+  font-family:var(--pt-mono)!important; font-size:9.5px!important; line-height:1!important;
+  letter-spacing:.32em!important; color:var(--pt-ink-3)!important;
+}
+@media (max-width:520px){
+  body.pt-diary-single .post.diary-post > .content .gx-epigraph{font-size:18px!important;}
+  body.pt-diary-single .post.diary-post > .content .gx-body p.gx-last{font-size:16.5px!important;}
+  body.pt-diary-single .post.diary-post > .content .gx-f-narrow{width:86%!important;}
+  body.pt-diary-single .post.diary-post > .content .gx-f{margin-bottom:28px!important;}
+}
+/* 卷首两行不吃正文的首行缩进（选择器多挂一个类压过上面的通用规则） */
+body.pt-diary-single .post.diary-post > .content .gx-body p.gx-kicker,
+body.pt-diary-single .post.diary-post > .content .gx-body p.gx-epigraph{text-indent:0!important;}
+/* 卷首小字改成贴着左轴，不居中 */
+body.pt-diary-single .post.diary-post > .content .gx-body p.gx-kicker{text-align:left!important;}
+/* ---------- 篇首那条背景音乐：一行小字，左右分开 ---------- */
+body.pt-diary-single .post.diary-post > .content .gx-bgm{
+  margin:0 0 40px!important; padding:0!important; text-indent:0!important;
+  display:flex!important; align-items:baseline!important; gap:10px!important;
+  font-family:var(--pt-mono)!important; font-size:9.5px!important; line-height:1!important;
+  letter-spacing:.26em!important; text-transform:uppercase;
+  color:var(--pt-ink-3)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-bgm::before{
+  content:"\266A"; font-size:10px; letter-spacing:0; color:var(--pt-ink-4); transform:translateY(-1px);
+}
+body.pt-diary-single .post.diary-post > .content .gx-bgm .gx-bgm-t{
+  color:var(--pt-ink-2)!important; text-transform:none; letter-spacing:.16em!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-bgm .gx-bgm-n{
+  margin-left:auto!important; color:var(--pt-ink-3)!important; letter-spacing:.3em!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-bgm + p{margin-top:0!important;}
+/* 影像段里的动图：与静图同宽，占位由 past-img.js 接管 */
+body.pt-diary-single .post.diary-post > .content .gx-trail .gx-f video{
+  display:block!important; width:100%!important; height:auto!important;
+  border:0!important; background:var(--pt-paper-2)!important; vertical-align:top;
+}
+/* ================= 影像段 v2：簇 / 墙 / 通栏 / 小标 ================= */
+body.pt-diary-single .post.diary-post > .content .gx-cluster{
+  display:grid!important; grid-template-columns:repeat(3,1fr)!important; gap:8px!important;
+  margin:36px 0 42px!important; text-indent:0!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-cluster figure{margin:0!important;padding:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-cluster img,
+body.pt-diary-single .post.diary-post > .content .gx-cluster video{
+  display:block!important; width:100%!important; height:auto!important;
+  aspect-ratio:1/1; object-fit:cover; background:var(--pt-paper-2);
+}
+body.pt-diary-single .post.diary-post > .content .gx-wall{
+  display:grid!important; grid-template-columns:repeat(2,1fr)!important;
+  gap:10px!important; margin:0 0 34px!important; text-indent:0!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-wall figure{margin:0!important;padding:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-wall img,
+body.pt-diary-single .post.diary-post > .content .gx-wall video{
+  display:block!important; width:100%!important; height:auto!important;
+  aspect-ratio:3/4; object-fit:cover; background:var(--pt-paper-2);
+}
+body.pt-diary-single .post.diary-post > .content .gx-wall .gx-ww{grid-column:1 / -1!important;}
+body.pt-diary-single .post.diary-post > .content .gx-wall .gx-ww img,
+body.pt-diary-single .post.diary-post > .content .gx-wall .gx-ww video{aspect-ratio:3/2!important;}
+body.pt-diary-single .post.diary-post > .content .gx-th{margin:0 0 34px!important;padding:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-th img,
+body.pt-diary-single .post.diary-post > .content .gx-th video{
+  display:block!important; width:100%!important; height:auto!important;
+  background:var(--pt-paper-2);
+}
+body.pt-diary-single .post.diary-post > .content .gx-tlabel{
+  display:flex!important; align-items:center!important; gap:14px!important;
+  margin:54px 0 22px!important; padding:0!important; text-indent:0!important;
+  font-family:var(--pt-mono)!important; font-size:9.5px!important; line-height:1!important;
+  letter-spacing:.34em!important; color:var(--pt-ink-3)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-tlabel::after{
+  content:""; flex:1; height:1px; background:var(--pt-rule-soft);
+}
+body.pt-diary-single .post.diary-post > .content .gx-trail .gx-tlabel:first-of-type{margin-top:6px!important;}
+/* 四张一簇时走两列，避免三列留空 */
+body.pt-diary-single .post.diary-post > .content .gx-cluster.gx-c4{grid-template-columns:repeat(2,1fr)!important;}
+
+/* ================= 影像段 v3：痕迹全单张原比例，正文只留三格/四格 ================= */
+/* 正文小格：更紧的 6px 缝，方图裁切，只用于三格、四格 */
+body.pt-diary-single .post.diary-post > .content .gx-cluster{
+  gap:6px!important; margin:32px 0 40px!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-cluster.gx-c4{
+  grid-template-columns:repeat(2,1fr)!important; gap:8px!important;
+}
+/* 痕迹段：四段，每段一个小标 + 一串整幅单张 */
+body.pt-diary-single .post.diary-post > .content .gx-sec{margin:0!important; text-indent:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-trail{margin:0!important; text-indent:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-th{margin:0 0 16px!important; padding:0!important; text-indent:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-th:last-child{margin-bottom:0!important;}
+body.pt-diary-single .post.diary-post > .content .gx-th img,
+body.pt-diary-single .post.diary-post > .content .gx-th video{
+  display:block!important; width:100%!important; height:auto!important;
+  max-height:none!important; object-fit:contain!important;
+  background:var(--pt-paper-2);
+}
+/* 小标：段与段之间的呼吸，发丝线接到右端 */
+body.pt-diary-single .post.diary-post > .content .gx-trail .gx-tlabel{
+  margin:76px 0 26px!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-trail .gx-tlabel-lead{
+  margin:18px 0 26px!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-sec:last-child .gx-th:last-child{margin-bottom:6px!important;}
+/* 夜景黑图在暗色下会糊进背景，给整幅单张一条极浅的边 */
+body.pt-diary-single .post.diary-post > .content .gx-th img,
+body.pt-diary-single .post.diary-post > .content .gx-th video{
+  box-shadow:inset 0 0 0 1px rgba(128,128,128,.13);
+}
+/* 第一段小标贴着正文收口，不当章节标题再抬一次 */
+body.pt-diary-single .post.diary-post > .content .gx-trail .gx-sec:first-child .gx-tlabel{margin-top:10px!important;}
+
+/* ================= 篇首题记 v4：把「感谢，亦感念」提出来做一块题签 ================= */
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi{
+  margin:38px 0 44px!important; padding:0!important; text-indent:0!important; text-align:left!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi p,
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi .gx-epi-t{
+  margin:0!important; padding:0!important; text-indent:0!important; text-align:left!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi-t{
+  font-family:var(--pt-serif)!important;
+  font-size:clamp(22px,5.6vw,27px)!important;
+  line-height:1.46!important; font-weight:400!important;
+  letter-spacing:.07em!important; color:var(--pt-ink)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi-1,
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi-2{
+  display:block!important; text-indent:0!important; text-align:left!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi-d{
+  font-style:normal!important; color:var(--pt-accent)!important;
+  margin-right:.3em!important; letter-spacing:0!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi-2{
+  padding-left:1.5em!important; color:var(--pt-ink-2)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi p.gx-epi-c{
+  display:flex!important; align-items:center!important;
+  margin:30px 0 0!important; padding:0!important; text-indent:0!important;
+  font-family:var(--pt-mono)!important; font-size:9px!important; line-height:1!important;
+  letter-spacing:.32em!important; color:var(--pt-ink-3)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi p.gx-epi-c::before{
+  content:""; width:18px; height:1px; background:var(--pt-accent); margin-right:11px; flex:none;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi p.gx-epi-c::after{
+  content:""; flex:1; height:1px; background:var(--pt-rule-soft); margin-left:13px;
+}
+/* 动图停住的那一帧保持干净，别叠底色 */
+body.pt-diary-single .post.diary-post > .content .gx-th video{background:transparent!important;}
+/* 动图：视频上面压一张同尺寸的照片。第一帧还没解出来时看到的是照片，不是黑块；
+   真正出画以后再把它抽掉，所以播放的起点永远是「照片→动起来」，不会黑闪。 */
+body.pt-diary-single .post.diary-post > .content .gx-live{
+  position:relative!important; display:block!important; line-height:0!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-live .gx-live-im{
+  position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+  object-fit:cover!important; display:block!important; margin:0!important;
+  opacity:1; transition:opacity .26s linear;
+  box-shadow:inset 0 0 0 1px rgba(128,128,128,.13);
+}
+body.pt-diary-single .post.diary-post > .content .gx-live.playing .gx-live-im{
+  opacity:0; pointer-events:none;
+}
+
+/* ================= 篇末 v7：这句话就是文章的最后一句，句号是一粒会闪的朱点 =================
+   不再是"句子底下挂一道缝"：线从句子末尾拖出去，线尽头那粒点一记一记地闪。
+   闪是给手机看的——它得让人知道这儿不只是结尾，还是一道门。 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end{
+  margin:clamp(66px,10vw,92px) 0 0!important; padding:0!important; text-indent:0!important;
+  text-align:center!important;
+  font-family:var(--pt-serif)!important;
+  font-size:clamp(17.5px,4.6vw,20px)!important;
+  line-height:1.7!important; font-weight:400!important;
+  letter-spacing:.14em!important; color:var(--pt-ink)!important;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end + p.gx-sign{
+  margin-top:clamp(6px,1.7vw,10px)!important;
+  font-size:9px!important; letter-spacing:.36em!important;
+}
+
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in{
+  all:unset;
+  display:inline-flex; align-items:center; position:relative; cursor:pointer;
+  padding:22px 6px;                    /* 手机上这一整条都能按，不只是那五个字 */
+  font-family:inherit; font-size:inherit; font-weight:inherit; line-height:inherit;
+  letter-spacing:inherit; color:inherit; -webkit-tap-highlight-color:transparent;
+  transition:color .45s cubic-bezier(.2,.7,.2,1);
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-s{
+  display:block; white-space:nowrap;
+}
+/* 话说到这儿，往后是空的：一条发丝线从句子末尾拖出去 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-rule{
+  display:block; width:clamp(34px,11vw,56px); height:1px; flex:none;
+  margin:0 10px 0 11px; background:currentColor; opacity:.22;
+  transform:translateY(.06em);
+  transition:width .6s cubic-bezier(.2,.7,.2,1), opacity .5s;
+}
+/* 线尽头那一粒：不是慢呼吸，是一记一记地闪，像信号，也像这句话的句点 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot{
+  position:relative; display:block; width:6px; height:6px; flex:none;
+  border-radius:50%; background:var(--pt-accent);
+  box-shadow:0 0 12px 2px rgba(180,68,44,.42);
+  animation:gxEndBlink 3.4s linear infinite;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot::after{
+  content:""; position:absolute; left:50%; top:50%;
+  width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%;
+  border:1px solid var(--pt-accent); opacity:0;
+  animation:gxEndRipple 3.4s linear infinite;
+}
+@keyframes gxEndBlink{
+  0%,44%{opacity:.44; transform:scale(.82);}
+  50%{opacity:1; transform:scale(1.75);}
+  56%{opacity:.62; transform:scale(1.1);}
+  62%{opacity:1; transform:scale(1.6);}
+  70%,100%{opacity:.44; transform:scale(.82);}
+}
+@keyframes gxEndRipple{
+  0%,48%{opacity:0; transform:scale(1);}
+  51%{opacity:.4; transform:scale(1.25);}
+  84%,100%{opacity:0; transform:scale(4.2);}
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover,
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible{
+  color:var(--pt-ink);
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover .gx-end-rule,
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible .gx-end-rule{
+  width:clamp(58px,18vw,96px); opacity:.4;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover .gx-end-dot,
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible .gx-end-dot{
+  animation:none; opacity:1; transform:scale(1.9);
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover .gx-end-dot::after,
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible .gx-end-dot::after{
+  animation:none; opacity:0;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:active .gx-end-dot{
+  transform:scale(1.15);
+}
+/* 门已经开过一回了：点不再闪，安静地留着，还是那句话的句号 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end.done .gx-end-dot{
+  animation:none; opacity:.72; transform:scale(1.15);
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end.done .gx-end-dot::after{animation:none; opacity:0;}
+body.pt-diary-single .post.diary-post > .content > p.gx-end.done .gx-end-rule{
+  width:clamp(58px,18vw,96px);
+}
+/* 点下去那一下：句子先让开，线从朱点向左一路划出去，不把字划穿 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-s,
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-rule{
+  opacity:0; transition:opacity .46s ease .1s;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-dot{
+  opacity:1; animation:none; transform:scale(1.5);
+  transition:transform .3s ease;
+}
+/* 线飞起来的那一下，原地的点把光交给线上的那一粒，自己熄掉（快熄，别看着它掉队） */
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped.lifted .gx-end-dot{
+  opacity:0; transition:opacity .16s ease;
+}
+@media (prefers-reduced-motion:reduce){
+  body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot{
+    animation:none; opacity:.85; transform:scale(1.15);
+  }
+  body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot::after{animation:none; opacity:0;}
+}
+
+/* ================= 篇首 v6：一条眉标 + 一句题签，曲子退到幕后 ================= */
+/* 曲目那一行（2021 - LÜCY / 01 / 02）不再显示；.gx-bgm 只留作隐藏音源，
+   页面进来照旧由它接管背景音乐，开头不再有一条会动的曲目行。 */
+body.pt-diary-single .post.diary-post > .content .gx-bgm{display:none!important;}
+
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi{
+  margin:clamp(24px,3.4vw,36px) 0 clamp(30px,3.8vw,44px)!important;
+  padding:0!important; text-indent:0!important; text-align:left!important;
+}
+/* 眉标：朱点起头，后面拉一条发丝线到版心右缘 */
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi p.gx-epi-k{
+  display:flex!important; align-items:center!important;
+  margin:0 0 clamp(12px,1.4vw,16px)!important; padding:0!important; text-indent:0!important;
+  font-family:var(--pt-mono)!important; font-size:9px!important; line-height:1!important;
+  letter-spacing:.3em!important; text-transform:uppercase!important; color:var(--pt-ink-3)!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi p.gx-epi-k::before{
+  content:""; width:4px; height:4px; background:var(--pt-accent); margin-right:10px; flex:none;
+}
+/* 题签主体：比标题轻一档，是题记不是第二行标题 */
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi-t{
+  font-size:clamp(21px,5vw,25px)!important;
+  line-height:1.5!important;
+  letter-spacing:.05em!important;
+}
+body.pt-diary-single .post.diary-post > .content .gx-body .gx-epi-d{
+  margin-right:.18em!important;
+}
+/* ================= 门：全屏层 ================= */
+
+#gxDoor{position:fixed; inset:0; z-index:9996; display:none; -webkit-tap-highlight-color:transparent;
+  touch-action:pan-y; overscroll-behavior:contain;}
+#gxDoor.on{display:block;}
+/* 门开的时候顶栏让开，免得右上角那个 × 正好压在「明暗」上
+   （这条栏是 .pt-bar，不是主题的 #header——以前写错了对象，所以它一直没让开） */
+body.gx-door-on #header{opacity:0!important; pointer-events:none!important; transition:opacity .26s ease;}
+body.gx-door-on #footer{opacity:0!important; transition:opacity .26s ease;}
+body.gx-door-on .pt-bar{opacity:0!important; pointer-events:none!important; transform:translateY(-6px); transition:opacity .36s ease, transform .36s ease;}
+body.gx-door-on .pt-foot{opacity:0!important; pointer-events:none!important; transition:opacity .36s ease;}
+#gxDoor .gx-door-veil{
+  position:absolute; inset:0; background:rgba(247,245,240,.8);
+  -webkit-backdrop-filter:blur(18px) saturate(.92); backdrop-filter:blur(18px) saturate(.92);
+  opacity:0; transition:opacity .54s cubic-bezier(.2,.7,.2,1);
+}
+html[data-theme="dark"] #gxDoor .gx-door-veil{background:rgba(10,9,8,.72);}
+#gxDoor.show .gx-door-veil{opacity:1;}
+
+/* 进入：点下去那一下，一条线从句子末尾的朱点向左拉开、由墨转朱；
+   接着这条线自己抬到屏幕正中、向两头铺成时间轴——它不消失，它是那根轴的前身。
+   雾最后才起来，只管把底下的文章压下去。 */
+#gxDoor .gx-door-sweep{
+  position:absolute; right:0; top:50%; height:1px; width:0; z-index:2;
+  background:var(--pt-ink-2); opacity:0; pointer-events:none;
+  transition:width .5s cubic-bezier(.3,0,.16,1), background .38s ease, opacity .34s ease, box-shadow .4s ease;
+  will-change:top, right, width;
+}
+/* 飞行中的那段线得先看得见：暗底上一根 1px 的暗朱是看不见的，给它加粗到 1.5px 并带一圈暖光 */
+#gxDoor .gx-door-sweep.run{
+  opacity:1; background:var(--pt-accent); height:1.5px;
+  box-shadow:0 0 9px 1px color-mix(in srgb, var(--pt-accent) 46%, transparent);
+}
+/* 线右端那一粒点：它接过入口那颗朱点，跟着线一路飞上去 */
+#gxDoor .gx-door-sweep::before{
+  content:""; position:absolute; right:-2.5px; top:50%; width:5px; height:5px;
+  margin-top:-2.5px; border-radius:50%; background:inherit; box-shadow:0 0 8px rgba(180,68,44,.4);
+}
+/* 抬到中间、铺满之后，朱色退成刻度尺的那层灰，好让轴原地接上；
+   线上那粒点同时交还给轴自己的滑块与终点，免得两头各挂一颗 */
+#gxDoor .gx-door-sweep.cool{background:var(--pt-rule-soft); opacity:.95; height:1px; box-shadow:none;}
+#gxDoor .gx-door-sweep.cool::before{opacity:0; transition:opacity .3s ease;}
+#gxDoor .gx-door-sweep.gone{opacity:0; transition:opacity .34s ease;}
+
+#gxDoor p{
+  margin:0!important; padding:0!important; text-indent:0!important; text-align:left!important;
+  font-family:var(--pt-sans)!important; font-size:14px!important; line-height:1.7!important;
+  font-weight:400!important; letter-spacing:normal!important; color:var(--pt-ink)!important;
+}
+#gxDoor .gx-door-lock,#gxDoor .gx-door-board{
+  position:absolute; left:50%; top:50%; width:min(92vw,430px);
+  transform:translate(-50%,-50%);
+  transition:opacity .55s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .55s;
+}
+/* 锁板压在下一层，板子在上层：解开时锁板必须真的退场，
+   否则那根刻度会从板子背后透出来（手机上偶发就是这么来的）。 */
+#gxDoor .gx-door-lock{z-index:1; opacity:0; pointer-events:none; isolation:isolate;}
+#gxDoor .gx-door-board{z-index:3;}
+/* 解开的那一下：锁上的字、读数、刻度一起退场，先留一片空 */
+#gxDoor.unlock .gx-door-lock{
+  opacity:0; pointer-events:none; visibility:hidden;
+  transform:translate(-50%,-50%) translateY(-12px) scale(.986);
+  transition:opacity .42s cubic-bezier(.4,0,.6,1), transform .6s cubic-bezier(.4,0,.6,1), visibility 0s linear .5s;
+}
+/* 线走到头之后：年份先在两端浮出来，轴再从中间向两头长开，滑块最后落定 */
+#gxDoor.built:not(.unlock) .gx-door-lock{
+  opacity:1; pointer-events:auto; transition:opacity .5s cubic-bezier(.2,.7,.2,1);
+}
+#gxDoor .gx-door-tl span{opacity:0; transform:translateY(8px); letter-spacing:.5em;}
+#gxDoor.built .gx-door-tl span{
+  opacity:1; transform:none; letter-spacing:.22em;
+  transition:opacity .62s ease, transform .74s cubic-bezier(.2,.7,.2,1), letter-spacing .95s cubic-bezier(.2,.7,.2,1);
+}
+#gxDoor.built .gx-door-tl span:last-child{transition-delay:.14s;}
+/* 轴不再从中间剪开重长一遍：那条线已经把它长出来了，这里只让刻度显影 */
+#gxDoor .gx-door-axis{clip-path:none; opacity:0;}
+#gxDoor.built .gx-door-axis{opacity:1; transition:opacity .5s ease;}
+/* 长完就摘掉裁剪：不然滑块走到两头会被裁掉半边 */
+#gxDoor.grown .gx-door-axis{clip-path:none; transition:none;}
+#gxDoor .gx-door-knob{opacity:0;}
+#gxDoor.built .gx-door-knob{opacity:.9; transition:opacity .42s ease .52s;}
+/* 留言板本来在很远的地方，等那句话穿过镜头才落到眼前 */
+#gxDoor .gx-door-board{
+  top:47%;
+  opacity:0; pointer-events:none; filter:blur(4px);
+  transform:translate(-50%,-50%) translateY(20px) scale(.988);
+}
+#gxDoor.through .gx-door-board{
+  opacity:1; pointer-events:auto; filter:blur(0);
+  transform:translate(-50%,-50%);
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1) .5s, transform 1s cubic-bezier(.2,.7,.2,1) .5s, filter .9s ease .5s;
+}
+#gxDoor.instant .gx-door-board,
+#gxDoor.instant .gx-door-lock,
+#gxDoor.instant .gx-door-via{transition:none!important;}
+/* 本会话直进留言：锁板整块撤掉，连一根线都不许留在板子后面 */
+#gxDoor.instant .gx-door-lock{display:none!important;}
+
+/* 解出来之后，两句话分两次单独落在屏中央：
+   先「因为你的滑动，时间才有了刻度」，它退下去，再「既然停下来了，就留点什么吧」。 */
+#gxDoor .gx-door-via{
+  position:absolute; left:50%; top:50%; width:min(88vw,560px); z-index:2;
+  margin:0!important; padding:0!important; text-align:center!important;
+  font-family:var(--pt-serif)!important;
+  font-size:clamp(19px,4.9vw,25px)!important; line-height:1.85!important;
+  letter-spacing:.1em!important; font-weight:400!important; color:var(--pt-ink)!important;
+  opacity:0; filter:blur(11px); pointer-events:none;
+  transform:translate(-50%,-50%) scale(.97);
+  transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.15s cubic-bezier(.2,.7,.2,1), filter 1s cubic-bezier(.2,.7,.2,1);
+}
+#gxDoor.via .gx-door-via,
+#gxDoor.via2 .gx-door-via{opacity:1; filter:blur(0); transform:translate(-50%,-50%) scale(1);}
+#gxDoor .gx-door-via .gx-via-l{
+  display:block; opacity:0; filter:blur(9px); transform:translateY(15px);
+  transition:opacity .95s cubic-bezier(.2,.7,.2,1), transform 1.05s cubic-bezier(.2,.7,.2,1), filter .95s cubic-bezier(.2,.7,.2,1);
+}
+#gxDoor.via .gx-door-via .gx-via-l:nth-child(1){opacity:1; filter:blur(0); transform:none;}
+#gxDoor.via2 .gx-door-via .gx-via-l:nth-child(1){opacity:0; filter:blur(8px); transform:translateY(-16px);}
+#gxDoor.via2 .gx-door-via .gx-via-l:nth-child(2){opacity:1; filter:blur(0); transform:none;}
+#gxDoor .gx-door-via .gx-via-l:nth-child(2){
+  font-size:.92em!important; color:var(--pt-ink)!important;
+}
+#gxDoor.through .gx-door-via{
+  opacity:0; filter:blur(10px);
+  transform:translate(-50%,-50%) scale(1.14);
+  transition:opacity .62s cubic-bezier(.4,0,.7,.2), transform .7s cubic-bezier(.4,0,.7,.2), filter .62s cubic-bezier(.4,0,.7,.2);
+}
+
+/* 锁板上只剩一根轴：左边二〇二六，右边二〇二七；拖过一个月，那个月的数字自己亮起来。
+   没有眉标、没有说明、没有读数——门开着，怎么走自己看。 */
+#gxDoor .gx-door-lock{width:min(84vw,360px);}
+#gxDoor .gx-door-tl{
+  display:flex; justify-content:space-between; align-items:baseline;
+  margin:0 0 14px!important;
+  font-family:var(--pt-mono)!important; font-size:10px!important; line-height:1!important;
+  letter-spacing:.22em!important; color:var(--pt-ink-3)!important;
+}
+#gxDoor .gx-door-tl span:last-child{color:var(--pt-ink-2); opacity:.9;}
+#gxDoor .gx-door-mo{
+  position:absolute; top:calc(50% + 10px); transform:translateX(-50%);
+  font-family:var(--pt-mono)!important; font-size:10px!important; line-height:1!important;
+  letter-spacing:0!important; color:var(--pt-ink-2)!important; font-weight:400!important;
+  opacity:0; transition:opacity .28s linear; pointer-events:none;
+}
+#gxDoor .gx-door-k{
+  display:flex; align-items:center; margin:0 0 20px!important;
+  font-family:var(--pt-mono)!important; font-size:9px!important; line-height:1!important;
+  letter-spacing:.28em!important; text-transform:uppercase!important; color:var(--pt-ink-3)!important;
+}
+#gxDoor .gx-door-k i{width:4px; height:4px; background:var(--pt-accent); margin-right:9px; flex:none;}
+#gxDoor .gx-door-say{
+  font-family:var(--pt-serif)!important; font-size:clamp(16px,4.2vw,18px)!important;
+  line-height:1.95!important; letter-spacing:.05em!important; color:var(--pt-ink)!important;
+}
+#gxDoor .gx-door-bs{margin-bottom:22px!important;}
+
+#gxDoor .gx-door-axis{
+  position:relative; height:46px; margin:20px 30px 2px!important; cursor:ew-resize; touch-action:none;
+  background-image:repeating-linear-gradient(90deg, var(--pt-rule-soft) 0 .5px, transparent .5px 8.3333%);
+  background-size:100% 7px; background-position:0 50%; background-repeat:no-repeat;
+}
+/* 底子那根线永远是灰的，只当刻度尺用 */
+#gxDoor .gx-door-axis::before{
+  content:""; position:absolute; left:0; right:0; top:50%; height:1px;
+  background:var(--pt-rule-soft); opacity:.92;
+}
+/* 走过的这一段是被点着的：刻度、主线一起亮，越挨着球越热，身后拖着余温 */
+#gxDoor .gx-door-lit{
+  position:absolute; left:0; right:0; top:0; bottom:0; pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,#000 0 calc(var(--p,0) * 1%),transparent calc(var(--p,0) * 1%) 100%);
+  mask-image:linear-gradient(to right,#000 0 calc(var(--p,0) * 1%),transparent calc(var(--p,0) * 1%) 100%);
+  background-image:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--pt-accent) 44%, transparent) 0 .5px, transparent .5px 8.3333%),
+    linear-gradient(to right,
+      color-mix(in srgb, var(--pt-accent) 20%, transparent) 0,
+      color-mix(in srgb, var(--pt-accent) 60%, transparent) 38%,
+      color-mix(in srgb, var(--pt-accent) 92%, transparent) 82%,
+      var(--pt-accent) 100%);
+  background-size:100% 7px, calc(var(--p,0) * 1%) 1.2px;
+  background-position:0 50%, 0 50%;
+  background-repeat:no-repeat, no-repeat;
+  opacity:.94;
+  transition:opacity .32s ease;
+}
+/* 它不是画上去的一条红线，是一段真的在发亮的线：底下压一层虚光 */
+#gxDoor .gx-door-lit::before{
+  content:""; position:absolute; left:0; top:calc(50% - 1px); height:2px;
+  width:calc(var(--p,0) * 1%);
+  background:linear-gradient(to right,
+    color-mix(in srgb, var(--pt-accent) 4%, transparent) 0,
+    color-mix(in srgb, var(--pt-accent) 34%, transparent) 26%,
+    color-mix(in srgb, var(--pt-accent) 84%, transparent) 74%,
+    var(--pt-accent) 100%);
+  filter:blur(2.6px); opacity:.88;
+  transition:opacity .3s ease, filter .3s ease;
+}
+#gxDoor.grab .gx-door-lit{opacity:1;}
+#gxDoor.grab .gx-door-lit::before{opacity:1; filter:blur(3.2px);}
+/* 白昼里光晕会糊，收薄一点 */
+html[data-theme="light"] #gxDoor .gx-door-lit::before{opacity:.4; filter:blur(1.7px);}
+html[data-theme="light"] #gxDoor .gx-door-knob{box-shadow:0 0 7px 0 rgba(180,68,44,.26);}
+html[data-theme="light"] #gxDoor.grab .gx-door-knob{box-shadow:0 0 11px 1px rgba(180,68,44,.34);}
+#gxDoor .gx-door-axis::after{
+  content:""; position:absolute; right:-2px; top:calc(50% - 1.5px); width:3px; height:3px;
+  border-radius:50%; background:var(--pt-accent); opacity:.3; transition:opacity .4s;
+}
+#gxDoor.near .gx-door-axis::after{opacity:.85;}
+/* 滑块：一颗完整的朱点；拖的时候亮的是那条线，球本身不往右喷光 */
+#gxDoor .gx-door-knob{
+  position:absolute; left:0; top:50%; width:9px; height:9px; margin:-4.5px 0 0 -4.5px;
+  border-radius:50%; background:var(--pt-accent); display:block; opacity:.9;
+  box-shadow:0 0 11px 1px rgba(180,68,44,.32);
+  transition:box-shadow .35s, transform .35s, opacity .35s;
+}
+#gxDoor .gx-door-knob::before{display:none;}
+#gxDoor .gx-door-knob::after{content:none;}
+#gxDoor.grab .gx-door-knob{
+  transform:scale(1.4); opacity:1;
+  box-shadow:0 0 16px 3px rgba(180,68,44,.46);
+}
+/* 手上正拖着刻度的时候，右上角那个 × 不许接招：滑到它身上再松手也不能把门关掉 */
+#gxDoor.grab .gx-door-x{pointer-events:none; opacity:.2;}
+/* 没一口气拉到底就松手：轴抖一下，然后退回起点 */
+#gxDoor .gx-door-axis.shake{animation:gxAxisShake .34s cubic-bezier(.36,.07,.19,.97) both;}
+@keyframes gxAxisShake{
+  10%,90%{transform:translateX(-2px);}
+  30%,70%{transform:translateX(3px);}
+  50%{transform:translateX(-4px);}
+}
+#gxDoor .gx-door-rd{
+  position:absolute; right:0; top:0;
+  font-family:var(--pt-mono)!important; font-size:10px!important; letter-spacing:.1em!important;
+  color:var(--pt-ink-2)!important;
+}
+#gxDoor .gx-door-x{
+  position:absolute; right:max(16px, env(safe-area-inset-right)); top:max(14px, env(safe-area-inset-top));
+  width:40px; height:40px; padding:0; border:0; background:transparent;
+  color:var(--pt-ink-3); font-family:var(--pt-sans); font-size:20px; line-height:1; cursor:pointer;
+}
+#gxDoor .gx-door-x:hover{color:var(--pt-ink);}
+
+#gxDoor .gx-door-name,#gxDoor .gx-door-txt{
+  display:block; width:100%; box-sizing:border-box; border:1px solid var(--pt-rule);
+  border-radius:0; background:transparent; color:var(--pt-ink);
+  font-family:var(--pt-sans); font-size:14px; line-height:1.7; padding:9px 12px;
+  outline:none; -webkit-appearance:none; appearance:none;
+}
+#gxDoor .gx-door-name{margin-bottom:10px;}
+#gxDoor .gx-door-txt{min-height:78px; resize:none;}
+#gxDoor .gx-door-name::placeholder,#gxDoor .gx-door-txt::placeholder{color:var(--pt-ink-3);}
+#gxDoor .gx-door-name:focus,#gxDoor .gx-door-txt:focus{border-color:var(--pt-accent);}
+#gxDoor .gx-door-foot{display:flex; align-items:center; justify-content:space-between; margin-top:12px;}
+#gxDoor .gx-door-hint{
+  min-height:12px; font-family:var(--pt-mono); font-size:9px;
+  letter-spacing:.16em; color:var(--pt-ink-3);
+}
+#gxDoor .gx-door-send{
+  border:0; border-radius:0; background:var(--pt-accent); color:#fff;
+  font-family:var(--pt-sans); font-size:13px; letter-spacing:.16em;
+  padding:9px 20px; cursor:pointer; -webkit-appearance:none; appearance:none;
+}
+#gxDoor .gx-door-send{font-weight:500;}
+#gxDoor .gx-door-send:active{opacity:.8;}
+
+#gxDoor .gx-door-list{
+  list-style:none!important; margin:24px 0 0!important; padding:0!important;
+  max-height:29vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  border-top:1px solid var(--pt-rule-soft);
+}
+#gxDoor .gx-door-list li{
+  list-style:none!important; margin:0!important; padding:12px 0!important;
+  border-bottom:1px solid var(--pt-rule-soft);
+}
+#gxDoor .gx-door-mt{
+  display:flex; align-items:baseline; justify-content:space-between;
+  margin:0 0 5px!important;
+  font-family:var(--pt-mono)!important; font-size:9px!important;
+  letter-spacing:.14em!important; color:var(--pt-ink-3)!important;
+}
+#gxDoor .gx-door-mt b{font-weight:400; color:var(--pt-ink-2)!important; letter-spacing:.1em;}
+#gxDoor .gx-door-mc{
+  margin:0!important; font-family:var(--pt-sans)!important; font-size:13.5px!important;
+  line-height:1.8!important; color:var(--pt-ink)!important; word-break:break-word;
+}
+#gxDoor .gx-door-empty{
+  color:var(--pt-ink-3)!important; font-size:12px!important; padding:18px 0!important;
+}
+
+@media (max-width:520px){
+  #gxDoor .gx-door-lock,#gxDoor .gx-door-board{width:86vw;}
+  #gxDoor .gx-door-list{max-height:26vh;}
+}
+/* ================= 门 · v1.1：把雾压实，四周收暗，面板放宽 ================= */
+#gxDoor .gx-door-veil{
+  background-color:rgba(247,245,240,.9);
+  background-image:radial-gradient(125% 95% at 50% 44%, rgba(0,0,0,0) 34%, rgba(0,0,0,.16) 100%);
+}
+html[data-theme="dark"] #gxDoor .gx-door-veil{
+  background-color:rgba(10,9,8,.88);
+  background-image:radial-gradient(125% 95% at 50% 44%, rgba(0,0,0,0) 34%, rgba(0,0,0,.34) 100%);
+}
+#gxDoor .gx-door-lock,#gxDoor .gx-door-board{width:min(92vw,430px);}
+#gxDoor .gx-door-send{box-sizing:border-box; padding:8px 16px; font-size:12px; letter-spacing:.1em;}
+#gxDoor .gx-door-tip{letter-spacing:.2em;}
+/* 门 · v2.1：入口不再呼吸（呼吸等于提前剧透）；键盘顶上来时把板子往上收 */
+#gxDoor.kb .gx-door-board{top:34%;}

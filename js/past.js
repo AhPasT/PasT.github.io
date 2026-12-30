@@ -148,6 +148,8 @@
         var dup = null;
         Array.prototype.forEach.call(dc.querySelectorAll('*'), function (el) {
           if (dup || el === h1 || h1.contains(el)) return;
+          /* 篇末那句「感谢，亦感念」是刻意重复一次的收口，不算同名标题 */
+          if (el.closest && el.closest('.gx-end')) return;
           if ((el.textContent || '').trim() !== title) return;
           var fs = parseFloat(getComputedStyle(el).fontSize) || 0;
           if (fs >= 18) dup = el;
@@ -754,4 +756,5 @@
       for (i = 0; i < kids.length; i++) kids[i].style.animation = '';
     });
   }
+
 })();

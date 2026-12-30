@@ -96,6 +96,24 @@
   .mini{font-size:12px;padding:4px 8px;border:1px solid var(--line);background:none;cursor:pointer;font-family:inherit;color:var(--soft)}
   .mini:hover{border-color:var(--red);color:var(--red)}
 
+  /* 门 · 账：桌面是表，手机是卡片 */
+  .gl{border-top:1px solid var(--line);margin-top:4px}
+  .gl .ghd{display:none}
+  .gl .row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .gl .gt{font:11.5px/1.6 "SF Mono",Menlo,monospace;color:var(--soft)}
+  .gl .ge{font-size:12px;text-align:right;color:var(--ink);letter-spacing:.06em}
+  .gl .gp{grid-column:1/-1;font:11px/1.65 "SF Mono",Menlo,monospace;color:#7d7368;word-break:break-all}
+  .gl .gd{grid-column:1/-1;font-size:11px;line-height:1.6;color:var(--soft)}
+  .gl .empty{padding:26px 0;color:var(--soft);font-size:13.5px}
+  @media(min-width:721px){
+    .gl .ghd{display:grid;grid-template-columns:126px 60px minmax(0,1fr) 58px 200px;gap:16px;
+      padding:9px 0;font-size:11.5px;letter-spacing:.1em;color:var(--soft);border-bottom:1px solid var(--line)}
+    .gl .row{grid-template-columns:126px 60px minmax(0,1fr) 58px 200px;gap:16px;align-items:start}
+    .gl .gp,.gl .gd{grid-column:auto}
+    .gl .ge{text-align:left}
+    .gl .gp{font-size:12px}
+  }
+
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:8px 16px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
   .toast.on{opacity:1}
   .modal{position:fixed;inset:0;background:rgba(30,26,22,.4);display:none;z-index:8}
@@ -207,6 +225,7 @@
 <div class="tabs" id="tabs" hidden>
   <div class="tab on" data-view="vis">访问</div>
   <div class="tab" data-view="cmt">留言</div>
+  <div class="tab" data-view="door">门</div>
 </div>
 
 <main id="app-vis" hidden>
@@ -291,6 +310,35 @@
   <p class="note">删除是真删库，隐藏只是站点上看不见，这里始终留着。</p>
 </main>
 
+<main id="app-door" hidden>
+  <div class="sum">
+    <div>
+      <b id="d-open">0</b><span class="k">次看过这道门</span><span class="sep">/</span>
+      <b id="d-ent">0</b><span class="k">次走进来</span><span class="sep">/</span>
+      <b id="d-word">0</b><span class="k">句话留下</span>
+    </div>
+    <div class="alt" id="d-alt"></div>
+  </div>
+
+  <div class="gate" id="dgate" hidden style="margin:5vh auto 0;max-width:300px">
+    <input id="dpass" type="password" placeholder="门槛上的口令" autocomplete="off">
+    <button id="dgo">看账</button>
+  </div>
+
+  <div id="dwrap" hidden>
+    <div class="bar">
+      <button id="drefresh">刷新</button>
+      <span class="alt" id="dsay" style="font-size:12.5px;color:var(--soft)"></span>
+    </div>
+    <div class="gl">
+      <div class="ghd"><span>时间（UTC+8）</span><span>事件</span><span>页面</span><span>屏宽</span><span>设备</span></div>
+      <div id="drows"></div>
+    </div>
+  </div>
+
+  <p class="note">「看过」是点开了旅途末尾那一道门；「走进来」是把刻度一口气拉到了二〇二七；「留下」是往里面丢了一句话。只记事件不记 IP，同一台设备按一个访客号去重。</p>
+</main>
+
 <div class="modal" id="modal"><div class="sheet">
   <button class="close" id="mclose">×</button>
   <h2>一个人的全部轨迹</h2>
@@ -303,7 +351,15 @@
 (function(){
   var API='/c';
   var T=sessionStorage.getItem('ptc-admin')||'';
-  var view='vis';
+  var DK=sessionStorage.getItem('gx-door-k')||'';
+  var view=location.hash==='#door'?'door':'vis';
+  /* 老书签 /door-admin?k=… 会被重定向到这里，口令顺手收下，别让人再输一遍 */
+  (function(){
+    var m=(location.search.match(/[?&]k=([^&]+)/)||[])[1];
+    if(!m) return;
+    DK=decodeURIComponent(m); sessionStorage.setItem('gx-door-k',DK); view='door';
+    try{ history.replaceState(null,'',location.pathname+'#door'); }catch(e){}
+  })();
   var page=1,total=0,size=50;
   var vpage=1,vtotal=0,vsize=20,vdays=1,vdev='';
 
@@ -326,8 +382,12 @@
     $('#tabs').hidden=!T;
     $('#app-vis').hidden=!(T&&view==='vis');
     $('#app-cmt').hidden=!(T&&view==='cmt');
+    $('#app-door').hidden=!(T&&view==='door');
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x.dataset.view===view);});
     if(!T)return;
-    if(view==='vis'){loadVStats();loadVisits(1);loadCF();}else{loadStats();load(1);}
+    if(view==='vis'){loadVStats();loadVisits(1);loadCF();}
+    else if(view==='door'){loadDoor();}
+    else{loadStats();load(1);}
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(tb){
     tb.onclick=function(){
@@ -536,6 +596,51 @@
       $('#pageinfo').textContent=page+' / '+pages+'　共 '+total+' 条';
     });
   }
+
+  /* ---------- 门 · 账：/admin 里的第三个板块，不再单开一个页面 ---------- */
+  function doorFetch(qs){ return fetch('/api/door-log'+qs).then(function(r){return r.json();}); }
+  function dev(u){
+    if(!u) return '—';
+    var os=/iPhone|iPad|iPod/.test(u)?'iOS':(/Android/.test(u)?'Android':(/Mac OS X/.test(u)?'macOS':(/Windows/.test(u)?'Windows':'其他')));
+    var br=/Edg\//.test(u)?'Edge':(/Chrome\//.test(u)?'Chrome':(/Firefox\//.test(u)?'Firefox':(/Safari\//.test(u)?'Safari':'其他')));
+    return os+' · '+br;
+  }
+  function loadDoor(){
+    var g=$('#dgate'), w=$('#dwrap');
+    if(!DK){ g.hidden=false; w.hidden=true; return; }
+    g.hidden=true; w.hidden=false;
+    doorFetch('?stat=1&k='+encodeURIComponent(DK)).then(function(d){
+      if(d.err==='forbidden'){ DK=''; sessionStorage.removeItem('gx-door-k'); g.hidden=false; w.hidden=true; toast('口令不对'); return; }
+      if(d.err){ toast(d.err); return; }
+      $('#d-open').textContent=d.open||0;
+      $('#d-ent').textContent=d.entered||0;
+      $('#d-word').textContent=d.words||0;
+    });
+    doorFetch('?k='+encodeURIComponent(DK)).then(function(list){
+      if(!Array.isArray(list)) return;
+      var evn={open:'看过',enter:'进来',word:'留下'}, uniq={}, uv=0;
+      list.forEach(function(x){ if(x&&x.id&&!uniq[x.id]){uniq[x.id]=1;uv++;} });
+      $('#d-alt').textContent='明细 '+list.length+' 条　·　去重访客 '+uv+' 位';
+      var rows=$('#drows'); rows.innerHTML='';
+      list.slice().reverse().slice(0,300).forEach(function(x){
+        var el=document.createElement('div'); el.className='row';
+        el.innerHTML='<div class="gt">'+fmt(x.t||Date.now())+'</div>'+
+          '<div class="ge">'+(evn[x.e]||x.e||'')+'</div>'+
+          '<div class="gp">'+esc(dec(x.p||''))+'</div>'+
+          '<div class="gd">'+(x.w?(x.w+'px · '):'')+esc(dev(x.u||''))+'</div>';
+        rows.appendChild(el);
+      });
+      if(!list.length){ rows.innerHTML='<div class="empty">还没有人走到这道门口。</div>'; }
+      var now=new Date();
+      $('#dsay').textContent='更新 '+pad(now.getHours())+':'+pad(now.getMinutes());
+    }).catch(function(){});
+  }
+  $('#dgo').onclick=function(){
+    var v=$('#dpass').value.trim(); if(!v) return;
+    DK=v; sessionStorage.setItem('gx-door-k',v); loadDoor();
+  };
+  $('#dpass').addEventListener('keydown',function(e){if(e.key==='Enter')$('#dgo').click();});
+  $('#drefresh').onclick=function(){loadDoor();};
 
   $('#go').onclick=function(){
     fetch(API+'/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pass:$('#pass').value.trim()})})
