@@ -1042,6 +1042,7 @@
     ui();
     setTimeout(sweepStale, 800); /* 新页脚本若又建了实例，一并清掉 */
     document.documentElement.classList.remove('pt-nav');
+    document.title = doc.title; /* 换页后难免有脚本把标题改回站点名，末尾再正一次 */
     document.dispatchEvent(new CustomEvent('pt:navigated', { detail: { url: url } }));
     prefetchWhenQuiet(400); /* 当前页的图先下来，安顿好了再预取；下面再补一次拿后插入的链接 */
     whenIdle(function () { if (pageQuiet()) prefetchNeighbors(); }, 2600);
