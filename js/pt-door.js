@@ -135,11 +135,14 @@
         sw.style.top = (ar.top + ar.height / 2 - 0.5) + 'px';
         sw.style.right = (vw2 - ar.right) + 'px';
         sw.style.width = ar.width + 'px';
-        /* 先以朱色飞上去，快落地时才冷成刻度尺的灰，好让轴原地接住 */
-        setTimeout(function () { sw.classList.add('cool'); }, 640);
+        /* 飞过去的这一段自己就是轴的前身。等它冷成刻度尺的灰，再收掉——
+           轴一显影，它立刻退场，不在轴上叠一根更亮的 1.5px 旧线。 */
+        setTimeout(function () {
+          sw.classList.add('cool');
+          setTimeout(function () { sw.classList.add('gone'); }, 560);
+        }, 640);
       }, 520);
     }
-    setTimeout(function () { sw.classList.add('gone'); }, 1780);
   }
   function openDoor(skip) {
     var b = box(); if (!b) return;
@@ -182,7 +185,9 @@
     clearTimeout(st1); clearTimeout(st2); clearTimeout(st3);
     clearTimeout(st4); clearTimeout(st5); clearTimeout(st6);
     var sw = q('[data-sweep]');
-    if (sw) { sw.classList.remove('run', 'gone'); sw.style.width = '0px'; }
+    /* cool 也要摘：灰底和头上那粒点的 opacity:0 会留在元素上，
+       不摘的话第二次进门，飞出去的那根线是灰的、还不带点。 */
+    if (sw) { sw.classList.remove('run', 'gone', 'cool'); sw.style.width = '0px'; }
     var endp = document.querySelector('.gx-end');
     if (endp) endp.classList.remove('sweeped', 'lifted');
     opened = false;

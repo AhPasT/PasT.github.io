@@ -983,16 +983,19 @@ body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover,
 body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible{
   color:var(--pt-ink);
 }
-body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover .gx-end-rule,
-body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible .gx-end-rule{
+/* 悬停那点反应只在「还没进门」的时候算数：
+   手指按住入口不放时浏览器会一直维持 :hover，若不加这道闸，
+   它会把已经淡到 0 的那根发丝线重新点亮成 .4 的宽线——轴都出来了，正文里还挂着一条白线。 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:hover .gx-end-rule,
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:focus-visible .gx-end-rule{
   width:clamp(58px,18vw,96px); opacity:.4;
 }
-body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover .gx-end-dot,
-body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible .gx-end-dot{
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:hover .gx-end-dot,
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:focus-visible .gx-end-dot{
   animation:none; opacity:1; transform:scale(1.9);
 }
-body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:hover .gx-end-dot::after,
-body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:focus-visible .gx-end-dot::after{
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:hover .gx-end-dot::after,
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:focus-visible .gx-end-dot::after{
   animation:none; opacity:0;
 }
 body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in:active .gx-end-dot{
@@ -1006,10 +1009,13 @@ body.pt-diary-single .post.diary-post > .content > p.gx-end.done .gx-end-dot::af
 body.pt-diary-single .post.diary-post > .content > p.gx-end.done .gx-end-rule{
   width:clamp(58px,18vw,96px);
 }
-/* 点下去那一下：句子先让开，线从朱点向左一路划出去，不把字划穿 */
-body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-s,
-body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-rule{
+/* 点下去那一下：句子先让开，线从朱点向左一路划出去，不把字划穿。
+   线比句子走得更急——它是被抽走、接到轴上去了，不在原地留一根白线等轴显影。 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-s{
   opacity:0; transition:opacity .46s ease .1s;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-rule{
+  opacity:0!important; width:0!important; transition:opacity .26s ease, width .3s ease;
 }
 body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-dot{
   opacity:1; animation:none; transform:scale(1.5);
