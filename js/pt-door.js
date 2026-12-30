@@ -101,8 +101,9 @@
     var b = box(); if (!b) return;
     if (b.parentElement !== document.body) document.body.appendChild(b);
   }
-  /* 进入的那条线：从入口句末尾那粒点起步，先向左划到版心左缘，颜色由墨转朱；
-     接着还是这条线，自己抬到屏幕正中、向右铺成那根时间轴的宽度，落地前朱色褪成灰。
+  /* 进入的那条线：入口是一支朝右的箭头，所以线也从箭头杆的左端起步、接着往右划出去，
+     颜色由墨转朱；接着还是这条线，自己抬到屏幕正中、收成那根时间轴。
+     方向跟箭头一致，线是箭头顺着指的方向飞出去，不是倒着往回划。
      轴不在原地重新剪开长一遍——线本身就是轴的前身，所以中间没有断点。 */
   function sweep() {
     var sw = q('[data-sweep]');
@@ -120,20 +121,22 @@
     if (!r || !r.width) return;
     var vw = window.innerWidth || 800;
     sw.style.top = (r.top + r.height / 2 - 0.5) + 'px';
-    sw.style.right = (vw - (r.left + r.width / 2)) + 'px';   /* 线右端压在点的正中心，线头那颗点才和入口那颗重合 */
+    sw.style.left = r.left + 'px';   /* 线左端压在箭头杆的起点上，线从这一头接着往右长 */
     void sw.offsetWidth;                        /* 先把 0 落地，过渡才画得出来 */
     sw.style.transition = '';
     void sw.offsetWidth;
     sw.classList.add('run');
-    var w1 = Math.max(120, r.left + r.width / 2 - 24);
+    /* 线往右划，一直划到轴最终右端的位置为止——这样箭头的头正好落在轴的右端，
+       下一拍轴只要从这一端往左铺开就行，不会先冲过头再缩回来。 */
+    var w1 = Math.max(120, (ar && ar.width ? ar.right : vw - 24) - r.left);
     requestAnimationFrame(function () { sw.style.width = w1 + 'px'; });
     if (ar && ar.width) {
       setTimeout(function () {
         var vw2 = window.innerWidth || vw;
-        if (endp) endp.classList.add('lifted');   /* 原地那粒点把光交给线上的那一粒 */
-        sw.style.transition = 'width .5s cubic-bezier(.34,0,.2,1), top .54s cubic-bezier(.34,0,.2,1), right .5s cubic-bezier(.34,0,.2,1), background .46s ease, opacity .3s ease';
+        if (endp) endp.classList.add('lifted');   /* 原地那头把光交给线上的这一头 */
+        sw.style.transition = 'width .5s cubic-bezier(.34,0,.2,1), top .54s cubic-bezier(.34,0,.2,1), left .5s cubic-bezier(.34,0,.2,1), background .46s ease, opacity .3s ease';
         sw.style.top = (ar.top + ar.height / 2 - 0.5) + 'px';
-        sw.style.right = (vw2 - ar.right) + 'px';
+        sw.style.left = ar.left + 'px';
         sw.style.width = ar.width + 'px';
         /* 飞过去的这一段自己就是轴的前身。等它冷成刻度尺的灰，再收掉——
            轴一显影，它立刻退场，不在轴上叠一根更亮的 1.5px 旧线。 */

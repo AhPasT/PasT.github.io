@@ -96,6 +96,17 @@
   .mini{font-size:12px;padding:4px 8px;border:1px solid var(--line);background:none;cursor:pointer;font-family:inherit;color:var(--soft)}
   .mini:hover{border-color:var(--red);color:var(--red)}
 
+  /* 门：并进「访问」的流和「留言」单子里的那几行，和单开的那一栏是同一份账 */
+  .dline{margin:-4px 0 20px;font-size:12px;color:var(--soft);line-height:1.95;letter-spacing:.02em}
+  .dline .dl{display:inline-block;font:9.5px/1 "SF Mono",Menlo,monospace;letter-spacing:.12em;color:var(--red);border:1px solid #e2c8b8;padding:3px 4px;margin-right:9px;vertical-align:1px}
+  .dline b{font-weight:500;color:var(--ink);font-family:"SF Mono",Menlo,monospace;margin:0 1px}
+  tr.gdoor{background:rgba(180,68,44,.02)}
+  tr.gdoor .ttl{color:var(--red)}
+  tr.gdoor .badge{margin-left:0;margin-right:7px}
+  tr.gdoor-body td.gbody{padding:0 0 14px;font-size:13px;line-height:1.8;color:var(--ink);white-space:pre-wrap;word-break:break-word;border:0}
+  .cl .row.from-door{background:rgba(180,68,44,.016)}
+  .cl .row.from-door .cn .badge{color:var(--red);border-color:#e2c8b8}
+
   /* 门 · 账：桌面是表，手机是卡片 */
   .gl{border-top:1px solid var(--line);margin-top:4px}
   .dw{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
@@ -172,6 +183,8 @@
     .mloc{display:inline;margin-left:8px;color:var(--soft)}
     .mloc::before{content:"·";margin-right:6px;color:var(--soft)}
     td.act{position:absolute;right:0;top:11px;width:auto}
+    tbody.v tr.gdoor-body{padding:0 0 12px;border-bottom:1px solid var(--line)}
+    tbody.v tr.gdoor-body td.gbody{padding:0;font-size:13px}
     td.act .del{padding:2px 5px;font-size:11px;line-height:1.3}
     .pager{font-size:12px}
 
@@ -243,6 +256,7 @@
     <div id="vmain"></div>
     <div><div class="spk" id="spark"></div><div class="spkcap" id="spkcap"></div></div>
   </div>
+  <div class="dline" id="vdoor"></div>
 
   <section class="cf" id="cf">
     <div class="chd"><h3>CLOUDFLARE 流量</h3><span class="at" id="cfat">…</span></div>
@@ -317,7 +331,7 @@
     <div id="rows"></div>
   </div>
   <div class="pager"><button id="prev">上一页</button><span id="pageinfo"></span><button id="next">下一页</button></div>
-  <p class="note">删除是真删库，隐藏只是站点上看不见，这里始终留着。</p>
+  <p class="note">删除是真删库，隐藏只是站点上看不见，这里始终留着。门里丢下的话也在这张单子里，标着「门」，删它只动门的账本。</p>
 </main>
 
 <main id="app-door" hidden>
@@ -345,7 +359,7 @@
     </div>
   </div>
 
-  <p class="note">「看过」是点开了旅途末尾那一道门；「走进来」是把刻度一口气拉到了二〇二七；「留下」是往里面丢了一句话。只记事件不记 IP，同一台设备按一个访客号去重。</p>
+  <p class="note">「看过」是点开了旅途末尾那一道门（首页那一门也记在这里）；「走进来」是把刻度一口气拉到了二〇二七；「留下」是往里面丢了一句话。这一栏是门自己的明细，同一批数据也并进了「访问」的流和「留言」的单子。只记事件不记 IP，同一台设备按一个访客号去重。</p>
 </main>
 
 <div class="modal" id="modal"><div class="sheet">
@@ -378,7 +392,7 @@
   function pad(n){return String(n).padStart(2,'0');}
   function fmt(ts){var d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
   function clean(t){return String(t||'').replace(/^PasT\.\s*[·|]\s*/,'').trim();}
-  var NAMES={'/':'首页','/archives/':'归档','/diary/':'日记','/shudong/':'树洞','/categories/':'分类','/tags/':'标签','/about/':'关于','/links/':'友链','/search/':'搜索','/admin':'控制台','/admin/':'控制台'};
+  var NAMES={'/':'首页','/archives/':'归档','/diary/':'日记','/shudong/':'树洞','/categories/':'分类','/tags/':'标签','/about/':'关于','/links/':'友链','/search/':'搜索','/admin':'控制台','/admin/':'控制台','/door/':'门 · 留话'};
   function nice(path){var d=dec(path);return NAMES[d]||d;}
   function api(path,opt){
     opt=opt||{};
@@ -471,51 +485,133 @@
       rank($('#r-ref'),d.ref.slice(0,5));
       rank($('#r-pages'),d.pages.slice(0,9),function(x){return x.c+' 次 · '+((x.d||0)?x.d+'″':'—');});
     });
+    /* 门的那本账不再单开一栏，就压在这一行的统计里 */
+    doorList(function(list){
+      var o=0,e=0,w=0,uniq={},uv=0;
+      list.forEach(function(x){
+        if(!x)return;
+        if(x.e==='open')o++;
+        else if(x.e==='enter')e++;
+        else if(x.e==='word'&&(x.m||'').trim())w++;
+        if(x.id&&!uniq[x.id]){uniq[x.id]=1;uv++;}
+      });
+      var el=$('#vdoor'); if(!el)return;
+      el.innerHTML='<span class="dl">门</span>看过 <b>'+o+'</b> 次　·　走进来 <b>'+e+'</b> 次　·　留下 <b>'+w+'</b> 句'+
+        '　·　'+uv+' 位访客走过　·　明细已并入下面的访问流';
+    });
   }
 
   function loadVisits(p){
     vpage=p||1;
     var q=encodeURIComponent($('#vq').value.trim());
+    var rawq=$('#vq').value.trim().toLowerCase();
     api('/admin/visits?page='+vpage+'&days='+vdays+'&device='+encodeURIComponent(vdev)+'&q='+q+'&size='+vsize).then(function(d){
       if(!d.ok){toast(d.err||'读取失败');return;}
       vtotal=d.total;
-      var rows=$('#vrows');rows.innerHTML='';
-      var maxD=Math.max.apply(null,d.items.map(function(x){return x.dwell||0;}).concat([1]));
-      var prevDay='';
-      d.items.forEach(function(it){
-        var loc=it.city||it.region||it.country||'—';
-        var rawT=clean(it.title);
-        if(rawT==='PasT.'||rawT==='PasT') rawT='';
-        var colName=NAMES[dec(it.path)]||'';
-        var label=rawT||colName||dec(it.path);
-        var showPath=!!rawT&&!colName;
-        var dd=new Date(it.ts);
-        var day=dd.getFullYear()+'-'+pad(dd.getMonth()+1)+'-'+pad(dd.getDate());
-        var showDay=day!==prevDay; prevDay=day;
-        var clock=pad(dd.getHours())+':'+pad(dd.getMinutes());
-        var tr=document.createElement('tr');
-        tr.innerHTML=
-          '<td class="tm">'+(showDay?'<span class="d">'+day+'</span>':'')+'<span class="c">'+clock+'</span>'+(it.dwell?'<span class="mwd">· '+it.dwell+' 秒</span>':'')+'</td>'+
-          '<td><div class="'+(rawT||colName?'ttl':'mid')+'">'+esc(label)+'</div>'+
-            (showPath?'<div class="pg">'+esc(dec(it.path))+'</div>':'')+'</td>'+
-          '<td class="dwcell'+(it.dwell?'':' nowd')+'"><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'—')+'</div>'+
-            ''+'</td>'+
-          '<td class="eq"><div class="mod">'+esc(it.model||it.device||'—')+'</div><div class="dev">'+esc(it.os||'')+(it.browser?' · '+esc(it.browser):'')+'</div><span class="mloc">'+esc(loc)+'</span></td>'+
-          '<td class="loc" style="font-size:13px">'+esc(loc)+'</td>'+
-          '<td class="act"><button class="del">删</button></td>';
-        tr.onclick=function(){openVisitor(it);};
-        tr.querySelector('.del').onclick=function(e){
-          e.stopPropagation();
-          if(!confirm('删掉这条？'))return;
-          api('/admin/visits/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){
-            if(r.ok){toast('已删');loadVisits(vpage);loadVStats();}else toast(r.err);
-          });
-        };
-        rows.appendChild(tr);
+      /* 门的那几步（看过 / 走进来 / 留下）也混进同一条访问流里，标一个「门」字，不再单开一栏 */
+      doorList(function(dl){
+        var evs=doorEvents(dl,rawq);
+        var first=d.items.length?d.items[0].ts:0;
+        var last=d.items.length?d.items[d.items.length-1].ts:0;
+        evs=evs.filter(function(x){
+          var t=x.t||0;
+          if(!d.items.length) return vpage===1;
+          if(vpage===1) return t>=last;
+          return t<=first && t>=last;
+        });
+        var all=d.items.map(function(it){return {ts:it.ts||0,v:it};})
+          .concat(evs.map(function(x){return {ts:x.t||0,g:x};}))
+          .sort(function(a,b){return b.ts-a.ts;});
+        var rows=$('#vrows');rows.innerHTML='';
+        var prevDay='';
+        all.forEach(function(node){
+          var dd=new Date(node.ts);
+          var day=dd.getFullYear()+'-'+pad(dd.getMonth()+1)+'-'+pad(dd.getDate());
+          var showDay=day!==prevDay; prevDay=day;
+          var clock=pad(dd.getHours())+':'+pad(dd.getMinutes());
+          var tr=document.createElement('tr');
+          if(node.v){
+            var it=node.v;
+            var loc=it.city||it.region||it.country||'—';
+            var rawT=clean(it.title);
+            if(rawT==='PasT.'||rawT==='PasT') rawT='';
+            var colName=NAMES[dec(it.path)]||'';
+            var label=rawT||colName||dec(it.path);
+            var showPath=!!rawT&&!colName;
+            tr.innerHTML=
+              '<td class="tm">'+(showDay?'<span class="d">'+day+'</span>':'')+'<span class="c">'+clock+'</span>'+(it.dwell?'<span class="mwd">· '+it.dwell+' 秒</span>':'')+'</td>'+
+              '<td><div class="'+(rawT||colName?'ttl':'mid')+'">'+esc(label)+'</div>'+
+                (showPath?'<div class="pg">'+esc(dec(it.path))+'</div>':'')+'</td>'+
+              '<td class="dwcell'+(it.dwell?'':' nowd')+'"><div class="dw">'+(it.dwell?it.dwell+'<small>秒</small>':'—')+'</div>'+
+                ''+'</td>'+
+              '<td class="eq"><div class="mod">'+esc(it.model||it.device||'—')+'</div><div class="dev">'+esc(it.os||'')+(it.browser?' · '+esc(it.browser):'')+'</div><span class="mloc">'+esc(loc)+'</span></td>'+
+              '<td class="loc" style="font-size:13px">'+esc(loc)+'</td>'+
+              '<td class="act"><button class="del">删</button></td>';
+            tr.onclick=function(){openVisitor(it);};
+            tr.querySelector('.del').onclick=function(e){
+              e.stopPropagation();
+              if(!confirm('删掉这条？'))return;
+              api('/admin/visits/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){
+                if(r.ok){toast('已删');loadVisits(vpage);loadVStats();}else toast(r.err);
+              });
+            };
+          }else{
+            var g=node.g;
+            var ev=g.e==='open'?'看过这道门':(g.e==='enter'?'走进来':'留下一句话');
+            var path=dec(g.p||'');
+            tr.className='gdoor';
+            tr.innerHTML=
+              '<td class="tm">'+(showDay?'<span class="d">'+day+'</span>':'')+'<span class="c">'+clock+'</span></td>'+
+              '<td><div class="ttl"><span class="badge">门</span> '+ev+'</div>'+
+                '<div class="pg">'+esc(nice(path))+'</div></td>'+
+              '<td class="dwcell nowd"><div class="dw">—</div></td>'+
+              '<td class="eq"><div class="mod">'+esc(dev(g.u||''))+'</div><div class="dev">'+(g.w?(g.w+'px 屏宽'):'')+'</div><span class="mloc">'+(g.e==='word'?'留了话':'没有停留' )+'</span></td>'+
+              '<td class="loc" style="font-size:13px">—</td>'+
+              '<td class="act"></td>';
+            if(g.e==='word'&&(g.m||'').trim()){
+              var body=document.createElement('tr');
+              body.className='gdoor-body';
+              body.innerHTML='<td colspan="6" class="gbody">'+esc((g.n||'无名')+'：'+(g.m||''))+'</td>';
+              rows.appendChild(tr); rows.appendChild(body);
+              return;
+            }
+          }
+          rows.appendChild(tr);
+        });
+        if(!all.length){rows.innerHTML='<tr><td colspan="6" style="color:var(--soft);padding:24px 0">这个范围里还没人。</td></tr>';}
+        var pages=Math.max(1,Math.ceil(vtotal/vsize));
+        $('#vpageinfo').textContent=vpage+' / '+pages+'　共 '+vtotal+' 条';
       });
-      if(!d.items.length){rows.innerHTML='<tr><td colspan="6" style="color:var(--soft);padding:24px 0">这个范围里还没人。</td></tr>';}
-      var pages=Math.max(1,Math.ceil(vtotal/vsize));
-      $('#vpageinfo').textContent=vpage+' / '+pages+'　共 '+vtotal+' 条';
+    });
+  }
+
+  /* 门的账：一页一次读回来，五十秒内复用，省得每次翻页都打一遍 */
+  var doorCache={at:0,list:null};
+  function doorList(cb){
+    if(doorCache.list && Date.now()-doorCache.at<50000){cb(doorCache.list);return;}
+    doorFetch('').then(function(list){
+      if(!Array.isArray(list)){cb([]);return;}
+      doorCache={at:Date.now(),list:list};cb(list);
+    }).catch(function(){cb([]);});
+  }
+  function mobileUA(u){return /iPhone|iPod|Android|Mobile|iPad/.test(String(u||''));}
+  function doorEvents(list,q){
+    var now=Date.now(), since=0;
+    if(vdays>0){
+      var d0=new Date(); d0.setHours(0,0,0,0);
+      since=d0.getTime()-(vdays-1)*86400000;
+    }
+    return list.filter(function(x){
+      if(!x)return false;
+      var t=x.t||0;
+      if(since && t<since) return false;
+      if(vdev==='手机' && !mobileUA(x.u)) return false;
+      if(vdev==='桌面' && mobileUA(x.u)) return false;
+      if(q){
+        var hay=((x.p||'')+' '+(x.n||'')+' '+(x.m||'')+' '+(x.u||'')).toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
     });
   }
 
@@ -584,20 +680,27 @@
       var rows=$('#rows');rows.innerHTML='';
       if(!d.items.length){rows.innerHTML='<div class="empty">这个范围里没有留言。</div>';}
       d.items.forEach(function(it){
+        var isDoor=it.src==='door';
         var el=document.createElement('div');
-        el.className='row'+(it.hidden?' is-hidden':'');
+        el.className='row'+(it.hidden?' is-hidden':'')+(isDoor?' from-door':'');
         el.innerHTML=
           '<div class="ct">'+fmt(it.created_at)+'</div>'+
-          '<div class="cn">'+esc(it.nick||'匿名')+(it.hidden?'<span class="badge">已隐藏</span>':'')+'</div>'+
+          '<div class="cn">'+esc(it.nick||'匿名')+(isDoor?'<span class="badge">门</span>':'')+(it.hidden?'<span class="badge">已隐藏</span>':'')+'</div>'+
           '<div class="cb">'+esc(it.body)+'</div>'+
-          '<div class="cp">'+esc(nice(it.path))+'</div>'+
+          '<div class="cp">'+(isDoor?'门 · 日记篇末':esc(nice(it.path)))+'</div>'+
           '<div class="ca"></div>';
         var act=el.lastChild;
-        var hb=document.createElement('button');hb.className='mini';hb.textContent=it.hidden?'显示':'隐藏';
-        hb.onclick=function(e){e.stopPropagation();api('/admin/hide',{method:'POST',body:JSON.stringify({id:it.id,hidden:!it.hidden})}).then(function(r){if(r.ok){toast(it.hidden?'已恢复显示':'已隐藏');load(page);loadStats();}else toast(r.err);});};
-        var db=document.createElement('button');db.className='mini';db.style.color='var(--red)';db.textContent='删';
-        db.onclick=function(e){e.stopPropagation();if(!confirm('删掉这条留言？删了找不回来。'))return;api('/admin/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){if(r.ok){toast('已删');load(page);loadStats();}else toast(r.err);});};
-        act.appendChild(hb);act.appendChild(db);
+        if(isDoor){
+          var wd=document.createElement('button');wd.className='mini';wd.style.color='var(--red)';wd.textContent='删';
+          wd.onclick=function(e){e.stopPropagation();if(!confirm('删掉门上的这句话？删了找不回来。'))return;api('/admin/word-del',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){if(r.ok){toast('已删');load(page);loadStats();doorCache.list=null;}else toast(r.err);});};
+          act.appendChild(wd);
+        }else{
+          var hb=document.createElement('button');hb.className='mini';hb.textContent=it.hidden?'显示':'隐藏';
+          hb.onclick=function(e){e.stopPropagation();api('/admin/hide',{method:'POST',body:JSON.stringify({id:it.id,hidden:!it.hidden})}).then(function(r){if(r.ok){toast(it.hidden?'已恢复显示':'已隐藏');load(page);loadStats();}else toast(r.err);});};
+          var db=document.createElement('button');db.className='mini';db.style.color='var(--red)';db.textContent='删';
+          db.onclick=function(e){e.stopPropagation();if(!confirm('删掉这条留言？删了找不回来。'))return;api('/admin/delete',{method:'POST',body:JSON.stringify({id:it.id})}).then(function(r){if(r.ok){toast('已删');load(page);loadStats();}else toast(r.err);});};
+          act.appendChild(hb);act.appendChild(db);
+        }
         rows.appendChild(el);
       });
       var pages=Math.max(1,Math.ceil(total/size));

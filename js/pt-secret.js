@@ -8,6 +8,33 @@
   function pad() { return document.getElementById('ps-pad'); }
   function dots() { return [].slice.call(document.querySelectorAll('#ps-dots i')); }
 
+  /* 首页这一门也算进管理台那本门的账：看过一次、进来一次，都记成同一批事件，
+     只是页面记成 /，好和日记末的那道门分开看。 */
+  function vid() {
+    try {
+      var v = localStorage.getItem('gx-door-vid');
+      if (!v) {
+        v = 'd' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+        localStorage.setItem('gx-door-vid', v);
+      }
+      return v;
+    } catch (e) { return ''; }
+  }
+  function logDoor(kind) {
+    try {
+      var body = {
+        id: vid(), e: kind, t: Date.now(), p: '/',
+        w: window.innerWidth || 0,
+        u: (navigator.userAgent || '').slice(0, 140)
+      };
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/door-log', new Blob([JSON.stringify(body)], { type: 'application/json' }));
+      } else {
+        fetch('/api/door-log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), keepalive: true });
+      }
+    } catch (e) {}
+  }
+
   function paint() {
     dots().forEach(function (d, i) { d.classList.toggle('on', i < buf.length); });
   }
@@ -17,6 +44,7 @@
     b.classList.add('on');
     b.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    logDoor('open');
   }
   function closeBox() {
     var b = box(); if (!b) return;
@@ -33,6 +61,7 @@
   }
   function pass() {
     try { sessionStorage.setItem('pt-shudong-ok', '1'); } catch (e) {}
+    logDoor('enter');
     document.body.style.overflow = '';
     location.href = '/shudong/';
   }

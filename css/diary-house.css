@@ -1085,18 +1085,19 @@ body.gx-door-on .pt-foot{opacity:0!important; pointer-events:none!important; tra
 html[data-theme="dark"] #gxDoor .gx-door-veil{background:rgba(10,9,8,.72);}
 #gxDoor.show .gx-door-veil{opacity:1;}
 
-/* 进入：点下去那一下，一条线从句子末尾的朱点向左拉开、由墨转朱；
-   接着这条线自己抬到屏幕正中、向两头铺成时间轴——它不消失，它是那根轴的前身。
+/* 进入：点下去那一下，那条朝右的箭头线从它自己的左端接着往右划出去、由墨转朱；
+   接着这条线自己抬到屏幕正中、收成那根时间轴——它不消失，它是那根轴的前身。
+   方向必须跟箭头一致（从左往右），往左划就成了逆着箭头倒着走。
    雾最后才起来，只管把底下的文章压下去。 */
 #gxDoor .gx-door-sweep{
-  position:absolute; right:0; top:50%; height:1px; width:0; z-index:2;
+  position:absolute; left:0; top:50%; height:1px; width:0; z-index:2;
   background:var(--pt-ink-2); opacity:0; pointer-events:none;
   transition:width .5s cubic-bezier(.3,0,.16,1), background .38s ease, opacity .34s ease, box-shadow .4s ease;
-  will-change:top, right, width;
+  will-change:top, left, width;
 }
 /* 飞行中的那段线得先看得见：暗底上一根 1px 的暗朱是看不见的，给它加粗到 1.5px 并带一圈暖光 */
 #gxDoor .gx-door-sweep.run{
-  opacity:1; background:var(--pt-accent); height:1.5px;
+  opacity:1; background:linear-gradient(90deg, color-mix(in srgb, var(--pt-accent) 30%, transparent) 0%, var(--pt-accent) 100%); height:1.5px;
   box-shadow:0 0 9px 1px color-mix(in srgb, var(--pt-accent) 46%, transparent);
 }
 /* 线自己就是整根东西，右端不再挂一粒点：
@@ -1368,3 +1369,45 @@ html[data-theme="dark"] #gxDoor .gx-door-veil{
 #gxDoor .gx-door-tip{letter-spacing:.2em;}
 /* 门 · v2.1：入口不再呼吸（呼吸等于提前剧透）；键盘顶上来时把板子往上收 */
 #gxDoor.kb .gx-door-board{top:34%;}
+/* ================= 篇末入口 v15：不要箭头，只留这句话自己底下的一条朱线 =================
+   整条入口就是一条线：左端没入纸里，右端走到最浓，与这句话同一宽度。
+   没有箭尖、没有点、没有位移，只有极慢的明暗呼吸——像一句话说完后留在纸上的余温。 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-door-in{
+  display:inline-flex; flex-direction:column; align-items:stretch;
+  padding:6px 4px 26px;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-s{
+  order:1;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-rule{
+  display:none;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot{
+  order:2;
+  position:relative;
+  width:100%; height:1px; margin:12px 0 0 0;
+  background:linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--pt-accent) 26%, transparent) 38%, var(--pt-accent) 100%);
+  border:0; box-shadow:none; transform:none;
+  animation:gxEndLine 6.4s cubic-bezier(.45,0,.3,1) infinite;
+  transition:background .6s cubic-bezier(.2,.7,.2,1);
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot::before{
+  content:none; animation:none;
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot::after{
+  content:none; animation:none;
+}
+@keyframes gxEndLine{
+  0%, 100%{ opacity:.5 }
+  46%{ opacity:.95 }
+  74%{ opacity:.72 }
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:hover .gx-end-dot,
+body.pt-diary-single .post.diary-post > .content > p.gx-end:not(.sweeped) .gx-door-in:focus-visible .gx-end-dot{
+  animation:none; opacity:1;
+  background:linear-gradient(90deg, color-mix(in srgb, var(--pt-accent) 22%, transparent) 0%, var(--pt-accent) 100%);
+}
+body.pt-diary-single .post.diary-post > .content > p.gx-end.done .gx-end-dot,
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-dot{
+  animation:none; opacity:0; transition:opacity .28s ease;
+}
