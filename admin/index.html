@@ -496,8 +496,10 @@
         if(x.id&&!uniq[x.id]){uniq[x.id]=1;uv++;}
       });
       var el=$('#vdoor'); if(!el)return;
-      el.innerHTML='<span class="dl">门</span>看过 <b>'+o+'</b> 次　·　走进来 <b>'+e+'</b> 次　·　留下 <b>'+w+'</b> 句'+
-        '　·　'+uv+' 位访客走过　·　明细已并入下面的访问流';
+      var hOpen=0,dOpen=0;
+      list.forEach(function(x){ if(x&&x.e==='open'){ ((x.p||'/')==='/')?hOpen++:dOpen++; } });
+      el.innerHTML='<span class="dl">门</span>看过 <b>'+o+'</b> 次（首页 '+hOpen+' · 日记 '+dOpen+'）　·　走进来 <b>'+e+'</b> 次　·　留下 <b>'+w+'</b> 句'+
+        '　·　'+uv+' 位访客走过　·　明细已并入下面的访问流，完整那本在「门」那一栏';
     });
   }
 
@@ -665,9 +667,9 @@
       $('#cm-total').textContent=d.total;
       $('#cm-hid').textContent=d.hidden;
       $('#cm-today').textContent=d.today;
-      $('#cm-pages').textContent=(d.pages||[]).slice(0,5).map(function(x){
+      $('#cm-pages').textContent=(d.pages||[]).filter(function(x){return x.path!=='/door/';}).slice(0,5).map(function(x){
         return nice(x.path)+' '+x.c;
-      }).join('　·　');
+      }).concat(d.doorTotal?['门 · 留话 '+d.doorTotal]:[]).join('　·　');
     });
   }
   function load(p){
