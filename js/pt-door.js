@@ -205,7 +205,7 @@
       return v;
     } catch (e) { return ''; }
   }
-  function logDoor(kind) {
+  function logDoor(kind, extra) {
     var rec = { id: vid(), e: kind, t: Date.now(), p: location.pathname };
     try {
       var a = JSON.parse(localStorage.getItem('gx-door-log') || '[]');
@@ -213,13 +213,16 @@
       localStorage.setItem('gx-door-log', JSON.stringify(a.slice(-200)));
     } catch (e) {}
     try {
+      var body = {
+        id: rec.id, e: kind, t: rec.t, p: rec.p,
+        w: window.innerWidth || 0,
+        u: (navigator.userAgent || '').slice(0, 140)
+      };
+      if (extra) { body.n = extra.n || ''; body.m = extra.m || ''; }
       if (navigator.sendBeacon) {
-        navigator.sendBeacon('/api/door-log',
-          new Blob([JSON.stringify({
-            id: rec.id, e: kind, t: rec.t, p: rec.p,
-            w: window.innerWidth || 0,
-            u: (navigator.userAgent || '').slice(0, 140)
-          })], { type: 'application/json' }));
+        navigator.sendBeacon('/api/door-log', new Blob([JSON.stringify(body)], { type: 'application/json' }));
+      } else {
+        fetch('/api/door-log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), keepalive: true });
       }
     } catch (e) {}
   }
@@ -229,15 +232,42 @@
   }
 
   /* ---------- 留言 ---------- */
+  /* 别人的话不在 localStorage 里，得从服务端念回来；本机那几笔只做即时回显。 */
+  var msgs = null;
   function readMsg() {
     try { return JSON.parse(localStorage.getItem(MSG) || '[]') || []; } catch (e) { return []; }
   }
   function writeMsg(a) {
     try { localStorage.setItem(MSG, JSON.stringify(a.slice(-60))); return true; } catch (e) { return false; }
   }
+  function keyOf(m) { return (m.m || m.c || '') + '|' + Math.round((Number(m.t) || 0) / 60000); }
+  function listOf() {
+    if (msgs && msgs.length) return msgs;
+    var local = readMsg().map(function (x) { return { n: x.n, m: x.c, t: x.t }; });
+    return local;
+  }
+  function pullMsg(done) {
+    fetch('/api/door-log?words=1', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (a) {
+        if (!Array.isArray(a)) return;
+        var seen = {}, out = [];
+        a.concat(readMsg().map(function (x) { return { n: x.n, m: x.c, t: x.t }; }))
+          .sort(function (x, y) { return (x.t || 0) - (y.t || 0); })
+          .forEach(function (m) {
+            if (!m || !(m.m || '').trim()) return;
+            var k = keyOf(m);
+            if (seen[k]) return;
+            seen[k] = 1; out.push(m);
+          });
+        msgs = out.slice(-120);
+        if (done) done();
+      })
+      .catch(function () {});
+  }
   function drawMsg() {
     var ul = q('[data-list]'); if (!ul) return;
-    var a = readMsg();
+    var a = listOf();
     while (ul.firstChild) ul.removeChild(ul.firstChild);
     if (!a.length) {
       var e = document.createElement('li');
@@ -252,12 +282,15 @@
       var b = document.createElement('b'); b.textContent = m.n || '无名';
       var s = document.createElement('span'); s.textContent = rel(m.t || Date.now());
       h.appendChild(b); h.appendChild(s);
-      var c = document.createElement('p'); c.className = 'gx-door-mc'; c.textContent = m.c || '';
+      var c = document.createElement('p'); c.className = 'gx-door-mc'; c.textContent = m.m || m.c || '';
       li.appendChild(h); li.appendChild(c);
       ul.appendChild(li);
     });
   }
-  function loadMsg() { drawMsg(); }
+  function loadMsg() {
+    drawMsg();
+    pullMsg(function () { drawMsg(); });
+  }
 
   function send() {
     var ta = q('[data-text]'), nm = q('[data-name]'), hint = q('[data-hint]');
@@ -270,10 +303,14 @@
     if (!writeMsg(a)) { if (hint) hint.textContent = '这台设备存不下'; return; }
     ta.value = '';
     if (hint) hint.textContent = '丢下了';
-    logDoor('word');
+    /* 一句话要真的丢到门那边去，不只是搁在这台手机里 */
+    logDoor('word', { n: n, m: c.slice(0, 200) });
+    if (!msgs) msgs = [];
+    msgs.push({ n: n, m: c.slice(0, 200), t: Date.now() });
     drawMsg();
     var ul = q('[data-list]'); if (ul) ul.scrollTop = ul.scrollHeight;
     setTimeout(function () { if (hint) hint.textContent = ''; }, 1600);
+    pullMsg(function () { drawMsg(); });
   }
 
   /* ---------- 事件 ---------- */

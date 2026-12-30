@@ -789,6 +789,44 @@
     p.then(done, done);
     return p;
   }
+  /* 换页前先把目标页的私有样式表、页面自带音源拉到手里。
+     不然新内容会先裸排一屏（大字、满宽、没有行距），等 CSS 到了再跳一下，
+     看起来就像页面卡住了。最多等 520ms，宁可晚半拍也不让读者看见没穿衣服的正文。 */
+  function preloadStyles(html) {
+    var doc;
+    try { doc = new DOMParser().parseFromString(html, 'text/html'); } catch (e) { return Promise.resolve(); }
+    var have = {};
+    [].forEach.call(document.head.querySelectorAll('link[rel="stylesheet"]'), function (l) { have[l.href] = 1; });
+    var list = [].slice.call(doc.head.querySelectorAll('link[rel="stylesheet"]')).filter(function (l) {
+      return /\/css\/(post-|diary-)/.test(l.getAttribute('href') || '');
+    });
+    var ps = list.map(function (l) {
+      var href = l.getAttribute('href');
+      var abs; try { abs = new URL(href, location.href).href; } catch (e) { abs = href; }
+      if (have[abs]) return null;
+      return new Promise(function (res) {
+        var p = document.createElement('link');
+        p.rel = 'preload'; p.as = 'style'; p.href = abs;
+        p.onload = res; p.onerror = res;
+        setTimeout(res, 320);
+        document.head.appendChild(p);
+      });
+    }).filter(Boolean);
+
+    var au = doc.querySelector('[data-pt-audio]');
+    var asrc = au ? (au.getAttribute('data-pt-audio') || '') : '';
+    if (asrc) {
+      /* 音乐只是顺手先拉一把，绝不拿它挡着页面 */
+      try {
+        var q = document.createElement('link');
+        q.rel = 'prefetch'; q.as = 'fetch'; q.href = asrc;
+        document.head.appendChild(q);
+      } catch (e) {}
+    }
+    if (!ps.length) return Promise.resolve();
+    return Promise.all(ps);
+  }
+
   /* 顺手把目标页自己的样式表也预热，省得换页那一刻才白一下 */
   function warmAssets(html) {
     var re = /href="([^"]*\/css\/(?:post-|diary-)[^"]*\.css[^"]*)"/g, m, n = 0;
@@ -996,8 +1034,10 @@
     var hit = k && pageCache[k];
     if (hit && Date.now() - hit.at < PAGE_TTL) {
       delete pageCache[k];
-      try { paint(hit.html, url, push); }
-      catch (e) { location.href = url; }
+      preloadStyles(hit.html).then(function () {
+        try { paint(hit.html, url, push); }
+        catch (e) { location.href = url; }
+      });
       return;
     }
     document.documentElement.classList.add('pt-nav');
@@ -1011,8 +1051,11 @@
       .then(function (html) {
         clearTimeout(wd);
         if (mine !== seq) return;
-        try { paint(html, url, push); }
-        catch (e) { location.href = url; }
+        preloadStyles(html).then(function () {
+          if (mine !== seq) return;
+          try { paint(html, url, push); }
+          catch (e) { location.href = url; }
+        });
       })
       .catch(function () { clearTimeout(wd); location.href = url; });
   }

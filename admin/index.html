@@ -98,12 +98,22 @@
 
   /* 门 · 账：桌面是表，手机是卡片 */
   .gl{border-top:1px solid var(--line);margin-top:4px}
+  .dw{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+  .dw .dwh{font-size:12px;letter-spacing:.08em;color:var(--soft);margin:0 0 6px}
+  .dw .dwh b{color:var(--red);font-weight:500;font-family:"SF Mono",Menlo,monospace;margin:0 2px}
+  .dw .dwl{list-style:none;margin:0;padding:0}
+  .dw .dwl li{padding:11px 0;border-bottom:1px solid var(--line)}
+  .dw .dwl .dm{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--soft)}
+  .dw .dwl .dm b{font-weight:500;color:var(--ink);font-size:12px}
+  .dw .dwl .dm span{font:11px/1.6 "SF Mono",Menlo,monospace}
+  .dw .dwl .dc{margin:4px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:break-word}
   .gl .ghd{display:none}
   .gl .row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
   .gl .gt{font:11.5px/1.6 "SF Mono",Menlo,monospace;color:var(--soft)}
   .gl .ge{font-size:12px;text-align:right;color:var(--ink);letter-spacing:.06em}
   .gl .gp{grid-column:1/-1;font:11px/1.65 "SF Mono",Menlo,monospace;color:#7d7368;word-break:break-all}
   .gl .gd{grid-column:1/-1;font-size:11px;line-height:1.6;color:var(--soft)}
+  .gl .gm{grid-column:1/-1;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:break-word}
   .gl .empty{padding:26px 0;color:var(--soft);font-size:13.5px}
   @media(min-width:721px){
     .gl .ghd{display:grid;grid-template-columns:126px 60px minmax(0,1fr) 58px 200px;gap:16px;
@@ -324,6 +334,10 @@
     <div class="bar">
       <button id="drefresh">刷新</button>
       <span class="alt" id="dsay" style="font-size:12.5px;color:var(--soft)"></span>
+    </div>
+    <div class="dw" id="dww" hidden>
+      <p class="dwh">丢下的话 · <b id="dwn">0</b> 句</p>
+      <ul class="dwl" id="dwlist"></ul>
     </div>
     <div class="gl">
       <div class="ghd"><span>时间（UTC+8）</span><span>事件</span><span>页面</span><span>屏宽</span><span>设备</span></div>
@@ -621,13 +635,27 @@
       var evn={open:'看过',enter:'进来',word:'留下'}, uniq={}, uv=0;
       list.forEach(function(x){ if(x&&x.id&&!uniq[x.id]){uniq[x.id]=1;uv++;} });
       $('#d-alt').textContent='明细 '+list.length+' 条　·　去重访客 '+uv+' 位';
+      /* 丢下的那句话本身，单独拎出来，别混在事件流里 */
+      var words=list.filter(function(x){return x&&x.e==='word'&&(x.m||'').trim();});
+      var ww=$('#dww'), ul=$('#dwlist');
+      if(words.length){
+        ww.hidden=false; $('#dwn').textContent=words.length;
+        ul.innerHTML='';
+        words.slice().reverse().forEach(function(x){
+          var li=document.createElement('li');
+          li.innerHTML='<p class="dm"><b>'+esc(x.n||'无名')+'</b><span>'+fmt(x.t||Date.now())+'</span></p>'+
+            '<p class="dc">'+esc(x.m||'')+'</p>';
+          ul.appendChild(li);
+        });
+      } else { ww.hidden=true; }
       var rows=$('#drows'); rows.innerHTML='';
       list.slice().reverse().slice(0,300).forEach(function(x){
         var el=document.createElement('div'); el.className='row';
+        var extra=(x.e==='word'&&(x.m||'').trim())?'<div class="gm">'+esc(x.n||'无名')+'：'+esc(x.m)+'</div>':'';
         el.innerHTML='<div class="gt">'+fmt(x.t||Date.now())+'</div>'+
           '<div class="ge">'+(evn[x.e]||x.e||'')+'</div>'+
           '<div class="gp">'+esc(dec(x.p||''))+'</div>'+
-          '<div class="gd">'+(x.w?(x.w+'px · '):'')+esc(dev(x.u||''))+'</div>';
+          '<div class="gd">'+(x.w?(x.w+'px · '):'')+esc(dev(x.u||''))+'</div>'+extra;
         rows.appendChild(el);
       });
       if(!list.length){ rows.innerHTML='<div class="empty">还没有人走到这道门口。</div>'; }

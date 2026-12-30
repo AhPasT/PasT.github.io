@@ -21,7 +21,7 @@
   var FAIL_VID = '视频没出来 · 点一下重试';
   var SLOW = '还在加载';
   var TIPS = [];   /* {tip, host, box}：窗口尺寸一变，全部重新对准正中 */
-  var AHEAD = 600;   /* 提前这么多像素就开始准备占位 */
+  var AHEAD = 1100;   /* 提前这么多像素就开始准备占位 */
 
   function usable(im) {
     if (!im || im.tagName !== 'IMG') return false;
