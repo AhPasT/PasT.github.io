@@ -157,7 +157,7 @@
 
     function load(quiet) {
       if (!quiet) { empty.textContent = '正在把话取回来…'; empty.style.display = 'block'; }
-      return fetch(API + '/list?path=' + encodeURIComponent(path) + '&limit=50', { cache: 'no-store' })
+      return fetch(API + '/list?path=' + encodeURIComponent(path) + '&all=1', { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d.ok) throw new Error(d.err || '读取失败');
