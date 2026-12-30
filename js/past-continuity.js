@@ -632,6 +632,8 @@
     return false;
   }
 
+  /* 换页时新插进来的样式表：内容先不显，等它们到位再浮出来（免得裸排一屏） */
+  var newSheets = [];
   function syncHead(doc) {
     document.title = doc.title;
     var want = {}, old = {};
@@ -644,9 +646,12 @@
       if (/\/css\/(post-|diary-)/.test(h)) old[h] = l;
     });
     Object.keys(old).forEach(function (h) { if (!want[h]) old[h].parentNode.removeChild(old[h]); });
+    newSheets = [];
     Object.keys(want).forEach(function (h) {
       if (old[h]) return;
-      document.head.appendChild(want[h].cloneNode(true));
+      var el = want[h].cloneNode(true);
+      document.head.appendChild(el);
+      newSheets.push(el);
     });
     var md = doc.head.querySelector('meta[name="description"]');
     if (md) {
@@ -1012,6 +1017,22 @@
     reskin(url);
     adoptStyles(here); /* 正文私有样式表挂到 head，否则换了内容也不生效 */
     reloadSkin();
+    /* 新页的私有样式还没到手时，先让内容在底下等着：宁可晚一拍浮出来，
+       也不让读者看见一屏没穿衣服的大字。最多等 900ms，等不到就照常露。 */
+    if (newSheets.length) {
+      here.classList.add('pt-csswait');
+      var left = newSheets.length, off = false;
+      var unveilNow = function () {
+        if (off) return; off = true;
+        here.classList.remove('pt-csswait');
+      };
+      newSheets.forEach(function (l) {
+        l.addEventListener('load', function () { if (--left <= 0) unveilNow(); });
+        l.addEventListener('error', function () { if (--left <= 0) unveilNow(); });
+      });
+      setTimeout(unveilNow, 900);
+      newSheets = [];
+    }
     window.scrollTo(0, 0);
     sync();
     ui();
