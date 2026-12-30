@@ -1018,21 +1018,24 @@
     adoptStyles(here); /* 正文私有样式表挂到 head，否则换了内容也不生效 */
     reloadSkin();
     /* 新页的私有样式还没到手时，先让内容在底下等着：宁可晚一拍浮出来，
-       也不让读者看见一屏没穿衣服的大字。最多等 900ms，等不到就照常露。 */
-    if (newSheets.length) {
+       也不让读者看见一屏没穿衣服的大字。最多等 800ms，等不到就照常露。 */
+    var pend = [].filter.call(document.head.querySelectorAll('link[rel="stylesheet"]'), function (l) {
+      return /\/css\/(post-|diary-)/.test(l.getAttribute('href') || '') && !l.sheet;
+    });
+    if (pend.length) {
       here.classList.add('pt-csswait');
-      var left = newSheets.length, off = false;
+      var off = false;
       var unveilNow = function () {
         if (off) return; off = true;
         here.classList.remove('pt-csswait');
       };
-      newSheets.forEach(function (l) {
-        l.addEventListener('load', function () { if (--left <= 0) unveilNow(); });
-        l.addEventListener('error', function () { if (--left <= 0) unveilNow(); });
-      });
-      setTimeout(unveilNow, 900);
-      newSheets = [];
+      var tick = setInterval(function () {
+        var still = [].some.call(pend, function (l) { return !l.sheet; });
+        if (!still) { clearInterval(tick); unveilNow(); }
+      }, 40);
+      setTimeout(function () { clearInterval(tick); unveilNow(); }, 800);
     }
+    newSheets = [];
     window.scrollTo(0, 0);
     sync();
     ui();
