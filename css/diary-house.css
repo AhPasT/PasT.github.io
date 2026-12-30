@@ -1017,13 +1017,19 @@ body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-s{
 body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-rule{
   opacity:0!important; width:0!important; transition:opacity .26s ease, width .3s ease;
 }
+/* 点和句子是一起的：一起暗下去，不留一颗在那儿闪，也不放大再走——
+   放大那一下会让人先看见它，然后才看见线，等于凭空多出一次红点。 */
 body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-dot{
-  opacity:1; animation:none; transform:scale(1.5);
-  transition:transform .3s ease;
+  opacity:0; animation:none; transform:scale(.92);
+  transition:opacity .3s ease, transform .34s ease;
 }
-/* 线飞起来的那一下，原地的点把光交给线上的那一粒，自己熄掉（快熄，别看着它掉队） */
+/* 那圈扩散的涟漪也得停：它是 3.4s 无限循环的，不停就会在句子走了以后
+   还在原地一圈一圈地泛红——就是「怎么又多冒出来一个点」。 */
+body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped .gx-end-dot::after{
+  animation:none; opacity:0;
+}
 body.pt-diary-single .post.diary-post > .content > p.gx-end.sweeped.lifted .gx-end-dot{
-  opacity:0; transition:opacity .16s ease;
+  opacity:0; transition:opacity .2s ease;
 }
 @media (prefers-reduced-motion:reduce){
   body.pt-diary-single .post.diary-post > .content > p.gx-end .gx-end-dot{
@@ -1093,15 +1099,11 @@ html[data-theme="dark"] #gxDoor .gx-door-veil{background:rgba(10,9,8,.72);}
   opacity:1; background:var(--pt-accent); height:1.5px;
   box-shadow:0 0 9px 1px color-mix(in srgb, var(--pt-accent) 46%, transparent);
 }
-/* 线右端那一粒点：它接过入口那颗朱点，跟着线一路飞上去 */
-#gxDoor .gx-door-sweep::before{
-  content:""; position:absolute; right:-2.5px; top:50%; width:5px; height:5px;
-  margin-top:-2.5px; border-radius:50%; background:inherit; box-shadow:0 0 8px rgba(180,68,44,.4);
-}
-/* 抬到中间、铺满之后，朱色退成刻度尺的那层灰，好让轴原地接上；
-   线上那粒点同时交还给轴自己的滑块与终点，免得两头各挂一颗 */
+/* 线自己就是整根东西，右端不再挂一粒点：
+   挂在线上它会跟着一路扫过屏幕，看着像句子走了以后又凭空冒出一颗红点。 */
+#gxDoor .gx-door-sweep::before{content:none;}
+/* 抬到中间、铺满之后，朱色退成刻度尺的那层灰，好让轴原地接上 */
 #gxDoor .gx-door-sweep.cool{background:var(--pt-rule-soft); opacity:.95; height:1px; box-shadow:none;}
-#gxDoor .gx-door-sweep.cool::before{opacity:0; transition:opacity .3s ease;}
 #gxDoor .gx-door-sweep.gone{opacity:0; transition:opacity .34s ease;}
 
 #gxDoor p{
