@@ -1007,6 +1007,7 @@
     if (!here) { location.href = url; return; }
     here.classList.remove('pt-leaving'); /* 退场结束，接下来交给“等样式”那一步 */
     here.classList.add('pt-csswait');    /* 换内容的同一拍先沉下去：中间不许露一眼没排版的字 */
+    setTimeout(function () { here.classList.remove('pt-csswait'); }, 1300); /* 兜底：沉下去就得浮上来 */
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var next = doc.querySelector(ROOT_SEL);
     if (!next) { location.href = url; return; }
@@ -1057,6 +1058,7 @@
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
     here.classList.add('pt-leaving'); /* 手一按就先退半格：让人知道点上了，而不是卡住 */
+    setTimeout(function () { here.classList.remove('pt-leaving'); }, 1600); /* 万一后面哪步炸了，别把页面留在半透明里 */
     window.__pageTrack = null; /* 旧页的专属音源声明不能跟着新页活下去 */
 
     /* 已经预取过：直接换，不发请求 */
