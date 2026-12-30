@@ -1006,6 +1006,7 @@
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
     here.classList.remove('pt-leaving'); /* 退场结束，接下来交给“等样式”那一步 */
+    here.classList.add('pt-csswait');    /* 换内容的同一拍先沉下去：中间不许露一眼没排版的字 */
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var next = doc.querySelector(ROOT_SEL);
     if (!next) { location.href = url; return; }
@@ -1023,18 +1024,20 @@
     var pend = [].filter.call(document.head.querySelectorAll('link[rel="stylesheet"]'), function (l) {
       return /\/css\/(post-|diary-)/.test(l.getAttribute('href') || '') && !l.sheet;
     });
+    var off = false;
+    var unveilNow = function () {
+      if (off) return; off = true;
+      here.classList.remove('pt-csswait');
+    };
     if (pend.length) {
-      here.classList.add('pt-csswait');
-      var off = false;
-      var unveilNow = function () {
-        if (off) return; off = true;
-        here.classList.remove('pt-csswait');
-      };
       var tick = setInterval(function () {
         var still = [].some.call(pend, function (l) { return !l.sheet; });
         if (!still) { clearInterval(tick); unveilNow(); }
       }, 40);
       setTimeout(function () { clearInterval(tick); unveilNow(); }, 800);
+    } else {
+      /* 样式本来就在手里：让它沉一帧再浮，别让换页“啪”一下硬切 */
+      requestAnimationFrame(function () { requestAnimationFrame(unveilNow); });
     }
     newSheets = [];
     window.scrollTo(0, 0);
