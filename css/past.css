@@ -1737,3 +1737,4 @@ body.pt-post-custom .post > header .meta .article-tag i{opacity:.42; margin-righ
 /* 换页：新页的私有样式还没到手时，内容在底下等它，别先裸着排一屏 */
 .background{transition:opacity .18s ease}
 .background.pt-csswait{opacity:0}
+.background.pt-leaving{opacity:.5}

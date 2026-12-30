@@ -813,7 +813,7 @@
         var p = document.createElement('link');
         p.rel = 'preload'; p.as = 'style'; p.href = abs;
         p.onload = res; p.onerror = res;
-        setTimeout(res, 320);
+        setTimeout(res, 240);
         document.head.appendChild(p);
       });
     }).filter(Boolean);
@@ -1005,6 +1005,7 @@
   function paint(html, url, push) {
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
+    here.classList.remove('pt-leaving'); /* 退场结束，接下来交给“等样式”那一步 */
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var next = doc.querySelector(ROOT_SEL);
     if (!next) { location.href = url; return; }
@@ -1051,6 +1052,7 @@
     var mine = ++seq;
     var here = document.querySelector(ROOT_SEL);
     if (!here) { location.href = url; return; }
+    here.classList.add('pt-leaving'); /* 手一按就先退半格：让人知道点上了，而不是卡住 */
     window.__pageTrack = null; /* 旧页的专属音源声明不能跟着新页活下去 */
 
     /* 已经预取过：直接换，不发请求 */
